@@ -832,7 +832,14 @@ export const MIN_IMAGE_SIDE = 500;
  * fallar scripts/merchant-feed.test.ts, salvo en el robot. Antes, solo se informa en el build.
  */
 export const SMALL_IMAGES_BLOCK_FROM = '2027-01-01';
-export const smallImagesBlock = (isoDay: string) => isoDay >= SMALL_IMAGES_BLOCK_FROM;
+/**
+ * El feed no se sube a Merchant mientras la compra en línea esté en pausa (dueño, 23-11-2026).
+ * Mientras tanto las fotos chicas solo se informan (dueño, 01-12-2026). El día que se retome
+ * Merchant, pasar a false: el bloqueo vuelve a regir desde SMALL_IMAGES_BLOCK_FROM.
+ */
+export const MERCHANT_PAUSED = true;
+export const smallImagesBlock = (isoDay: string, paused = MERCHANT_PAUSED) =>
+  !paused && isoDay >= SMALL_IMAGES_BLOCK_FROM;
 
 export interface FeedReport {
   products: number;

@@ -374,7 +374,7 @@ Especificación: `~/proyectos/elights-merchant-2026-11/spec-feed-merchant.md` (u
 - **Guardas:**
   - El build se detiene si un precio no es el de `priceIndex`, si un link no lleva a la ficha vigente o si el XML no pasa `inspectFeed`.
   - El build avisa, sin bloquear, de las primeras fotos de menos de 500 px, de las que no tienen medidas, de los productos sin marca, de los ítems de marca propia sin SKU, de un SKU repetido como `mpn` y de los títulos sin minúsculas. Se corrigen en Jumpseller.
-  - `scripts/merchant-feed.test.ts` bloquea las fotos de menos de 500 px desde el 01-01-2027 (Google las rechaza desde el 31-01-2027), salvo en el robot (`isSyncBot`).
+  - `scripts/merchant-feed.test.ts` bloquea las fotos de menos de 500 px desde el 01-01-2027 (Google las rechaza desde el 31-01-2027), salvo en el robot (`isSyncBot`). Mientras Merchant esté en pausa (`MERCHANT_PAUSED` en `scripts/merchant-feed.ts`, dueño, 01-12-2026) solo las lista, sin bloquear; el día que se retome, pasarlo a `false`.
   - `check:prerender` compara cada precio con el JSON-LD de su ficha prerenderizada.
   - El humo revisa el archivo servido. Es una fila nueva: con `--compare`, el 404 de producción antes del primer merge no cuenta como regresión.
 - **vercel.json:** `X-Robots-Tag: noindex` en `/feeds/google-merchant.xml` para todos los dominios, después de la regla de `nuevo`. `feeds` está en `RESERVED_FIRST_SEGMENTS`. robots.txt y el sitemap no cambian.
