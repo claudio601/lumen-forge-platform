@@ -13,7 +13,7 @@ export interface ProductLinkEntry {
   variants: Record<string, { sku: string; label: string }>;
 }
 
-export const SNAPSHOT_HASH = '5bf2da3d4d48';
+export const SNAPSHOT_HASH = '7c371148f7ed';
 
 export const productLinks: Readonly<Record<string, ProductLinkEntry>> = {
   "2251059": {"id":"ampolleta-led-bola-9w-e27","name":"AMPOLLETA LED BOLA 9W E27","variants":{"123217978":{"sku":"ALE9C","label":"Cálida 3000K"},"123958652":{"sku":"ALE9F","label":"Fría 6500K"}}},

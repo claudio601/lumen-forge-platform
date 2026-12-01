@@ -9,7 +9,7 @@ export interface PriceIndexEntry {
   variants: Record<string, { sku: string; price: number }>;
 }
 
-export const SNAPSHOT_HASH = '5bf2da3d4d48';
+export const SNAPSHOT_HASH = '7c371148f7ed';
 
 export const priceIndex: Readonly<Record<string, PriceIndexEntry>> = {
   "2251059": {
@@ -60,7 +60,7 @@ export const priceIndex: Readonly<Record<string, PriceIndexEntry>> = {
   "2252959": {
     "name": "PROYECTOR LED ANTIVANDÁLICO 70W IP66",
     "sku": "CHIPX70NF",
-    "price": 27290,
+    "price": 31090,
     "variants": {}
   },
   "2252962": {
@@ -87,7 +87,7 @@ export const priceIndex: Readonly<Record<string, PriceIndexEntry>> = {
   "2254290": {
     "name": "PROYECTOR LED ANTIVANDÁLICO 200W IP66",
     "sku": "CHIPX200",
-    "price": 84290,
+    "price": 94190,
     "variants": {}
   },
   "2255252": {
@@ -129,7 +129,7 @@ export const priceIndex: Readonly<Record<string, PriceIndexEntry>> = {
   "2255707": {
     "name": "FUENTE DE PODER SWITCHING 100W 12V 8A INTERIOR PERFORADA",
     "sku": "FU100I",
-    "price": 12790,
+    "price": 13690,
     "variants": {}
   },
   "2255731": {
@@ -364,19 +364,19 @@ export const priceIndex: Readonly<Record<string, PriceIndexEntry>> = {
   "2269646": {
     "name": "PANEL LED CUADRADO EMBUTIDO 3W IP44",
     "sku": "",
-    "price": 2090,
+    "price": 2290,
     "variants": {
       "95288390": {
         "sku": "PLCE3C",
-        "price": 2090
+        "price": 2290
       },
       "120885597": {
         "sku": "PLCE3N",
-        "price": 2090
+        "price": 2290
       },
       "120885599": {
         "sku": "PLCE3F",
-        "price": 2090
+        "price": 2290
       }
     }
   },
@@ -478,38 +478,38 @@ export const priceIndex: Readonly<Record<string, PriceIndexEntry>> = {
   "2270276": {
     "name": "PANEL LED CUADRADO SOBREPUESTO 6W IP44",
     "sku": "",
-    "price": 2590,
+    "price": 2290,
     "variants": {
       "94979071": {
         "sku": "",
-        "price": 2590
+        "price": 2290
       },
       "120885622": {
         "sku": "",
-        "price": 2590
+        "price": 2290
       },
       "120885625": {
         "sku": "",
-        "price": 2590
+        "price": 2290
       }
     }
   },
   "2270564": {
     "name": "PANEL LED CUADRADO SOBREPUESTO 12W IP44",
     "sku": "",
-    "price": 3790,
+    "price": 3490,
     "variants": {
       "94988327": {
         "sku": "",
-        "price": 3790
+        "price": 3490
       },
       "120885511": {
         "sku": "",
-        "price": 3790
+        "price": 3490
       },
       "120885514": {
         "sku": "",
-        "price": 3790
+        "price": 3490
       }
     }
   },
@@ -611,15 +611,15 @@ export const priceIndex: Readonly<Record<string, PriceIndexEntry>> = {
   "2284560": {
     "name": "FOCO LED COB BASCULANTE 5W IP44 MARCO BLANCO",
     "sku": "FLCB5B",
-    "price": 6590,
+    "price": 8190,
     "variants": {
       "4165318": {
         "sku": "FLCB5BC",
-        "price": 6590
+        "price": 8190
       },
       "4165319": {
         "sku": "FLCB5BF",
-        "price": 6590
+        "price": 8190
       }
     }
   },
@@ -703,7 +703,7 @@ export const priceIndex: Readonly<Record<string, PriceIndexEntry>> = {
   "2293388": {
     "name": "PROYECTOR LED RGB 20W IP66 NEGRO",
     "sku": "PLCRGB20N",
-    "price": 21590,
+    "price": 23490,
     "variants": {}
   },
   "2293445": {
@@ -715,19 +715,19 @@ export const priceIndex: Readonly<Record<string, PriceIndexEntry>> = {
   "2293796": {
     "name": "PROYECTOR LED DE EMERGENCIA RECARGABLE SMD 20W IP66",
     "sku": "PLER20F",
-    "price": 40590,
+    "price": 46190,
     "variants": {}
   },
   "2293830": {
     "name": "PROYECTOR LED DE EMERGENCIA RECARGABLE SMD 30W IP66",
     "sku": "PLER30F",
-    "price": 60790,
+    "price": 69090,
     "variants": {}
   },
   "2293849": {
     "name": "PROYECTOR LED DE EMERGENCIA RECARGABLE SMD 50W IP66",
     "sku": "PLER50F",
-    "price": 75790,
+    "price": 86190,
     "variants": {}
   },
   "2294706": {
@@ -882,7 +882,7 @@ export const priceIndex: Readonly<Record<string, PriceIndexEntry>> = {
   "2300889": {
     "name": "TUBO LED VIDRIO TRANSPARENTE 9W 60CM. 220V LUZ CÁLIDA",
     "sku": "TLVT9W60220V",
-    "price": 1990,
+    "price": 1890,
     "variants": {}
   },
   "2301098": {
@@ -1033,7 +1033,7 @@ export const priceIndex: Readonly<Record<string, PriceIndexEntry>> = {
   "2313647": {
     "name": "CINTA LED INTERIOR 14.4W SMD 5050 60LEDs/m 5mt. 12V. VERDE",
     "sku": "CLI50506012VV",
-    "price": 13590,
+    "price": 15090,
     "variants": {}
   },
   "2313648": {
@@ -1057,25 +1057,25 @@ export const priceIndex: Readonly<Record<string, PriceIndexEntry>> = {
   "2313836": {
     "name": "CINTA LED EXTERIOR 14.4W SMD 5050 60LEDs/m 5mt. 12V. ROJO",
     "sku": "CLE50506012VR",
-    "price": 13690,
+    "price": 15090,
     "variants": {}
   },
   "2313842": {
     "name": "CINTA LED EXTERIOR 14.4W SMD 5050 60LEDs/m 5mt. 12V. AZUL",
     "sku": "CLE50506012VA",
-    "price": 13690,
+    "price": 15090,
     "variants": {}
   },
   "2313858": {
     "name": "CINTA LED EXTERIOR 14.4W SMD 5050 60LEDs/m 5mt. 12V. VERDE",
     "sku": "CLE50506012VV",
-    "price": 13690,
+    "price": 15090,
     "variants": {}
   },
   "2313868": {
     "name": "CINTA LED EXTERIOR 14.4W SMD 5050 60LEDs/m 5mt. 12V. AMARILLO",
     "sku": "CLE50506012VAM",
-    "price": 13690,
+    "price": 15090,
     "variants": {}
   },
   "2326098": {
@@ -1411,15 +1411,15 @@ export const priceIndex: Readonly<Record<string, PriceIndexEntry>> = {
   "2347032": {
     "name": "FOCO LED EMBUTIDO EN PISO 3W IP67",
     "sku": "",
-    "price": 10890,
+    "price": 9890,
     "variants": {
       "4213632": {
         "sku": "FLEP3C",
-        "price": 10890
+        "price": 9890
       },
       "4213633": {
         "sku": "FLEP3F",
-        "price": 10890
+        "price": 9890
       }
     }
   },
@@ -1456,15 +1456,15 @@ export const priceIndex: Readonly<Record<string, PriceIndexEntry>> = {
   "2347175": {
     "name": "FOCO LED EMBUTIDO EN PISO 9W IP67",
     "sku": "",
-    "price": 22290,
+    "price": 25790,
     "variants": {
       "4213947": {
         "sku": "FLEP9C",
-        "price": 22290
+        "price": 25790
       },
       "4213948": {
         "sku": "FLEP9F",
-        "price": 22290
+        "price": 25790
       }
     }
   },
@@ -1566,7 +1566,7 @@ export const priceIndex: Readonly<Record<string, PriceIndexEntry>> = {
   "2352646": {
     "name": "LUMINARIA LED TRI-PROOF A PRUEBA DE EXPLOSIÓN ATEX 40W",
     "sku": "LLTPATPAX40",
-    "price": 373690,
+    "price": 432790,
     "variants": {}
   },
   "2352650": {
@@ -1740,19 +1740,19 @@ export const priceIndex: Readonly<Record<string, PriceIndexEntry>> = {
   "2501112": {
     "name": "Panel LED 60x60 Slim 40W Dimerizable | Extra Plano eLIGHTS",
     "sku": "",
-    "price": 49290,
+    "price": 41190,
     "variants": {
       "4258753": {
         "sku": "PL6060BDC",
-        "price": 49290
+        "price": 41190
       },
       "4258754": {
         "sku": "PL6060BDN",
-        "price": 49290
+        "price": 41190
       },
       "4258755": {
         "sku": "PL6060BDF",
-        "price": 49290
+        "price": 41190
       }
     }
   },
@@ -1835,7 +1835,7 @@ export const priceIndex: Readonly<Record<string, PriceIndexEntry>> = {
   "2506690": {
     "name": "CANOA LED HERMÉTICA 2X18W IP65 IK07 1200 MM. PMMA",
     "sku": "CLH2X18",
-    "price": 10140,
+    "price": 9790,
     "variants": {}
   },
   "2506736": {
@@ -2071,15 +2071,15 @@ export const priceIndex: Readonly<Record<string, PriceIndexEntry>> = {
   "3398236": {
     "name": "FAROL ORNAMENTAL FREYA 10W IP65 60CM.",
     "sku": "",
-    "price": 46690,
+    "price": 53190,
     "variants": {
       "5957536": {
         "sku": "FOF10C",
-        "price": 46690
+        "price": 53190
       },
       "5957537": {
         "sku": "FOF10F",
-        "price": 46690
+        "price": 53190
       }
     }
   },
@@ -2164,15 +2164,15 @@ export const priceIndex: Readonly<Record<string, PriceIndexEntry>> = {
   "3724234": {
     "name": "AMPOLLETA LED DICROICA 6W GU10 OPAL",
     "sku": "",
-    "price": 1990,
+    "price": 1390,
     "variants": {
       "6232152": {
         "sku": "ALE6GC",
-        "price": 1990
+        "price": 1390
       },
       "6232162": {
         "sku": "ALE6GF",
-        "price": 1990
+        "price": 1390
       }
     }
   },
@@ -2244,15 +2244,15 @@ export const priceIndex: Readonly<Record<string, PriceIndexEntry>> = {
   "4122694": {
     "name": "CAMPANA LED UFO NF3 100W 150LM/W IP66",
     "sku": "",
-    "price": 53790,
+    "price": 58690,
     "variants": {
       "6791302": {
         "sku": "CUFONF3100F",
-        "price": 53790
+        "price": 58690
       },
       "88152836": {
         "sku": "CUFONF3100N",
-        "price": 53790
+        "price": 58690
       }
     }
   },
@@ -2308,15 +2308,15 @@ export const priceIndex: Readonly<Record<string, PriceIndexEntry>> = {
   "4129683": {
     "name": "FOCO LED EMBUTIDO EN PISO 18W IP67",
     "sku": "",
-    "price": 37590,
+    "price": 29890,
     "variants": {
       "6800407": {
         "sku": "FLEP18C",
-        "price": 37590
+        "price": 29890
       },
       "6800408": {
         "sku": "FLEP18F",
-        "price": 37590
+        "price": 29890
       }
     }
   },
@@ -2349,7 +2349,7 @@ export const priceIndex: Readonly<Record<string, PriceIndexEntry>> = {
       },
       "113961236": {
         "sku": "APB1507",
-        "price": 236490
+        "price": 248190
       },
       "113961237": {
         "sku": "APB150F",
@@ -2357,7 +2357,7 @@ export const priceIndex: Readonly<Record<string, PriceIndexEntry>> = {
       },
       "116896286": {
         "sku": "APB1501",
-        "price": 236490
+        "price": 248190
       }
     }
   },
@@ -2531,15 +2531,15 @@ export const priceIndex: Readonly<Record<string, PriceIndexEntry>> = {
       },
       "118197863": {
         "sku": "APSB80N",
-        "price": 643490
+        "price": 678290
       },
       "118197864": {
         "sku": "APSB801",
-        "price": 643490
+        "price": 678290
       },
       "118197865": {
         "sku": "APSB807",
-        "price": 643490
+        "price": 678290
       }
     }
   },
@@ -2552,23 +2552,23 @@ export const priceIndex: Readonly<Record<string, PriceIndexEntry>> = {
   "14582065": {
     "name": "ALUMBRADO PÚBLICO LED SOLAR 300W CON PANEL SOLAR  CON BRAZO PARA MONTAR EN MURO O POSTE",
     "sku": "APS300P",
-    "price": 199890,
+    "price": 209590,
     "variants": {
       "117807100": {
         "sku": "APS300P1",
-        "price": 199890
+        "price": 209590
       },
       "117807101": {
         "sku": "APS300P7",
-        "price": 199890
+        "price": 209590
       },
       "117807102": {
         "sku": "APS300PN",
-        "price": 199890
+        "price": 209590
       },
       "117807103": {
         "sku": "APS300PF",
-        "price": 199890
+        "price": 209590
       }
     }
   },
@@ -2758,7 +2758,7 @@ export const priceIndex: Readonly<Record<string, PriceIndexEntry>> = {
   "16097375": {
     "name": "CAMPANA LED UFO A PRUEBA DE EXPLOSIÓN 50W",
     "sku": "PLAPEX50F",
-    "price": 237290,
+    "price": 244890,
     "variants": {}
   },
   "16114117": {
@@ -2779,34 +2779,34 @@ export const priceIndex: Readonly<Record<string, PriceIndexEntry>> = {
   "16121675": {
     "name": "APLIQUE LED 30W DE PARED MODERNA IP65",
     "sku": "",
-    "price": 26290,
+    "price": 28890,
     "variants": {
       "111714339": {
         "sku": "",
-        "price": 26290
+        "price": 28890
       },
       "111714340": {
         "sku": "",
-        "price": 26290
+        "price": 28890
       }
     }
   },
   "16160509": {
     "name": "TORTUGA ALUMINIO OVAL C/ REJILLA E27 IP54 NEGRA",
     "sku": "TAOCRE27N",
-    "price": 4890,
+    "price": 5890,
     "variants": {}
   },
   "16166612": {
     "name": "PROYECTOR LED RGB 30W IP66 NEGRO",
     "sku": "PLCRGB30N",
-    "price": 26290,
+    "price": 28590,
     "variants": {}
   },
   "16166778": {
     "name": "PROYECTOR LED RGB 50W IP66 NEGRO",
     "sku": "PLCRGB50N",
-    "price": 39090,
+    "price": 42490,
     "variants": {}
   },
   "16273624": {
@@ -2928,7 +2928,7 @@ export const priceIndex: Readonly<Record<string, PriceIndexEntry>> = {
   "19136920": {
     "name": "ALUMBRADO PÚBLICO LED SOLAR 90W ALL IN ONE",
     "sku": "APSALL90",
-    "price": 126690,
+    "price": 144190,
     "variants": {}
   },
   "19841604": {
@@ -2940,7 +2940,7 @@ export const priceIndex: Readonly<Record<string, PriceIndexEntry>> = {
   "20450795": {
     "name": "PROYECTOR LED DE EMERGENCIA RECARGABLE SMD 100W IP66",
     "sku": "PLER100F",
-    "price": 106190,
+    "price": 115590,
     "variants": {}
   },
   "20610994": {
@@ -3450,57 +3450,57 @@ export const priceIndex: Readonly<Record<string, PriceIndexEntry>> = {
   "24657400": {
     "name": "PROYECTOR LED DE ESTADIO MODULAR 100W IP66 IK10",
     "sku": "",
-    "price": 127190,
+    "price": 134290,
     "variants": {
       "101312006": {
         "sku": "",
-        "price": 127190
+        "price": 134290
       },
       "115586181": {
         "sku": "",
-        "price": 127190
+        "price": 134290
       },
       "117590825": {
         "sku": "",
-        "price": 127190
+        "price": 134290
       }
     }
   },
   "24663380": {
     "name": "PROYECTOR LED DE ESTADIO MODULAR 200W IP66 IK10",
     "sku": "",
-    "price": 170290,
+    "price": 185290,
     "variants": {
       "101312009": {
         "sku": "",
-        "price": 170290
+        "price": 185290
       },
       "115586119": {
         "sku": "",
-        "price": 170290
+        "price": 185290
       },
       "117590851": {
         "sku": "",
-        "price": 170290
+        "price": 185290
       }
     }
   },
   "24669150": {
     "name": "PROYECTOR LED DE ESTADIO MODULAR 300W IP66 IK10",
     "sku": "",
-    "price": 246790,
+    "price": 268590,
     "variants": {
       "101312013": {
         "sku": "",
-        "price": 246790
+        "price": 268590
       },
       "115585933": {
         "sku": "",
-        "price": 246790
+        "price": 268590
       },
       "117590881": {
         "sku": "",
-        "price": 246790
+        "price": 268590
       }
     }
   },
@@ -3620,15 +3620,15 @@ export const priceIndex: Readonly<Record<string, PriceIndexEntry>> = {
   "25885210": {
     "name": "ALUMBRADO PÚBLICO LED SOLAR 100W ALL IN ONE C/CONTROL REMOTO",
     "sku": "",
-    "price": 59890,
+    "price": 69890,
     "variants": {
       "103206092": {
         "sku": "",
-        "price": 59890
+        "price": 69890
       },
       "123958764": {
         "sku": "",
-        "price": 59890
+        "price": 69890
       }
     }
   },
@@ -3683,38 +3683,38 @@ export const priceIndex: Readonly<Record<string, PriceIndexEntry>> = {
   "26797242": {
     "name": "LINEAL LED SUSPENDIDA 36W 120 CM NEGRA",
     "sku": "",
-    "price": 38690,
+    "price": 39590,
     "variants": {
       "104403454": {
         "sku": "",
-        "price": 38690
+        "price": 39590
       },
       "104403455": {
         "sku": "",
-        "price": 38690
+        "price": 39590
       },
       "104403456": {
         "sku": "",
-        "price": 38690
+        "price": 39590
       }
     }
   },
   "26797442": {
     "name": "LINEAL LED SUSPENDIDA 36W 120 CM BLANCA",
     "sku": "",
-    "price": 38690,
+    "price": 44890,
     "variants": {
       "104403732": {
         "sku": "",
-        "price": 38690
+        "price": 44890
       },
       "104403733": {
         "sku": "",
-        "price": 38690
+        "price": 44890
       },
       "104403734": {
         "sku": "",
-        "price": 38690
+        "price": 44890
       }
     }
   },
@@ -3778,19 +3778,19 @@ export const priceIndex: Readonly<Record<string, PriceIndexEntry>> = {
   "28033116": {
     "name": "FOCO LED A RIEL MONOFÁSICO 10W",
     "sku": "",
-    "price": 8900,
+    "price": 8590,
     "variants": {
       "106317008": {
         "sku": "",
-        "price": 8900
+        "price": 8590
       },
       "106317009": {
         "sku": "",
-        "price": 8900
+        "price": 8590
       },
       "106317010": {
         "sku": "",
-        "price": 8900
+        "price": 8590
       }
     }
   },
@@ -3949,11 +3949,11 @@ export const priceIndex: Readonly<Record<string, PriceIndexEntry>> = {
   "31518788": {
     "name": "CAMPANA LED UFO REGULABLE 200W 150LM/W IP66 IK10",
     "sku": "",
-    "price": 84990,
+    "price": 86690,
     "variants": {
       "112625303": {
         "sku": "",
-        "price": 84990
+        "price": 86690
       }
     }
   },
@@ -4151,7 +4151,7 @@ export const priceIndex: Readonly<Record<string, PriceIndexEntry>> = {
   "37039738": {
     "name": "SEÑALÉTICA DE EMERGENCIA LED SLIM 24 X 18 CM. SALIDA",
     "sku": "33716",
-    "price": 22890,
+    "price": 33290,
     "variants": {}
   },
   "37379454": {
