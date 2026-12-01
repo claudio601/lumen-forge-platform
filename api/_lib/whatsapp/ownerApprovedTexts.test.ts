@@ -64,8 +64,7 @@ const APPROVALS = [
   'dueño 11-11 tabla, sin la pregunta final (#176)',
   'heredado de main antes del 11-11',
   'heredado de main antes del 11-11 · ortografía con el OK del 11-11',
-  'pendiente OK del dueño (16-11)',
-  'pendiente OK del dueño (16-11): #185, reescritura del MSG_MEDIA anterior, sin OK literal anotado',
+  'dueño 01-12, chat',
   'dueño 13-11, decisión 1A (#185)',
   'texto A, dueño 16-10 (#88)',
   'texto B, dueño 16-10 (#88)',
@@ -83,8 +82,8 @@ interface Approved { text: string; source: Approval }
 
 const ORTO: Approval = 'heredado de main antes del 11-11 · ortografía con el OK del 11-11';
 const HEREDADO: Approval = 'heredado de main antes del 11-11';
-const PENDIENTE: Approval = 'pendiente OK del dueño (16-11)';
-const MEDIA_185: Approval = 'pendiente OK del dueño (16-11): #185, reescritura del MSG_MEDIA anterior, sin OK literal anotado';
+// 01-12-2026: el dueño aprobó en el chat los textos de archivos y audios y el nuevo MSG_WAIT_DELIVERY.
+const OK_0112: Approval = 'dueño 01-12, chat';
 const PR_173: Approval = '#173 (12-11), plan del 11-11 visto por el dueño, sin OK literal anotado';
 // Fase 3B: el resumen antes del cierre (decisiones del dueño del 16-11-2026, codex-claude/2026-11-16-bot-fase3/).
 const RESUMEN: Approval = 'dueño 16-11';
@@ -118,12 +117,12 @@ const CONSTANTS: Record<string, Approved> = {
     source: 'dueño 16-10, solo correo (#85)',
   },
   MSG_MEDIA_NOTICE: { text: MEDIA_NOTICE, source: 'dueño 13-11, decisión 1A (#185)' },
-  MSG_MEDIA_ASK: { text: MEDIA_ASK, source: MEDIA_185 },
-  MSG_MEDIA: { text: MEDIA_NOTICE + '\n\n' + MEDIA_ASK, source: MEDIA_185 },
-  MSG_VOICE_NOTICE: { text: VOICE_NOTICE, source: PENDIENTE },
-  MSG_VOICE: { text: VOICE_NOTICE + '\n\n' + MEDIA_ASK, source: PENDIENTE },
-  MSG_MEDIA_PENDING: { text: 'Cuéntanos tu respuesta por escrito y seguimos con tu solicitud.', source: PENDIENTE },
-  MSG_VOICE_WRITE: { text: 'Cuéntanos por escrito lo que necesitas.', source: PENDIENTE },
+  MSG_MEDIA_ASK: { text: MEDIA_ASK, source: OK_0112 },
+  MSG_MEDIA: { text: MEDIA_NOTICE + '\n\n' + MEDIA_ASK, source: OK_0112 },
+  MSG_VOICE_NOTICE: { text: VOICE_NOTICE, source: OK_0112 },
+  MSG_VOICE: { text: VOICE_NOTICE + '\n\n' + MEDIA_ASK, source: OK_0112 },
+  MSG_MEDIA_PENDING: { text: 'Cuéntanos tu respuesta por escrito y seguimos con tu solicitud.', source: OK_0112 },
+  MSG_VOICE_WRITE: { text: 'Cuéntanos por escrito lo que necesitas.', source: OK_0112 },
   MSG_EXECUTIVE: {
     text: 'Perfecto 👍 Si prefieres hablar directamente con un ejecutivo, puedes escribirle por correo:\n📩 claudio@elights.cl\n📩 constanza@elights.cl\n\nDe todas formas, si quieres, también puedo ayudarte a dejar tu solicitud lista para cotización por acá.',
     source: ORTO,
@@ -139,7 +138,7 @@ const CONSTANTS: Record<string, Approved> = {
   MSG_EMAIL_SHORT: { text: 'Para registrar tu solicitud necesito tu correo de contacto.', source: HEREDADO },
   OWN_EMAIL_NOTE: { text: 'Ese correo es de eLIGHTS: necesito tu propio correo, de tu empresa o personal.', source: PR_173 },
   MSG_WAIT: { text: 'No tienes que hacer nada más. Te enviaremos la cotización por correo el mismo día hábil.', source: PR_173 },
-  MSG_WAIT_DELIVERY: { text: 'El plazo y el costo del despacho van en la cotización, que te enviaremos por correo el mismo día hábil.', source: PENDIENTE },
+  MSG_WAIT_DELIVERY: { text: 'En la cotización, que te enviaremos por correo el mismo día hábil, te indicamos cómo se despacha tu pedido.', source: OK_0112 },
   MSG_Q_PRICE: {
     text: 'Claudio Quero revisará el precio y la disponibilidad y te responderá por correo el mismo día hábil. ¿Cuál es tu correo?',
     source: 'dueño 11-11 tabla',

@@ -158,8 +158,8 @@ export const MSG_MEDIA_ASK = 'Cu\u00e9ntanos por escrito qu\u00e9 producto neces
 export const MSG_MEDIA = MSG_MEDIA_NOTICE + '\n\n' + MSG_MEDIA_ASK;
 // [ARCHIVOS] Un audio (una nota de voz) o un video sin texto suele ser la respuesta del cliente dicha en voz alta: no
 // llega al flujo. Se le pide escribirla, siempre (tambien dentro de la rafaga de archivos), y no se le pide mandarla
-// por correo. TEXTOS NUEVOS (revision del 13-11-2026): MSG_VOICE_NOTICE, MSG_MEDIA_PENDING y MSG_VOICE_WRITE esperan
-// el OK del dueno.
+// por correo. MSG_VOICE_NOTICE, MSG_MEDIA_PENDING y MSG_VOICE_WRITE (revision del 13-11-2026): OK del dueno el
+// 01-12-2026, junto con MSG_MEDIA_NOTICE y MSG_MEDIA_ASK.
 export const MSG_VOICE_NOTICE = 'Por WhatsApp no podemos escuchar audios ni ver videos.';
 export const MSG_VOICE = MSG_VOICE_NOTICE + '\n\n' + MSG_MEDIA_ASK;
 /** [ARCHIVOS] Despues del aviso, fuera de la etapa 1, con una pregunta del bot pendiente: seguir por escrito. */
@@ -215,8 +215,9 @@ export const OWN_EMAIL_NOTE = 'Ese correo es de eLIGHTS: necesito tu propio corr
 // [PLAZO] Dueno (2026-11-11, decision 4 de la especificacion): el bot promete la respuesta "el mismo dia
 // habil", como la web. Solo con el negocio registrado y cuando el cliente pregunta que sigue o cuanto demora.
 export const MSG_WAIT = 'No tienes que hacer nada m\u00e1s. Te enviaremos la cotizaci\u00f3n por correo el mismo d\u00eda h\u00e1bil.';
-// [PLAZO] Despacho o retiro despues del cierre: el bot no promete plazos de entrega; van en la cotizacion.
-export const MSG_WAIT_DELIVERY = 'El plazo y el costo del despacho van en la cotizaci\u00f3n, que te enviaremos por correo el mismo d\u00eda h\u00e1bil.';
+// [PLAZO] Despacho o retiro despues del cierre: el bot no promete plazos ni costo de despacho (dueno, 01-12-2026):
+// fuera de la zona sin costo va por pagar o con retiro, y la cotizacion dice como se despacha.
+export const MSG_WAIT_DELIVERY = 'En la cotizaci\u00f3n, que te enviaremos por correo el mismo d\u00eda h\u00e1bil, te indicamos c\u00f3mo se despacha tu pedido.';
 // [PREGUNTA] Textos aprobados por el dueno (2026-11-11, propuesta-dueno.md): pregunta por precio o stock, por ficha
 // tecnica o una duda tecnica, y por la ubicacion. El bot no contesta precios, stock ni asesoria tecnica.
 export const MSG_Q_PRICE = 'Claudio Quero revisar\u00e1 el precio y la disponibilidad y te responder\u00e1 por correo el mismo d\u00eda h\u00e1bil. \u00bfCu\u00e1l es tu correo?';
