@@ -74,6 +74,21 @@ describe('especificaciones agrupadas como en las fichas BESTLED', () => {
     expect(specs.construccion).toEqual([{ label: 'Venta', value: 'Por unidad' }]);
   });
 
+  it('etiquetas sin regla del informe de la #224 (01-12-2026): cada una en su grupo', () => {
+    const { specs, unknownLabels } = groupSpecs(
+      table([
+        ['Caja individual', '250 x 135 x 70 mm'],
+        ['Caja máster', '10 unidades'],
+        ['Fijación', 'Muro'],
+        ['Peso unitario', '1,2 kg'],
+        ['Distribución fotométrica medida', 'Simétrica'],
+      ]),
+    );
+    expect(unknownLabels).toEqual([]);
+    expect(specs.electricos).toEqual([{ label: 'Distribución fotométrica medida', value: 'Simétrica' }]);
+    expect(specs.construccion.map(r => r.label)).toEqual(['Peso', 'Fijación', 'Caja individual', 'Caja máster']);
+  });
+
   it('una etiqueta desconocida queda en Construcción y operación y se informa', () => {
     const { specs, unknownLabels } = groupSpecs(table([['Color del cable', 'Rojo']]));
     expect(specs.construccion).toEqual([{ label: 'Color del cable', value: 'Rojo' }]);

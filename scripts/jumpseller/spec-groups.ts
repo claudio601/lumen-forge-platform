@@ -55,6 +55,7 @@ const RULES: Rule[] = [
   [/^temperatura (de )?color °k$/, 'electricos'],
   [/^(cri( ra)?|indice de reproduccion cromatica( cri)?)$/, 'electricos', 'Índice cromático (CRI)'],
   [/^codigo fotometrico$/, 'electricos', 'Código fotométrico'],
+  [/^distribucion fotometrica( medida)?$/, 'electricos'],
   // Sensores de movimiento: van a «Componentes y control» y conservan su nombre (antes de la
   // regla general de ángulo, que los llamaría «Ángulo de apertura»).
   [/^tipo de sensor$/, 'componentes', 'Tipo de sensor'],
@@ -106,9 +107,9 @@ const RULES: Rule[] = [
   [/^(alto|ancho|largo|profundidad|espesor|altura|horizontal|diametro|tamano)( |$)/, 'construccion'],
   [/^(lado total$|manguito |brazo )/, 'construccion'],
   [/empotrado|^tamano de (foco|lampara|trabajo)$|^dimension producto/, 'construccion'],
-  [/^peso( unit)?$/, 'construccion', 'Peso'],
+  [/^peso( unit| unitario)?$/, 'construccion', 'Peso'],
   [/^peso (neto|total)$/, 'construccion'],
-  [/^(montaje|instalacion|soportes|canastillo|punteras|entrada del cable|entradas de cable|accesorios para montar|dimension estaca)$/, 'construccion'],
+  [/^(montaje|instalacion|fijacion|soportes|canastillo|punteras|entrada del cable|entradas de cable|accesorios para montar|dimension estaca)$/, 'construccion'],
   [/^(fijacion al poste|vuelo al eje del poste|superficie al viento|tornilleria)$/, 'construccion'],
   [/^distancia de (instalacion|aplicacion) sugerida$/, 'construccion', 'Distancia de instalación sugerida'],
   [/^area recomendada$/, 'construccion', 'Área recomendada'],
@@ -121,7 +122,7 @@ const RULES: Rule[] = [
   [/^(packaging|packaking|packeging) (individual|x unidad)$/, 'construccion', 'Packaging individual'],
   [/^(packaging|packaking|packeging) (x|por) mayor$/, 'construccion', 'Packaging por mayor'],
   [/^(packaging|packaging total)$/, 'construccion', 'Packaging'],
-  [/^(medidas de caja|dimension caja|peso de caja|peso x caja|unidades x caja)$/, 'construccion'],
+  [/^(medidas de caja|dimension caja|peso de caja|peso x caja|unidades x caja|caja individual|caja master)$/, 'construccion'],
   [/^venta$/, 'construccion', 'Venta'],
 ];
 
