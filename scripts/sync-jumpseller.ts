@@ -31,7 +31,7 @@ import { buildDescriptions, diffDescriptions, renderDescriptionsReport } from '.
 import { buildOgImageFacts, createImageProbe, renderOgImagesReport, summarizeOgImages, type ImageFetch } from './jumpseller/og-images';
 import { buildDatasheets, DATASHEETS_DEADLINE_MS, renderDatasheetsReport, summarizeDatasheets } from './jumpseller/datasheets';
 import { editorialOverlay } from '../src/data/catalog/overlay/editorial';
-import { diffCatalog, renderDiffMarkdown, type BaselineEntry, type BenchmarkPrice } from './jumpseller/diff';
+import { diffCatalog, renderDiffMarkdown, type BaselineEntry } from './jumpseller/diff';
 import {
   OUTPUT_PATHS,
   findForbiddenKeys,
@@ -417,8 +417,7 @@ export async function runSync(opts: SyncOptions): Promise<number> {
 
   // 7. Informe (reports/ está en .gitignore)
   const diff = diffCatalog(baseline, next, baselineLabel);
-  const benchmark = readJson<{ prices: BenchmarkPrice[] }>(root, 'scripts/jumpseller/benchmark-2026-03-18.json').prices;
-  const markdown = renderDiffMarkdown(diff, { snapshotHash: hash, excluded: result.excluded, benchmark, next, duplicateSkus });
+  const markdown = renderDiffMarkdown(diff, { snapshotHash: hash, excluded: result.excluded, next, duplicateSkus });
   const descriptionsReport = renderDescriptionsReport(
     desc,
     previousDescriptions ? diffDescriptions(previousDescriptions, desc.descriptions) : null,

@@ -105,7 +105,7 @@ function fakeImages(status: (url: string) => number = () => 206) {
 function tempRoot(): string {
   const root = mkdtempSync(join(tmpdir(), 'sync-js-'));
   mkdirSync(join(root, 'scripts/jumpseller'), { recursive: true });
-  for (const f of ['denylist.json', 'benchmark-2026-03-18.json']) {
+  for (const f of ['denylist.json']) {
     cpSync(join(__dirname, 'jumpseller', f), join(root, 'scripts/jumpseller', f));
   }
   return root;
@@ -282,7 +282,8 @@ describe('sincronización completa', () => {
     const md = readFileSync(join(root, 'reports/jumpseller-sync/diff.md'), 'utf8');
     expect(md).toContain('Productos que salen del sitio');
     expect(md).toContain('4320902');
-    expect(md).toContain('benchmark de mercado');
+    // La tabla de precios ajustados a mano el 18-03-2026 salió del informe (dueño, 01-12-2026)
+    expect(md).not.toContain('benchmark de mercado');
   });
 
   it('el costo (cost_per_item), el stock y la descripción cruda nunca llegan a la salida', async () => {
