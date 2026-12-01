@@ -40,12 +40,6 @@ export interface VariantPriceChange {
   flagged: boolean;
 }
 
-export interface BenchmarkPrice {
-  jumpseller_id: number;
-  name: string;
-  price: number;
-}
-
 export interface CatalogDiff {
   baselineLabel: string;
   beforeCount: number;
@@ -119,7 +113,6 @@ export function renderDiffMarkdown(
   opts: {
     snapshotHash: string;
     excluded: Exclusion[];
-    benchmark?: BenchmarkPrice[];
     next: SnapshotProduct[];
     duplicateSkus?: { sku: string; jumpseller_ids: number[] }[];
   },
@@ -183,17 +176,6 @@ export function renderDiffMarkdown(
     L.push('| SKU | Productos |', '|---|---|');
     for (const d of opts.duplicateSkus) {
       L.push(`| ${d.sku} | ${d.jumpseller_ids.map(id => `${id} ${nameOf.get(id) ?? ''}`.trim()).join('<br>')} |`);
-    }
-    L.push('');
-  }
-  if (opts.benchmark?.length) {
-    const nextById = new Map(opts.next.map(p => [p.jumpseller_id, p]));
-    L.push('## Precios ajustados a mano el 18-03-2026 (benchmark de mercado)', '');
-    L.push('Estos precios se cambiaron solo en el sitio nuevo y nunca en Jumpseller. Si se deben mantener, hay que actualizarlos **en Jumpseller**: desde ahora el sitio muestra el precio de Jumpseller.', '');
-    L.push('| ID Jumpseller | Producto | Benchmark 18-03 | Jumpseller hoy |', '|---|---|---|---|');
-    for (const b of opts.benchmark) {
-      const now = nextById.get(b.jumpseller_id);
-      L.push(`| ${b.jumpseller_id} | ${b.name} | ${clp(b.price)} | ${now ? clp(now.price) : 'no publicado'} |`);
     }
     L.push('');
   }
