@@ -29,7 +29,7 @@ describe('[PREGUNTA] los textos aprobados, tal cual', () => {
     expect(flow.MSG_Q_PRICE).toBe('Claudio Quero revisará el precio y la disponibilidad y te responderá por correo el mismo día hábil. ¿Cuál es tu correo?');
     expect(flow.MSG_Q_TECH).toBe('Claudio Quero revisará tu consulta y te responderá por correo el mismo día hábil. ¿Cuál es tu correo?');
     expect(flow.MSG_LOCATION).toBe('Somos una tienda online con bodega en Quinta Normal y despachamos a todo Chile.');
-    expect(flow.MSG_WAIT_DELIVERY).toBe('El plazo y el costo del despacho van en la cotización, que te enviaremos por correo el mismo día hábil.');
+    expect(flow.MSG_WAIT_DELIVERY).toBe('En la cotización, que te enviaremos por correo el mismo día hábil, te indicamos cómo se despacha tu pedido.');
     expect(flow.MSG_Q_PRICE_HAS_EMAIL + ' ¿Cuál es tu correo?').toBe(flow.MSG_Q_PRICE);
     expect(flow.MSG_Q_TECH_HAS_EMAIL + ' ¿Cuál es tu correo?').toBe(flow.MSG_Q_TECH);
   });

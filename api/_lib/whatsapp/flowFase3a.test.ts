@@ -187,7 +187,7 @@ describe('punto 3: el despacho preguntado dos veces', () => {
   });
 
   it('el texto de MSG_WAIT_DELIVERY no cambia', () => {
-    expect(flow.MSG_WAIT_DELIVERY).toBe('El plazo y el costo del despacho van en la cotización, que te enviaremos por correo el mismo día hábil.');
+    expect(flow.MSG_WAIT_DELIVERY).toBe('En la cotización, que te enviaremos por correo el mismo día hábil, te indicamos cómo se despacha tu pedido.');
   });
 });
 

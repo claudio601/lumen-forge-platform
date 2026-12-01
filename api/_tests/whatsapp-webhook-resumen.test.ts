@@ -13,7 +13,7 @@
 import { Readable } from 'node:stream';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { createFakeRedis, fakeFetch, UPSTASH_URL } from './fakeUpstash.js';
-import { MSG4, MSG_DEAL_FAILED, MSG_REGISTERED_SHORT, MSG_SUMMARY_FIX, MSG_WAIT } from '../_lib/whatsapp/flowEngine.js';
+import { MSG4, MSG_DEAL_FAILED, MSG_REGISTERED_SHORT, MSG_SUMMARY_FIX, MSG_WAIT, MSG_WAIT_DELIVERY } from '../_lib/whatsapp/flowEngine.js';
 
 const sim = vi.hoisted(() => ({
   claude: new Map<string, { parsed: Record<string, unknown>; delayMs?: number }>(),
@@ -539,7 +539,7 @@ describe('(ronda 5) la línea textual y un solo aviso por el webhook', () => {
     await closeWithSummary(hook, PANELS, PANELS_CLAUDE);
     const notes = sim.notes.length;
     claude('¿Hacen envío a Rancagua?', { comuna_o_ciudad: 'Rancagua' });
-    expect(await post(hook, '¿Hacen envío a Rancagua?')).toContain('despacho');
+    expect(await post(hook, '¿Hacen envío a Rancagua?')).toContain(MSG_WAIT_DELIVERY);
     expectUnappliedNote(notes, '¿Hacen envío a Rancagua?');
     expect(sim.notified).toBe(1);
     expect((await snapshot()).flow.captured).toMatchObject({ comuna_o_ciudad: 'Maipú' });
