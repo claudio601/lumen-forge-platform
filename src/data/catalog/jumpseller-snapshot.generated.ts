@@ -4,7 +4,7 @@
 
 import type { SnapshotProduct } from './jumpseller.types';
 
-export const SNAPSHOT_HASH = '5bf2da3d4d48';
+export const SNAPSHOT_HASH = '7c371148f7ed';
 
 export const jumpsellerSnapshot: SnapshotProduct[] = [
   {
@@ -156,7 +156,7 @@ export const jumpsellerSnapshot: SnapshotProduct[] = [
     "name": "PROYECTOR LED ANTIVANDÁLICO 70W IP66",
     "permalink": "proyector-led-antivandalico-70w-ip66",
     "sku": "CHIPX70NF",
-    "price": 27290,
+    "price": 31090,
     "brand": "JIE",
     "featured": false,
     "categories": [
@@ -269,7 +269,7 @@ export const jumpsellerSnapshot: SnapshotProduct[] = [
     "name": "PROYECTOR LED ANTIVANDÁLICO 200W IP66",
     "permalink": "proyector-led-antivandalico-200w-ip66",
     "sku": "CHIPX200",
-    "price": 84290,
+    "price": 94190,
     "brand": "JIE",
     "featured": false,
     "categories": [
@@ -424,7 +424,7 @@ export const jumpsellerSnapshot: SnapshotProduct[] = [
     "name": "FUENTE DE PODER SWITCHING 100W 12V 8A INTERIOR PERFORADA",
     "permalink": "fuente-de-poder-switching-100w-12v-8a-interior-perforada",
     "sku": "FU100I",
-    "price": 12790,
+    "price": 13690,
     "brand": "CHUHAN",
     "featured": false,
     "categories": [
@@ -1322,7 +1322,7 @@ export const jumpsellerSnapshot: SnapshotProduct[] = [
     "name": "PANEL LED CUADRADO EMBUTIDO 3W IP44",
     "permalink": "panel-led-cuadrado-embutido-3w-ip20",
     "sku": "",
-    "price": 2090,
+    "price": 2290,
     "brand": "JIE",
     "featured": false,
     "categories": [
@@ -1374,7 +1374,7 @@ export const jumpsellerSnapshot: SnapshotProduct[] = [
       {
         "id": 95288390,
         "sku": "PLCE3C",
-        "price": 2090,
+        "price": 2290,
         "options": [
           {
             "name": "Color de temperatura",
@@ -1385,7 +1385,7 @@ export const jumpsellerSnapshot: SnapshotProduct[] = [
       {
         "id": 120885597,
         "sku": "PLCE3N",
-        "price": 2090,
+        "price": 2290,
         "options": [
           {
             "name": "Color de temperatura",
@@ -1396,7 +1396,7 @@ export const jumpsellerSnapshot: SnapshotProduct[] = [
       {
         "id": 120885599,
         "sku": "PLCE3F",
-        "price": 2090,
+        "price": 2290,
         "options": [
           {
             "name": "Color de temperatura",
@@ -1816,7 +1816,7 @@ export const jumpsellerSnapshot: SnapshotProduct[] = [
     "name": "PANEL LED CUADRADO SOBREPUESTO 6W IP44",
     "permalink": "panel-led-cuadrado-sobrepuesto-6w-ip44",
     "sku": "",
-    "price": 2590,
+    "price": 2290,
     "brand": "JIE",
     "featured": false,
     "categories": [
@@ -1858,7 +1858,7 @@ export const jumpsellerSnapshot: SnapshotProduct[] = [
       {
         "id": 94979071,
         "sku": "",
-        "price": 2590,
+        "price": 2290,
         "options": [
           {
             "name": "Color de temperatura",
@@ -1869,7 +1869,7 @@ export const jumpsellerSnapshot: SnapshotProduct[] = [
       {
         "id": 120885622,
         "sku": "",
-        "price": 2590,
+        "price": 2290,
         "options": [
           {
             "name": "Color de temperatura",
@@ -1880,7 +1880,7 @@ export const jumpsellerSnapshot: SnapshotProduct[] = [
       {
         "id": 120885625,
         "sku": "",
-        "price": 2590,
+        "price": 2290,
         "options": [
           {
             "name": "Color de temperatura",
@@ -1895,7 +1895,7 @@ export const jumpsellerSnapshot: SnapshotProduct[] = [
     "name": "PANEL LED CUADRADO SOBREPUESTO 12W IP44",
     "permalink": "panel-led-cuadrado-sobrepuesto-12w-ip44",
     "sku": "",
-    "price": 3790,
+    "price": 3490,
     "brand": "JIE",
     "featured": false,
     "categories": [
@@ -1937,7 +1937,7 @@ export const jumpsellerSnapshot: SnapshotProduct[] = [
       {
         "id": 94988327,
         "sku": "",
-        "price": 3790,
+        "price": 3490,
         "options": [
           {
             "name": "Color de temperatura",
@@ -1948,7 +1948,7 @@ export const jumpsellerSnapshot: SnapshotProduct[] = [
       {
         "id": 120885511,
         "sku": "",
-        "price": 3790,
+        "price": 3490,
         "options": [
           {
             "name": "Color de temperatura",
@@ -1959,7 +1959,7 @@ export const jumpsellerSnapshot: SnapshotProduct[] = [
       {
         "id": 120885514,
         "sku": "",
-        "price": 3790,
+        "price": 3490,
         "options": [
           {
             "name": "Color de temperatura",
@@ -2339,7 +2339,7 @@ export const jumpsellerSnapshot: SnapshotProduct[] = [
     "name": "FOCO LED COB BASCULANTE 5W IP44 MARCO BLANCO",
     "permalink": "foco-led-cob-basculante-5w-ip44-marco-blanco",
     "sku": "FLCB5B",
-    "price": 6590,
+    "price": 8190,
     "brand": "JIE",
     "featured": false,
     "categories": [
@@ -2361,7 +2361,7 @@ export const jumpsellerSnapshot: SnapshotProduct[] = [
       {
         "id": 4165318,
         "sku": "FLCB5BC",
-        "price": 6590,
+        "price": 8190,
         "options": [
           {
             "name": "Color",
@@ -2372,7 +2372,7 @@ export const jumpsellerSnapshot: SnapshotProduct[] = [
       {
         "id": 4165319,
         "sku": "FLCB5BF",
-        "price": 6590,
+        "price": 8190,
         "options": [
           {
             "name": "Color",
@@ -2737,7 +2737,7 @@ export const jumpsellerSnapshot: SnapshotProduct[] = [
     "name": "PROYECTOR LED RGB 20W IP66 NEGRO",
     "permalink": "proyector-led-cob-rgb-20w-ip66",
     "sku": "PLCRGB20N",
-    "price": 21590,
+    "price": 23490,
     "brand": "JIE",
     "featured": false,
     "categories": [
@@ -2792,7 +2792,7 @@ export const jumpsellerSnapshot: SnapshotProduct[] = [
     "name": "PROYECTOR LED DE EMERGENCIA RECARGABLE SMD 20W IP66",
     "permalink": "proyector-led-de-emergencia-recargable-smd-20w-ip66",
     "sku": "PLER20F",
-    "price": 40590,
+    "price": 46190,
     "brand": "JIE",
     "featured": false,
     "categories": [
@@ -2847,7 +2847,7 @@ export const jumpsellerSnapshot: SnapshotProduct[] = [
     "name": "PROYECTOR LED DE EMERGENCIA RECARGABLE SMD 30W IP66",
     "permalink": "proyector-led-de-emergencia-recargable-smd-30w-ip66",
     "sku": "PLER30F",
-    "price": 60790,
+    "price": 69090,
     "brand": "JIE",
     "featured": false,
     "categories": [
@@ -2892,7 +2892,7 @@ export const jumpsellerSnapshot: SnapshotProduct[] = [
     "name": "PROYECTOR LED DE EMERGENCIA RECARGABLE SMD 50W IP66",
     "permalink": "proyector-led-de-emergencia-recargable-smd-50w-ip66",
     "sku": "PLER50F",
-    "price": 75790,
+    "price": 86190,
     "brand": "JIE",
     "featured": false,
     "categories": [
@@ -3413,7 +3413,7 @@ export const jumpsellerSnapshot: SnapshotProduct[] = [
     "name": "TUBO LED VIDRIO TRANSPARENTE 9W 60CM. 220V LUZ CÁLIDA",
     "permalink": "tubo-led-vidrio-transparente-9w-60cm-220v",
     "sku": "TLVT9W60220V",
-    "price": 1990,
+    "price": 1890,
     "brand": "JIE",
     "featured": false,
     "categories": [
@@ -3908,7 +3908,7 @@ export const jumpsellerSnapshot: SnapshotProduct[] = [
     "name": "CINTA LED INTERIOR 14.4W SMD 5050 60LEDs/m 5mt. 12V. VERDE",
     "permalink": "cinta-led-interior-14.4w-smd-5050-60leds/m-5mt-12v-verde",
     "sku": "CLI50506012VV",
-    "price": 13590,
+    "price": 15090,
     "brand": "JIE",
     "featured": false,
     "categories": [
@@ -4008,7 +4008,7 @@ export const jumpsellerSnapshot: SnapshotProduct[] = [
     "name": "CINTA LED EXTERIOR 14.4W SMD 5050 60LEDs/m 5mt. 12V. ROJO",
     "permalink": "cinta-led-exterior-14.4w-smd-5050-60leds/m-5mt-12v-rojo",
     "sku": "CLE50506012VR",
-    "price": 13690,
+    "price": 15090,
     "brand": "JIE",
     "featured": false,
     "categories": [
@@ -4033,7 +4033,7 @@ export const jumpsellerSnapshot: SnapshotProduct[] = [
     "name": "CINTA LED EXTERIOR 14.4W SMD 5050 60LEDs/m 5mt. 12V. AZUL",
     "permalink": "cinta-led-exterior-14.4w-smd-5050-60leds/m-5mt-12v-azul",
     "sku": "CLE50506012VA",
-    "price": 13690,
+    "price": 15090,
     "brand": "JIE",
     "featured": false,
     "categories": [
@@ -4058,7 +4058,7 @@ export const jumpsellerSnapshot: SnapshotProduct[] = [
     "name": "CINTA LED EXTERIOR 14.4W SMD 5050 60LEDs/m 5mt. 12V. VERDE",
     "permalink": "cinta-led-exterior-14.4w-smd-5050-60leds/m-5mt-12v-verde",
     "sku": "CLE50506012VV",
-    "price": 13690,
+    "price": 15090,
     "brand": "JIE",
     "featured": false,
     "categories": [
@@ -4083,7 +4083,7 @@ export const jumpsellerSnapshot: SnapshotProduct[] = [
     "name": "CINTA LED EXTERIOR 14.4W SMD 5050 60LEDs/m 5mt. 12V. AMARILLO",
     "permalink": "cinta-led-exterior-14.4w-smd-5050-60leds/m-5mt-12v-amarillo",
     "sku": "CLE50506012VAM",
-    "price": 13690,
+    "price": 15090,
     "brand": "JIE",
     "featured": false,
     "categories": [
@@ -5265,7 +5265,7 @@ export const jumpsellerSnapshot: SnapshotProduct[] = [
     "name": "FOCO LED EMBUTIDO EN PISO 3W IP67",
     "permalink": "foco-led-embutido-en-piso-3w-ip67",
     "sku": "",
-    "price": 10890,
+    "price": 9890,
     "brand": "JIE",
     "featured": false,
     "categories": [
@@ -5302,7 +5302,7 @@ export const jumpsellerSnapshot: SnapshotProduct[] = [
       {
         "id": 4213632,
         "sku": "FLEP3C",
-        "price": 10890,
+        "price": 9890,
         "options": [
           {
             "name": "Color",
@@ -5313,7 +5313,7 @@ export const jumpsellerSnapshot: SnapshotProduct[] = [
       {
         "id": 4213633,
         "sku": "FLEP3F",
-        "price": 10890,
+        "price": 9890,
         "options": [
           {
             "name": "Color",
@@ -5459,7 +5459,7 @@ export const jumpsellerSnapshot: SnapshotProduct[] = [
     "name": "FOCO LED EMBUTIDO EN PISO 9W IP67",
     "permalink": "foco-led-embutido-en-piso-9w-ip67",
     "sku": "",
-    "price": 22290,
+    "price": 25790,
     "brand": "JIE",
     "featured": false,
     "categories": [
@@ -5501,7 +5501,7 @@ export const jumpsellerSnapshot: SnapshotProduct[] = [
       {
         "id": 4213947,
         "sku": "FLEP9C",
-        "price": 22290,
+        "price": 25790,
         "options": [
           {
             "name": "Color",
@@ -5512,7 +5512,7 @@ export const jumpsellerSnapshot: SnapshotProduct[] = [
       {
         "id": 4213948,
         "sku": "FLEP9F",
-        "price": 22290,
+        "price": 25790,
         "options": [
           {
             "name": "Color",
@@ -5837,7 +5837,7 @@ export const jumpsellerSnapshot: SnapshotProduct[] = [
     "name": "LUMINARIA LED TRI-PROOF A PRUEBA DE EXPLOSIÓN ATEX 40W",
     "permalink": "luminaria-led-tri-proof-a-prueba-de-explosion-atex-40w",
     "sku": "LLTPATPAX40",
-    "price": 373690,
+    "price": 432790,
     "brand": "WAROM",
     "featured": false,
     "categories": [
@@ -6390,7 +6390,7 @@ export const jumpsellerSnapshot: SnapshotProduct[] = [
     "name": "Panel LED 60x60 Slim 40W Dimerizable | Extra Plano eLIGHTS",
     "permalink": "panel-led-60x60-slim-40w-dimerizable",
     "sku": "",
-    "price": 49290,
+    "price": 41190,
     "brand": "JIE",
     "featured": false,
     "categories": [
@@ -6407,7 +6407,7 @@ export const jumpsellerSnapshot: SnapshotProduct[] = [
       {
         "id": 4258753,
         "sku": "PL6060BDC",
-        "price": 49290,
+        "price": 41190,
         "options": [
           {
             "name": "Color",
@@ -6418,7 +6418,7 @@ export const jumpsellerSnapshot: SnapshotProduct[] = [
       {
         "id": 4258754,
         "sku": "PL6060BDN",
-        "price": 49290,
+        "price": 41190,
         "options": [
           {
             "name": "Color",
@@ -6429,7 +6429,7 @@ export const jumpsellerSnapshot: SnapshotProduct[] = [
       {
         "id": 4258755,
         "sku": "PL6060BDF",
-        "price": 49290,
+        "price": 41190,
         "options": [
           {
             "name": "Color",
@@ -6704,7 +6704,7 @@ export const jumpsellerSnapshot: SnapshotProduct[] = [
     "name": "CANOA LED HERMÉTICA 2X18W IP65 IK07 1200 MM. PMMA",
     "permalink": "canoa-led-hermetica-2x18w-ip65-ik07-1200-mm-pmma-4",
     "sku": "CLH2X18",
-    "price": 10140,
+    "price": 9790,
     "brand": "JIE",
     "featured": false,
     "categories": [
@@ -7640,7 +7640,7 @@ export const jumpsellerSnapshot: SnapshotProduct[] = [
     "name": "FAROL ORNAMENTAL FREYA 10W IP65 60CM.",
     "permalink": "farol-ornamental-freya-10w-ip65-60-cm",
     "sku": "",
-    "price": 46690,
+    "price": 53190,
     "brand": "JIE",
     "featured": false,
     "categories": [
@@ -7677,7 +7677,7 @@ export const jumpsellerSnapshot: SnapshotProduct[] = [
       {
         "id": 5957536,
         "sku": "FOF10C",
-        "price": 46690,
+        "price": 53190,
         "options": [
           {
             "name": "Color",
@@ -7688,7 +7688,7 @@ export const jumpsellerSnapshot: SnapshotProduct[] = [
       {
         "id": 5957537,
         "sku": "FOF10F",
-        "price": 46690,
+        "price": 53190,
         "options": [
           {
             "name": "Color",
@@ -7980,7 +7980,7 @@ export const jumpsellerSnapshot: SnapshotProduct[] = [
     "name": "AMPOLLETA LED DICROICA 6W GU10 OPAL",
     "permalink": "ampolleta-led-dicroica-6w-gu10-opal",
     "sku": "",
-    "price": 1990,
+    "price": 1390,
     "brand": "JIE",
     "featured": false,
     "categories": [
@@ -8002,7 +8002,7 @@ export const jumpsellerSnapshot: SnapshotProduct[] = [
       {
         "id": 6232152,
         "sku": "ALE6GC",
-        "price": 1990,
+        "price": 1390,
         "options": [
           {
             "name": "Color",
@@ -8013,7 +8013,7 @@ export const jumpsellerSnapshot: SnapshotProduct[] = [
       {
         "id": 6232162,
         "sku": "ALE6GF",
-        "price": 1990,
+        "price": 1390,
         "options": [
           {
             "name": "Color",
@@ -8274,7 +8274,7 @@ export const jumpsellerSnapshot: SnapshotProduct[] = [
     "name": "CAMPANA LED UFO NF3 100W 150LM/W IP66",
     "permalink": "campana-led-ufo-nf3-100w",
     "sku": "",
-    "price": 53790,
+    "price": 58690,
     "brand": "JIE",
     "featured": false,
     "categories": [
@@ -8306,7 +8306,7 @@ export const jumpsellerSnapshot: SnapshotProduct[] = [
       {
         "id": 88152836,
         "sku": "CUFONF3100N",
-        "price": 53790,
+        "price": 58690,
         "options": [
           {
             "name": "Color",
@@ -8317,7 +8317,7 @@ export const jumpsellerSnapshot: SnapshotProduct[] = [
       {
         "id": 6791302,
         "sku": "CUFONF3100F",
-        "price": 53790,
+        "price": 58690,
         "options": [
           {
             "name": "Color",
@@ -8517,7 +8517,7 @@ export const jumpsellerSnapshot: SnapshotProduct[] = [
     "name": "FOCO LED EMBUTIDO EN PISO 18W IP67",
     "permalink": "foco-led-embutido-en-piso-18w-ip67",
     "sku": "",
-    "price": 37590,
+    "price": 29890,
     "brand": "JIE",
     "featured": false,
     "categories": [
@@ -8554,7 +8554,7 @@ export const jumpsellerSnapshot: SnapshotProduct[] = [
       {
         "id": 6800407,
         "sku": "FLEP18C",
-        "price": 37590,
+        "price": 29890,
         "options": [
           {
             "name": "Color",
@@ -8565,7 +8565,7 @@ export const jumpsellerSnapshot: SnapshotProduct[] = [
       {
         "id": 6800408,
         "sku": "FLEP18F",
-        "price": 37590,
+        "price": 29890,
         "options": [
           {
             "name": "Color",
@@ -8662,7 +8662,7 @@ export const jumpsellerSnapshot: SnapshotProduct[] = [
       {
         "id": 116896286,
         "sku": "APB1501",
-        "price": 236490,
+        "price": 248190,
         "options": [
           {
             "name": "Color",
@@ -8673,7 +8673,7 @@ export const jumpsellerSnapshot: SnapshotProduct[] = [
       {
         "id": 113961236,
         "sku": "APB1507",
-        "price": 236490,
+        "price": 248190,
         "options": [
           {
             "name": "Color",
@@ -9334,7 +9334,7 @@ export const jumpsellerSnapshot: SnapshotProduct[] = [
       {
         "id": 118197864,
         "sku": "APSB801",
-        "price": 643490,
+        "price": 678290,
         "options": [
           {
             "name": "Color de Luz",
@@ -9349,7 +9349,7 @@ export const jumpsellerSnapshot: SnapshotProduct[] = [
       {
         "id": 118197865,
         "sku": "APSB807",
-        "price": 643490,
+        "price": 678290,
         "options": [
           {
             "name": "Color de Luz",
@@ -9364,7 +9364,7 @@ export const jumpsellerSnapshot: SnapshotProduct[] = [
       {
         "id": 118197863,
         "sku": "APSB80N",
-        "price": 643490,
+        "price": 678290,
         "options": [
           {
             "name": "Color de Luz",
@@ -9413,7 +9413,7 @@ export const jumpsellerSnapshot: SnapshotProduct[] = [
     "name": "ALUMBRADO PÚBLICO LED SOLAR 300W CON PANEL SOLAR  CON BRAZO PARA MONTAR EN MURO O POSTE",
     "permalink": "alumbrado-publico-led-solar-300w-con-panel-solar-con-brazo-para-montar-en-muro-o-poste",
     "sku": "APS300P",
-    "price": 199890,
+    "price": 209590,
     "brand": "JIE",
     "featured": false,
     "categories": [
@@ -9441,7 +9441,7 @@ export const jumpsellerSnapshot: SnapshotProduct[] = [
       {
         "id": 117807100,
         "sku": "APS300P1",
-        "price": 199890,
+        "price": 209590,
         "options": [
           {
             "name": "Color de Luz",
@@ -9452,7 +9452,7 @@ export const jumpsellerSnapshot: SnapshotProduct[] = [
       {
         "id": 117807101,
         "sku": "APS300P7",
-        "price": 199890,
+        "price": 209590,
         "options": [
           {
             "name": "Color de Luz",
@@ -9463,7 +9463,7 @@ export const jumpsellerSnapshot: SnapshotProduct[] = [
       {
         "id": 117807102,
         "sku": "APS300PN",
-        "price": 199890,
+        "price": 209590,
         "options": [
           {
             "name": "Color de Luz",
@@ -9474,7 +9474,7 @@ export const jumpsellerSnapshot: SnapshotProduct[] = [
       {
         "id": 117807103,
         "sku": "APS300PF",
-        "price": 199890,
+        "price": 209590,
         "options": [
           {
             "name": "Color de Luz",
@@ -10107,7 +10107,7 @@ export const jumpsellerSnapshot: SnapshotProduct[] = [
     "name": "CAMPANA LED UFO A PRUEBA DE EXPLOSIÓN 50W",
     "permalink": "campana-led-ufo-a-prueba-de-explosion-50w",
     "sku": "PLAPEX50F",
-    "price": 237290,
+    "price": 244890,
     "brand": null,
     "featured": false,
     "categories": [
@@ -10185,7 +10185,7 @@ export const jumpsellerSnapshot: SnapshotProduct[] = [
     "name": "APLIQUE LED 30W DE PARED MODERNA IP65",
     "permalink": "aplique-led-30w-de-pared-moderna-ip65",
     "sku": "",
-    "price": 26290,
+    "price": 28890,
     "brand": "JIE",
     "featured": false,
     "categories": [
@@ -10207,7 +10207,7 @@ export const jumpsellerSnapshot: SnapshotProduct[] = [
       {
         "id": 111714339,
         "sku": "",
-        "price": 26290,
+        "price": 28890,
         "options": [
           {
             "name": "Color de Luz",
@@ -10218,7 +10218,7 @@ export const jumpsellerSnapshot: SnapshotProduct[] = [
       {
         "id": 111714340,
         "sku": "",
-        "price": 26290,
+        "price": 28890,
         "options": [
           {
             "name": "Color de Luz",
@@ -10233,7 +10233,7 @@ export const jumpsellerSnapshot: SnapshotProduct[] = [
     "name": "TORTUGA ALUMINIO OVAL C/ REJILLA E27 IP54 NEGRA",
     "permalink": "tortuga-aluminio-oval-c-rejilla-e27-ip54-negra",
     "sku": "TAOCRE27N",
-    "price": 4890,
+    "price": 5890,
     "brand": "JIE",
     "featured": false,
     "categories": [
@@ -10254,7 +10254,7 @@ export const jumpsellerSnapshot: SnapshotProduct[] = [
     "name": "PROYECTOR LED RGB 30W IP66 NEGRO",
     "permalink": "proyector-led-rgb-30w-ip66-negro",
     "sku": "PLCRGB30N",
-    "price": 26290,
+    "price": 28590,
     "brand": "JIE",
     "featured": false,
     "categories": [
@@ -10279,7 +10279,7 @@ export const jumpsellerSnapshot: SnapshotProduct[] = [
     "name": "PROYECTOR LED RGB 50W IP66 NEGRO",
     "permalink": "proyector-led-rgb-50w-ip66-negro",
     "sku": "PLCRGB50N",
-    "price": 39090,
+    "price": 42490,
     "brand": "JIE",
     "featured": false,
     "categories": [
@@ -10704,7 +10704,7 @@ export const jumpsellerSnapshot: SnapshotProduct[] = [
     "name": "ALUMBRADO PÚBLICO LED SOLAR 90W ALL IN ONE",
     "permalink": "alumbrado-publico-led-solar-90w-all-in-one",
     "sku": "APSALL90",
-    "price": 126690,
+    "price": 144190,
     "brand": "JIE",
     "featured": false,
     "categories": [
@@ -10750,7 +10750,7 @@ export const jumpsellerSnapshot: SnapshotProduct[] = [
     "name": "PROYECTOR LED DE EMERGENCIA RECARGABLE SMD 100W IP66",
     "permalink": "proyector-led-de-emergencia-recargable-smd-100w-ip66",
     "sku": "PLER100F",
-    "price": 106190,
+    "price": 115590,
     "brand": "JIE",
     "featured": false,
     "categories": [
@@ -12330,7 +12330,7 @@ export const jumpsellerSnapshot: SnapshotProduct[] = [
     "name": "PROYECTOR LED DE ESTADIO MODULAR 100W IP66 IK10",
     "permalink": "proyector-led-de-estadio-modular-100w-ip66-ik10",
     "sku": "",
-    "price": 127190,
+    "price": 134290,
     "brand": "JIE",
     "featured": false,
     "categories": [
@@ -12353,7 +12353,7 @@ export const jumpsellerSnapshot: SnapshotProduct[] = [
       {
         "id": 101312006,
         "sku": "",
-        "price": 127190,
+        "price": 134290,
         "options": [
           {
             "name": "Color de Luz",
@@ -12364,7 +12364,7 @@ export const jumpsellerSnapshot: SnapshotProduct[] = [
       {
         "id": 115586181,
         "sku": "",
-        "price": 127190,
+        "price": 134290,
         "options": [
           {
             "name": "Color de Luz",
@@ -12375,7 +12375,7 @@ export const jumpsellerSnapshot: SnapshotProduct[] = [
       {
         "id": 117590825,
         "sku": "",
-        "price": 127190,
+        "price": 134290,
         "options": [
           {
             "name": "Color de Luz",
@@ -12390,7 +12390,7 @@ export const jumpsellerSnapshot: SnapshotProduct[] = [
     "name": "PROYECTOR LED DE ESTADIO MODULAR 200W IP66 IK10",
     "permalink": "proyector-led-de-estadio-modular-200w-ip66-ik10",
     "sku": "",
-    "price": 170290,
+    "price": 185290,
     "brand": "JIE",
     "featured": false,
     "categories": [
@@ -12418,7 +12418,7 @@ export const jumpsellerSnapshot: SnapshotProduct[] = [
       {
         "id": 101312009,
         "sku": "",
-        "price": 170290,
+        "price": 185290,
         "options": [
           {
             "name": "Color de Luz",
@@ -12429,7 +12429,7 @@ export const jumpsellerSnapshot: SnapshotProduct[] = [
       {
         "id": 115586119,
         "sku": "",
-        "price": 170290,
+        "price": 185290,
         "options": [
           {
             "name": "Color de Luz",
@@ -12440,7 +12440,7 @@ export const jumpsellerSnapshot: SnapshotProduct[] = [
       {
         "id": 117590851,
         "sku": "",
-        "price": 170290,
+        "price": 185290,
         "options": [
           {
             "name": "Color de Luz",
@@ -12455,7 +12455,7 @@ export const jumpsellerSnapshot: SnapshotProduct[] = [
     "name": "PROYECTOR LED DE ESTADIO MODULAR 300W IP66 IK10",
     "permalink": "proyector-led-de-estadio-modular-300w-ip66-ik10",
     "sku": "",
-    "price": 246790,
+    "price": 268590,
     "brand": "JIE",
     "featured": false,
     "categories": [
@@ -12478,7 +12478,7 @@ export const jumpsellerSnapshot: SnapshotProduct[] = [
       {
         "id": 101312013,
         "sku": "",
-        "price": 246790,
+        "price": 268590,
         "options": [
           {
             "name": "Color de Luz",
@@ -12489,7 +12489,7 @@ export const jumpsellerSnapshot: SnapshotProduct[] = [
       {
         "id": 115585933,
         "sku": "",
-        "price": 246790,
+        "price": 268590,
         "options": [
           {
             "name": "Color de Luz",
@@ -12500,7 +12500,7 @@ export const jumpsellerSnapshot: SnapshotProduct[] = [
       {
         "id": 117590881,
         "sku": "",
-        "price": 246790,
+        "price": 268590,
         "options": [
           {
             "name": "Color de Luz",
@@ -12868,7 +12868,7 @@ export const jumpsellerSnapshot: SnapshotProduct[] = [
     "name": "ALUMBRADO PÚBLICO LED SOLAR 100W ALL IN ONE C/CONTROL REMOTO",
     "permalink": "alumbrado-p%C3%BAblico-led-solar-100w-all-in-one-c/control-remoto-1",
     "sku": "",
-    "price": 59890,
+    "price": 69890,
     "brand": "JIE",
     "featured": false,
     "categories": [
@@ -12896,7 +12896,7 @@ export const jumpsellerSnapshot: SnapshotProduct[] = [
       {
         "id": 123958764,
         "sku": "",
-        "price": 59890,
+        "price": 69890,
         "options": [
           {
             "name": "Color de Luz",
@@ -12907,7 +12907,7 @@ export const jumpsellerSnapshot: SnapshotProduct[] = [
       {
         "id": 103206092,
         "sku": "",
-        "price": 59890,
+        "price": 69890,
         "options": [
           {
             "name": "Color de Luz",
@@ -13198,7 +13198,7 @@ export const jumpsellerSnapshot: SnapshotProduct[] = [
     "name": "LINEAL LED SUSPENDIDA 36W 120 CM NEGRA",
     "permalink": "lineal-led-suspendida-36w-120-cm-negra",
     "sku": "",
-    "price": 38690,
+    "price": 39590,
     "brand": "JIE",
     "featured": false,
     "categories": [
@@ -13220,7 +13220,7 @@ export const jumpsellerSnapshot: SnapshotProduct[] = [
       {
         "id": 104403454,
         "sku": "",
-        "price": 38690,
+        "price": 39590,
         "options": [
           {
             "name": "Color",
@@ -13231,7 +13231,7 @@ export const jumpsellerSnapshot: SnapshotProduct[] = [
       {
         "id": 104403455,
         "sku": "",
-        "price": 38690,
+        "price": 39590,
         "options": [
           {
             "name": "Color",
@@ -13242,7 +13242,7 @@ export const jumpsellerSnapshot: SnapshotProduct[] = [
       {
         "id": 104403456,
         "sku": "",
-        "price": 38690,
+        "price": 39590,
         "options": [
           {
             "name": "Color",
@@ -13257,7 +13257,7 @@ export const jumpsellerSnapshot: SnapshotProduct[] = [
     "name": "LINEAL LED SUSPENDIDA 36W 120 CM BLANCA",
     "permalink": "lineal-led-suspendida-36w-120-cm-blanca",
     "sku": "",
-    "price": 38690,
+    "price": 44890,
     "brand": "JIE",
     "featured": false,
     "categories": [
@@ -13279,7 +13279,7 @@ export const jumpsellerSnapshot: SnapshotProduct[] = [
       {
         "id": 104403732,
         "sku": "",
-        "price": 38690,
+        "price": 44890,
         "options": [
           {
             "name": "Color",
@@ -13290,7 +13290,7 @@ export const jumpsellerSnapshot: SnapshotProduct[] = [
       {
         "id": 104403733,
         "sku": "",
-        "price": 38690,
+        "price": 44890,
         "options": [
           {
             "name": "Color",
@@ -13301,7 +13301,7 @@ export const jumpsellerSnapshot: SnapshotProduct[] = [
       {
         "id": 104403734,
         "sku": "",
-        "price": 38690,
+        "price": 44890,
         "options": [
           {
             "name": "Color",
@@ -13541,7 +13541,7 @@ export const jumpsellerSnapshot: SnapshotProduct[] = [
     "name": "FOCO LED A RIEL MONOFÁSICO 10W",
     "permalink": "foco-led-a-riel-monofasico-10w",
     "sku": "",
-    "price": 8900,
+    "price": 8590,
     "brand": null,
     "featured": true,
     "categories": [
@@ -13578,7 +13578,7 @@ export const jumpsellerSnapshot: SnapshotProduct[] = [
       {
         "id": 106317008,
         "sku": "",
-        "price": 8900,
+        "price": 8590,
         "options": [
           {
             "name": "Color de Luz",
@@ -13589,7 +13589,7 @@ export const jumpsellerSnapshot: SnapshotProduct[] = [
       {
         "id": 106317009,
         "sku": "",
-        "price": 8900,
+        "price": 8590,
         "options": [
           {
             "name": "Color de Luz",
@@ -13600,7 +13600,7 @@ export const jumpsellerSnapshot: SnapshotProduct[] = [
       {
         "id": 106317010,
         "sku": "",
-        "price": 8900,
+        "price": 8590,
         "options": [
           {
             "name": "Color de Luz",
@@ -14168,7 +14168,7 @@ export const jumpsellerSnapshot: SnapshotProduct[] = [
     "name": "CAMPANA LED UFO REGULABLE 200W 150LM/W IP66 IK10",
     "permalink": "campana-led-ufo-regulable-200w-150lm/w-ip66-ik10",
     "sku": "",
-    "price": 84990,
+    "price": 86690,
     "brand": "JIE",
     "featured": false,
     "categories": [
@@ -14185,7 +14185,7 @@ export const jumpsellerSnapshot: SnapshotProduct[] = [
       {
         "id": 112625303,
         "sku": "",
-        "price": 84990,
+        "price": 86690,
         "options": [
           {
             "name": "Color",
@@ -14877,7 +14877,7 @@ export const jumpsellerSnapshot: SnapshotProduct[] = [
     "name": "SEÑALÉTICA DE EMERGENCIA LED SLIM 24 X 18 CM. SALIDA",
     "permalink": "senaletica-de-emergencia-led-slim-24-x-18-cm-salida",
     "sku": "33716",
-    "price": 22890,
+    "price": 33290,
     "brand": null,
     "featured": false,
     "categories": [
