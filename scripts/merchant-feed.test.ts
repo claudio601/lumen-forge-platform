@@ -200,7 +200,7 @@ describe('feed de Merchant: lo que genera el build', () => {
     }
   });
 
-  it.skipIf(isSyncBot)('6. primera foto: PNG, JPEG o WebP, menos de 16 MB y 64 MP; bajo 500 px avisa y desde el 01-01-2027 bloquea', () => {
+  it.skipIf(isSyncBot)('6. primera foto: PNG, JPEG o WebP, menos de 16 MB y 64 MP; bajo 500 px avisa y, con Merchant activo, desde el 01-01-2027 bloquea', () => {
     for (const jid of new Set(items.map(i => i.jumpsellerId))) {
       const p = byJid.get(jid)!;
       const f = productImageFacts[jid];
@@ -214,11 +214,12 @@ describe('feed de Merchant: lo que genera el build', () => {
     if (smallImagesBlock(new Date().toISOString().slice(0, 10))) expect(small, `fotos bajo ${MIN_IMAGE_SIDE} px`).toEqual([]);
   });
 
-  it('6. la fecha del bloqueo de las fotos chicas es fija', () => {
-    expect(smallImagesBlock('2026-11-19')).toBe(false);
-    expect(smallImagesBlock('2026-12-31')).toBe(false);
-    expect(smallImagesBlock('2027-01-01')).toBe(true);
-    expect(smallImagesBlock('2027-01-31')).toBe(true);
+  it('6. la fecha del bloqueo de las fotos chicas es fija y solo rige con Merchant activo', () => {
+    expect(smallImagesBlock('2026-11-19', false)).toBe(false);
+    expect(smallImagesBlock('2026-12-31', false)).toBe(false);
+    expect(smallImagesBlock('2027-01-01', false)).toBe(true);
+    expect(smallImagesBlock('2027-01-31', false)).toBe(true);
+    expect(smallImagesBlock('2027-01-31', true)).toBe(false);
   });
 
   it('8. variantes coherentes: un item_group_id por producto, títulos distintos y color solo Blanco o Negro', () => {
