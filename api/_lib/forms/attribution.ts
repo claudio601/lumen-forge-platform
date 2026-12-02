@@ -47,6 +47,12 @@ const UTM_PARAMS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm
 
 /** Buscadores: su visita sin etiquetas es búsqueda orgánica. */
 const SEARCH_ENGINE_HOST = /(?:^|\.)(?:google|bing|yahoo|duckduckgo|ecosia|brave)(?:\.[a-z]{2,3}){1,2}$/;
+/**
+ * Asistentes de IA (ChatGPT, Perplexity, Copilot, Gemini, Claude). ChatGPT agrega
+ * utm_source=chatgpt.com a sus enlaces; los demás se reconocen por el sitio anterior. Va antes
+ * que los buscadores: gemini.google.com no es una búsqueda en Google.
+ */
+const AI_ASSISTANT_HOST = /(?:^|\.)(?:chatgpt\.com|openai\.com|perplexity\.ai|claude\.ai)$|^(?:copilot\.microsoft\.com|gemini\.google\.com)$/;
 
 // Caracteres de control (C0/C1, incluye CR, LF y tab), de formato (ancho cero, marcas y
 // overrides bidi, BOM), separadores de línea y párrafo, y sustitutos UTF-16 sueltos (Cs:
@@ -137,17 +143,26 @@ function hostOf(origin: string): string {
   }
 }
 
+/** utm_medium de un correo: «email», «e-mail» o «correo», sin importar mayúsculas. */
+const EMAIL_MEDIUM = /^(e-?mail|correo)$/i;
+
 /** Línea "Canal:" según lo más fuerte que trae el origen. */
 function channelOf(a: Attribution | null): string {
   if (!a) return 'Sin datos (el formulario no envió el origen)';
   if (GOOGLE_ADS_IDS.some((key) => a[key])) return 'Google Ads (clic en anuncio)';
   if (a.fbclid) return 'Meta: Facebook / Instagram (fbclid)';
+  // Correo (plan de correo, PR 4): los enlaces de las campañas de EmailOctopus llevan
+  // utm_medium=email. Antes de la regla general de UTM, también sin utm_source.
+  if (EMAIL_MEDIUM.test((a.utm_medium ?? '').trim())) return 'Correo (campaña por email)';
+  const source = (a.utm_source ?? '').trim().toLowerCase();
+  if (AI_ASSISTANT_HOST.test(source)) return `Asistente de IA (${source})`;
   if (a.utm_source) return 'Campaña con etiquetas UTM';
   // Etiquetas UTM sin utm_source (un error común al etiquetar correos): sigue siendo una
   // campaña, nunca "Directo" con líneas UTM debajo.
   if (UTM_PARAMS.some((key) => a[key])) return 'Campaña con etiquetas UTM (sin utm_source)';
   if (a.referrer) {
     const host = hostOf(a.referrer);
+    if (AI_ASSISTANT_HOST.test(host)) return `Asistente de IA (${host})`;
     return SEARCH_ENGINE_HOST.test(host) ? `Búsqueda orgánica (${host})` : `Otro sitio (${host})`;
   }
   return 'Directo (sin campaña ni sitio anterior)';
