@@ -656,3 +656,17 @@ describe('plurales cortos y «exterior» (pendientes del 01-12-2026)', () => {
     expect(r.some(p => /ip44/.test(haystack(p)))).toBe(false);
   });
 });
+
+describe('la «ñ» en el orden (pendientes del 01-12-2026)', () => {
+  const isSign = (p: Product) => nameHas(p, /^senaletica/);
+  it('«sen» trae primero lo que se escribe con «n» (SENSOR) y las SEÑALÉTICA después; también las encuentra', () => {
+    const r = search('sen');
+    const firstSign = r.findIndex(isSign);
+    expect(firstSign).toBeGreaterThan(0);
+    expect(nameHas(r[0], /sensor/)).toBe(true);
+    for (const p of r.slice(0, firstSign)) expect(isSign(p), p.name).toBe(false);
+  });
+  it('«señ» y «senal» (sin la «ñ») siguen encontrando la SEÑALÉTICA primero', () => {
+    for (const q of ['señ', 'senal', 'señalética']) expect(isSign(search(q)[0]), q).toBe(true);
+  });
+});

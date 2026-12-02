@@ -256,6 +256,11 @@ export interface SearchIndex {
    * «TRI-PROOF…» → «triproof»).
    */
   lead: (string | null)[];
+  /**
+   * Por producto, dónde lleva «ñ» esa primera palabra («SEÑALÉTICA» → 2), o null. Quien escribe
+   * «sen» busca «sensor»: la «ñ» se iguala a «n» para encontrar, pero a igualdad va después.
+   */
+  enye: (number | null)[];
 }
 
 const categoryNames = new Map(categories.map(c => [c.id, c.name]));
@@ -290,7 +295,17 @@ function buildIndex(products: readonly Product[]): SearchIndex {
     ];
     for (const text of rest) for (const w of indexWords(text)) add(w, position, 2);
   });
-  return { products, vocabulary, cache: new Map(), known: new Map(), power, lead };
+  const enye = products.map((p, position) => {
+    const word = lead[position];
+    if (word === null) return null;
+    // Las palabras del nombre con «ñ», sin tildes: en NFC cada letra es un carácter, así que la
+    // posición de la «ñ» es la misma en la palabra normalizada
+    for (const raw of p.name.normalize('NFC').toLowerCase().match(/[a-zñáéíóúü]+/g) ?? []) {
+      if (raw.includes('ñ') && normalizeSearchText(raw) === word) return raw.indexOf('ñ');
+    }
+    return null;
+  });
+  return { products, vocabulary, cache: new Map(), known: new Map(), power, lead, enye };
 }
 
 const indexes = new WeakMap<readonly Product[], SearchIndex>();
@@ -506,6 +521,16 @@ function runClauses(index: SearchIndex, clauses: Clause[]): Product[] {
       )
     );
   };
+  // Lo que el cliente escribió con «n» donde la primera palabra del nombre lleva «ñ» («sen» y
+  // SEÑALÉTICA): a igualdad, después de lo que coincide letra por letra («sen» → SENSOR)
+  const typed = clauses
+    .filter(c => c.names && c.alternatives[0].words.length === 1)
+    .map(c => ({ token: c.alternatives[0].words[0], raw: c.text.normalize('NFC').toLowerCase() }));
+  const folded = (position: number) => {
+    const at = index.enye[position];
+    const lead = index.lead[position];
+    return at !== null && lead !== null && typed.some(t => t.raw.length > at && t.raw[at] === 'n' && lead.startsWith(t.token));
+  };
   const flag = (b: boolean) => (b ? 1 : 0);
   return [...ranked!]
     .map(([position, r]) => ({
@@ -516,6 +541,7 @@ function runClauses(index: SearchIndex, clauses: Clause[]): Product[] {
       quality: r.quality,
       power: powers.has(index.power[position] ?? NaN),
       lead: leads(position),
+      folded: folded(position),
     }))
     .sort(
       (a, b) =>
@@ -524,6 +550,7 @@ function runClauses(index: SearchIndex, clauses: Clause[]): Product[] {
         flag(b.skuExact) - flag(a.skuExact) ||
         a.quality - b.quality ||
         flag(b.power) - flag(a.power) ||
+        flag(a.folded) - flag(b.folded) ||
         flag(b.lead) - flag(a.lead) ||
         a.position - b.position,
     )
