@@ -1,0 +1,38 @@
+{
+  "metaTitle": "Luminaria Vial Antiexplosiva 125W IP66 VENAS | eLIGHTS",
+  "metaDescription": "Luminaria vial VENAS STA1 de 125W, 17.500 lm y luz cálida de 2700K, para áreas clasificadas. IP66 y regulación 0-10V. Cotiza con los datos de tu planta.",
+  "description": "La Luminaria LED Vial a Prueba de Explosión 125W IP66 de **VENAS**, serie STA1 y código EX-125W-STA1, ofrece **17.500 lm** en luz cálida de **2700K**. Su ficha la orienta a vialidad en áreas clasificadas, faenas mineras, plantas de proceso y patios de carga. La selección debe corresponder a la clasificación concreta del lugar de instalación.\n\n**Clasificaciones declaradas**\n\nLos datos indican Clase I División 2, grupos A, B, C y D; Clase II División 1, grupos E, F y G; Clase II División 2, grupos F y G; y Clase III. Además, declaran ATEX para Zona 1 y Zona 2 en gas y Zona 21 y Zona 22 en polvo. Son clasificaciones que deben contrastarse con los documentos de la planta y el certificado del equipo, sin asumir que sus alcances son intercambiables.\n\nPara gas, el marcado publicado es **II 2G Ex eb mb IIC T6…T4 Gb**. Para polvo figura **II 2D Ex tb IIIC T80 °C…T100 °C Db**. Antes de seleccionar el equipo, pide que se confirme el marcado aplicable a esta configuración y a la temperatura ambiente de tu instalación. La ficha identifica el informe Intertek 105342415DAL-002 y el certificado ATEX TPS 24 ATEX 102136 0027 X Rev. 00. Adjunta la clasificación del área en tu solicitud para revisar los antecedentes técnicos del modelo antes de aprobar su uso.\n\n**Flujo y alimentación**\n\nCon 125W, la eficacia luminosa declarada es de 140 lm/W y el CRI es mayor a 70. La apertura indicada es de 120°. Admite alimentación de 200-277V AC, 50/60 Hz, y cuenta con regulación **0-10V**. Los datos no identifican un controlador de regulación incluido; incorpora ese requisito a la revisión del proyecto si necesitas atenuar la iluminación.\n\n**Envolvente para uso industrial**\n\nLa carcasa es de aluminio ADC12 fundido, con vidrio templado y tornillería de acero inoxidable. Su grado **IP66** protege contra el ingreso de polvo y chorros de agua. El equipo mide 55 cm de largo, 32,9 cm de ancho y 7,2 cm de alto, con un peso de 9,5 kg. La temperatura ambiente certificada publicada va de -40 °C a +50 °C.\n\n**Montaje y revisión del proyecto**\n\nLa ficha enumera montaje en poste, brazo, trunnion, slip fitter, ménsula y pedestal, con entradas de cable M25×1,5 o ¾ NPT. Confirma la configuración requerida y sus accesorios al cotizar. Para definir cantidad y ubicación de luminarias puedes solicitar un estudio lumínico DIALux a eLIGHTS; la clasificación del área debe revisarse por separado con el responsable de la planta. La garantía indicada es de 5 años de fábrica.",
+  "keyBenefits": [
+    "17.500 lm con 125W, eficacia de 140 lm/W y luz cálida de 2700K",
+    "Clase I División 2, grupos A, B, C y D, declarada en la ficha",
+    "ATEX: Zona 1 y Zona 2 para gas; Zona 21 y Zona 22 para polvo, según los datos",
+    "IP66 en carcasa de aluminio ADC12 con vidrio templado y tornillería inoxidable",
+    "Alimentación de 200-277V AC, 50/60 Hz, y regulación 0-10V",
+    "Garantía de 5 años de fábrica según la ficha del producto"
+  ],
+  "useCases": [
+    "Vialidad en áreas clasificadas con selección validada por el responsable de planta",
+    "Accesos de faenas mineras, previa revisión de la clasificación del área",
+    "Circulaciones en plantas de proceso con clasificación compatible",
+    "Patios de carga sujetos a la clasificación y condiciones del proyecto"
+  ],
+  "installationInfo": "La ficha admite montaje en poste, brazo, trunnion, slip fitter, ménsula y pedestal. Antes de instalar, confirma el soporte y los accesorios correspondientes a la configuración que vas a pedir. El equipo pesa 9,5 kg.\n\n- Alimentación indicada: 200-277V AC, 50/60 Hz.\n- Entradas de cable publicadas: M25×1,5 o ¾ NPT.\n- La regulación declarada es 0-10V; revisa el sistema de control del proyecto.\n\nEl responsable del área clasificada debe validar el marcado, la temperatura ambiente y los componentes de conexión con los documentos del equipo. Encarga el montaje a personal competente para ese entorno.",
+  "faq": [
+    {
+      "question": "¿Qué zonas y grupos declara la ficha?",
+      "answer": "Publica Zona 1 y Zona 2 para gas y Zona 21 y Zona 22 para polvo bajo ATEX, con grupos IIC e IIIC en sus respectivos marcados. También declara Clase I División 2, grupos A, B, C y D, y clasificaciones adicionales para polvo y fibras. Confirma con el certificado la configuración adecuada para tu planta."
+    },
+    {
+      "question": "¿Cómo confirmo la clase de temperatura de este modelo?",
+      "answer": "Solicita el certificado correspondiente a EX-125W-STA1 y confirma el marcado aplicable a su configuración y temperatura ambiente. El marcado publicado muestra T6…T4 para gas y T80 °C…T100 °C para polvo; no corresponde elegir un valor de ese rango sin revisar sus condiciones."
+    },
+    {
+      "question": "¿Incluye rejilla y accesorios de montaje?",
+      "answer": "Los datos vinculan la resistencia al impacto con la presencia de rejilla, pero no confirman que venga incluida. También enumeran distintas formas de montaje sin detallar sus accesorios incluidos. Especifica el soporte y la protección que necesitas al cotizar."
+    },
+    {
+      "question": "¿Qué antecedentes envío para cotizar?",
+      "answer": "Envía la clasificación del área, el ambiente de operación, el tipo de montaje, la cantidad y las necesidades de regulación. Adjunta los requisitos técnicos de la planta para revisar la documentación del equipo y confirmar la configuración antes de comprar."
+    }
+  ]
+}

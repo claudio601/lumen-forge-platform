@@ -1,0 +1,38 @@
+{
+  "metaTitle": "Panel LED Cuadrado Embutido 6W IP44, 570 lm | eLIGHTS",
+  "metaDescription": "Panel LED cuadrado JIE de 6W y 570 lm, IP44, con corte de 9,8 cm y controlador incluido. Elige el tono de luz y cotiza para tu proyecto interior.",
+  "description": "El Panel LED Cuadrado Embutido 6W IP44 de JIE permite integrar un punto de luz en el cielo de una vivienda o un recinto comercial. Ofrece **570 lm** con 6W y tiene un marco blanco de **12 cm de lado**. Su corte de empotrado es de 9,8 cm por lado: una medida que conviene revisar antes de reemplazar un panel existente.\n\n**Luz para recintos pequeños**\n\nLa ficha señala un área recomendada de 4 m². Tómala como orientación inicial, porque la cantidad de paneles depende del uso del recinto, la altura del cielo y las superficies que reflejan la luz. En un pasillo, la distribución de los puntos también importa para evitar cambios bruscos de claridad a lo largo del recorrido.\n\nPuedes elegir luz cálida de 3000K para un hall acogedor, neutra de 4000K para una cocina o fría de 6500K para una zona de servicio interior. Son variantes de temperatura de color para elegir al hacer tu pedido. Su índice cromático es mayor a 80.\n\n**Aluminio, difusor y protección**\n\nEl cuerpo de aluminio y el difusor acrílico forman un panel de 10 mm de altura. El grado **IP44** protege frente a salpicaduras y al ingreso de cuerpos sólidos pequeños; no equivale a protección contra chorros de agua. Para un baño, revisa la ubicación con el instalador y mantén el equipo fuera del agua directa.\n\n**Conexión con controlador incluido**\n\nIncluye un controlador externo de bajo voltaje y corriente constante. La ficha indica alimentación nominal de 220V - 50Hz y aislamiento Clase II, sin conexión a tierra para el equipo. No es regulable: si tu instalación tiene dimmer, revisa el circuito antes de elegir este modelo.\n\n**Respaldo y solicitud de cotización**\n\nLos datos del producto declaran certificación SEC N° 598707, vida útil de 50.000 horas y garantía de 1 año. Para cotizar varios puntos, indica la cantidad, el tono de cada ambiente y las medidas de los cortes existentes. El equipo de eLIGHTS te responde con la cotización formal; emitimos boleta o factura por la compra.",
+  "keyBenefits": [
+    "570 lm con 6W para puntos de iluminación en recintos interiores",
+    "Marco cuadrado blanco de 12 cm y corte de empotrado de 9,8 cm por lado",
+    "Protección IP44 frente a salpicaduras, con cuerpo de aluminio y difusor acrílico",
+    "Variantes cálida de 3000K, neutra de 4000K y fría de 6500K",
+    "Controlador externo incluido y aislamiento Clase II",
+    "Certificación SEC N° 598707 y garantía de 1 año según la ficha"
+  ],
+  "useCases": [
+    "Halls de acceso de viviendas",
+    "Pasillos interiores de departamentos",
+    "Cielos de baños, fuera del agua directa",
+    "Logias y zonas de servicio interiores"
+  ],
+  "installationInfo": "Antes de cortar el cielo, comprueba el espacio para el panel y su controlador externo. El empotrado requiere un cuadrado de **9,8 cm por lado**; el marco exterior mide 12 cm de lado y el panel tiene 10 mm de alto.\n\n- Deja espacio accesible para el controlador incluido.\n- La alimentación nominal indicada es de 220V - 50Hz.\n- El equipo es Clase II y no admite regulación con dimmer.\n\nEncarga la conexión a un instalador eléctrico, con el circuito desenergizado y la ubicación definida según el recinto.",
+  "faq": [
+    {
+      "question": "¿Qué medida debo comprobar para reemplazar otro panel?",
+      "answer": "Mide el lado del corte en el cielo: este modelo requiere 9,8 cm por lado. No confundas esa medida con los 12 cm del marco exterior. Revisa también el espacio sobre el cielo para alojar el controlador externo incluido."
+    },
+    {
+      "question": "¿Un panel alcanza para todo el baño?",
+      "answer": "La ficha da 4 m² como área recomendada, pero no especifica el nivel de iluminación asociado. La superficie por sí sola no define la cantidad: considera la forma del baño y si necesitas luz de tarea junto al espejo."
+    },
+    {
+      "question": "¿Puedo bajar la intensidad de la luz?",
+      "answer": "Este panel figura como no regulable. Su controlador externo viene incluido, pero eso no implica compatibilidad con dimmer. Si necesitas ajustar la intensidad, indica ese requisito al pedir asesoría para elegir otro equipo."
+    },
+    {
+      "question": "¿La protección IP44 permite mojarlo directamente?",
+      "answer": "IP44 contempla salpicaduras; no cubre chorros de agua ni inmersión. En un baño o una logia, la posición debe revisarse según las condiciones del lugar, manteniendo el panel fuera del agua directa."
+    }
+  ]
+}
