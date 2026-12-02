@@ -279,6 +279,27 @@ describe('formatOrigenSection', () => {
     expect(formatOrigenSection({ utm_medium: 'email', referrer: 'https://mail.google.com' })[1]).toBe('Canal: Correo (campaña por email)');
   });
 
+  it('asistentes de IA: ChatGPT por su utm_source=chatgpt.com y los demás por el sitio anterior', () => {
+    expect(formatOrigenSection({ utm_source: 'chatgpt.com', landing: '/producto/x' })).toEqual([
+      ORIGEN_HEADING,
+      'Canal: Asistente de IA (chatgpt.com)',
+      'utm_source: chatgpt.com',
+      'Página de entrada: /producto/x',
+    ]);
+    expect(formatOrigenSection({ utm_source: 'ChatGPT.com' })[1]).toBe('Canal: Asistente de IA (chatgpt.com)');
+    for (const referrer of ['https://chatgpt.com', 'https://www.perplexity.ai', 'https://copilot.microsoft.com', 'https://gemini.google.com', 'https://claude.ai', 'https://chat.openai.com']) {
+      expect(formatOrigenSection({ referrer })[1]).toBe(`Canal: Asistente de IA (${new URL(referrer).hostname})`);
+    }
+    // Sin confundirlos con otros sitios ni con un buscador
+    expect(formatOrigenSection({ referrer: 'https://notchatgpt.com' })[1]).toBe('Canal: Otro sitio (notchatgpt.com)');
+    expect(formatOrigenSection({ referrer: 'https://chatgpt.com.evil.example' })[1]).toBe('Canal: Otro sitio (chatgpt.com.evil.example)');
+    expect(formatOrigenSection({ referrer: 'https://www.google.com' })[1]).toBe('Canal: Búsqueda orgánica (www.google.com)');
+    expect(formatOrigenSection({ utm_source: 'notchatgpt.com' })[1]).toBe('Canal: Campaña con etiquetas UTM');
+    // Un clic de anuncio y el correo pesan más
+    expect(formatOrigenSection({ gclid: 'EAIaIQ', utm_source: 'chatgpt.com' })[1]).toBe('Canal: Google Ads (clic en anuncio)');
+    expect(formatOrigenSection({ utm_source: 'chatgpt.com', utm_medium: 'email' })[1]).toBe('Canal: Correo (campaña por email)');
+  });
+
   it('desde Google sin etiquetas: búsqueda orgánica', () => {
     const landing = '/producto/proyector-led-solar-100w-ip65-c-panel-solar-c-control-remoto';
     expect(formatOrigenSection({ landing, referrer: 'https://www.google.com' })).toEqual([
