@@ -497,7 +497,8 @@ describe('[ARCHIVOS] imágenes y archivos: el aviso por correo a ventas@ y el te
     const phone = nextPhone();
     await sendMessage(phone, '', { NumMedia: '1', MediaContentType0: 'image/jpeg' });
     vi.setSystemTime(new Date('2026-11-13T15:05:00Z'));
-    expect((await sendMessage(phone, '', { NumMedia: '1', MediaContentType0: 'image/jpeg' })).body).toBe(buildTwiML(MSG_MEDIA));
+    // La pregunta de la etapa 1 ya fue con el primer aviso: este no la repite.
+    expect((await sendMessage(phone, '', { NumMedia: '1', MediaContentType0: 'image/jpeg' })).body).toBe(buildTwiML(MSG_MEDIA_NOTICE + '\n\n' + MSG_MEDIA_PENDING));
   });
 
   it('si el registro falla, el texto B lleva el aviso delante', async () => {
@@ -588,7 +589,7 @@ describe('[ARCHIVOS] audios y videos sin texto: que lo escriba', () => {
     expect((await sendMessage(phone, '', { NumMedia: '1', MediaContentType0: 'image/jpeg' })).body).toBe(withNotice(MSG_MEDIA));
     const voice = await sendMessage(phone, '', AUDIO);
     expect(voice.statusCode).toBe(200);
-    expect(voice.body).toBe(buildTwiML(MSG_VOICE));
+    expect(voice.body).toBe(buildTwiML(MSG_VOICE_NOTICE + '\n\n' + MSG_MEDIA_PENDING));
     expect(voice.body).not.toBe(buildSilentTwiML());
     // La foto siguiente sigue dentro de la ráfaga: sin mensaje.
     expect((await sendMessage(phone, '', { NumMedia: '1', MediaContentType0: 'image/png' })).body).toBe(buildSilentTwiML());

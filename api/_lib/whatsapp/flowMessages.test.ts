@@ -99,6 +99,48 @@ describe('[ARCHIVOS] imágenes y archivos por WhatsApp (dueño, 13-11-2026, deci
     expect(step('20').captured.cantidad).toBe('20');
   });
 
+  it('etapa 1 con el producto ya dado: el aviso y seguir por escrito, sin volver a pedir el producto; la pregunta sigue pendiente', () => {
+    // Revisión post-fusión de #185 (13-11-2026): antes respondía MSG_MEDIA_ASK y cambiaba la pregunta pendiente.
+    step('Necesito campanas LED', { producto: 'campanas LED' });
+    const before = flow.getFlowState(PHONE);
+    expect(before.stage).toBe('stage1');
+    expect(before.lastQuestion?.asks).toEqual(expect.arrayContaining(['tipo_de_luz', 'cantidad']));
+    const reply = flow.recordMediaReply(PHONE, ['image/jpeg']);
+    expect(reply).toBe(flow.MSG_MEDIA_NOTICE + '\n\n' + flow.MSG_MEDIA_PENDING);
+    expect(reply).not.toContain(flow.MSG_MEDIA_ASK);
+    expect(flow.getFlowState(PHONE)).toMatchObject({ stage: 'stage1', lastQuestion: before.lastQuestion, rutAskedLast: before.rutAskedLast });
+    // Lo que escribe después contesta la pregunta pendiente.
+    expect(step('20, luz fría', { cantidad: '20', tipo_de_luz: 'fria' }).captured).toMatchObject({ producto: 'campanas LED', cantidad: '20', tipo_de_luz: 'fria' });
+  });
+
+  it('etapa 1 después de un saludo: si el bot ya preguntó, sigue pendiente; si no, la pregunta de la etapa 1', () => {
+    step('Hola, buenas tardes');
+    const before = flow.getFlowState(PHONE);
+    expect(before.stage).toBe('stage1');
+    const reply = flow.recordMediaReply(PHONE, ['image/jpeg']);
+    if (before.lastQuestion) {
+      expect(reply).toBe(flow.MSG_MEDIA_NOTICE + '\n\n' + flow.MSG_MEDIA_PENDING);
+      expect(flow.getFlowState(PHONE).lastQuestion).toEqual(before.lastQuestion);
+    } else {
+      expect(reply).toBe(flow.MSG_MEDIA);
+    }
+    expect(step('Necesito 20 focos LED luz fría', FOCOS_CLAUDE).captured).toMatchObject(FOCOS_CLAUDE);
+  });
+
+  it('etapa 1, varios seguidos: foto, otra foto en la ráfaga, audio y texto; no se repregunta el producto', () => {
+    vi.useFakeTimers({ toFake: ['Date'] });
+    vi.setSystemTime(new Date('2026-11-13T15:00:00Z'));
+    step('Necesito campanas LED', { producto: 'campanas LED' });
+    const asked = flow.getFlowState(PHONE).lastQuestion;
+    expect(flow.recordMediaReply(PHONE, ['image/jpeg'])).toBe(flow.MSG_MEDIA_NOTICE + '\n\n' + flow.MSG_MEDIA_PENDING);
+    vi.setSystemTime(new Date('2026-11-13T15:00:20Z'));
+    expect(flow.recordMediaReply(PHONE, ['image/jpeg'])).toBe('');
+    vi.setSystemTime(new Date('2026-11-13T15:00:40Z'));
+    expect(flow.recordMediaReply(PHONE, ['audio/ogg'])).toBe(flow.MSG_VOICE_NOTICE + '\n\n' + flow.MSG_MEDIA_PENDING);
+    expect(flow.getFlowState(PHONE).lastQuestion).toEqual(asked);
+    expect(step('20, luz fría', { cantidad: '20', tipo_de_luz: 'fria' }).captured).toMatchObject({ producto: 'campanas LED', cantidad: '20', tipo_de_luz: 'fria' });
+  });
+
   it('archivo solo más adelante: el aviso y seguir por escrito; la pregunta anterior sigue pendiente y el flujo continúa', () => {
     vi.useFakeTimers({ toFake: ['Date'] });
     expect(step(FOCOS, FOCOS_CLAUDE).reply).toBe(flow.MSG2);
@@ -261,6 +303,7 @@ describe('[ARCHIVOS] audios y videos sin texto: que lo escriba (revisión del 13
     vi.setSystemTime(new Date('2026-11-13T15:00:00Z'));
     expect(flow.recordMediaReply(PHONE, ['audio/ogg'])).toBe(flow.MSG_VOICE);
     vi.setSystemTime(new Date('2026-11-13T15:00:10Z'));
-    expect(flow.recordMediaReply(PHONE, ['image/jpeg'])).toBe(flow.MSG_MEDIA);
+    // La pregunta de la etapa 1 ya va en MSG_VOICE: la foto recibe su aviso, sin repetirla.
+    expect(flow.recordMediaReply(PHONE, ['image/jpeg'])).toBe(flow.MSG_MEDIA_NOTICE + '\n\n' + flow.MSG_MEDIA_PENDING);
   });
 });
