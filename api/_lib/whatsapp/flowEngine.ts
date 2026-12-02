@@ -3133,10 +3133,11 @@ function explainOwnEmail(result: FlowResult, body: string): FlowResult {
  * - solo audios o videos (una nota de voz): MSG_VOICE_NOTICE, siempre, tambien dentro de la rafaga, porque traen lo
  *   que el cliente quiso decir. No abren ni alargan la rafaga de los archivos.
  * Despues del aviso, siempre una invitacion a seguir por escrito:
- * - en la etapa 1, MSG_MEDIA_ASK: la pregunta por producto, proyecto y cantidad aproximada (sin lista), que
- *   [CANTIDAD] queda anotada para el mensaje siguiente;
- * - mas adelante (o en la instalacion), con una pregunta del bot pendiente, MSG_MEDIA_PENDING: esa pregunta sigue
- *   pendiente y anotada (no se repregunta lo que el cliente ya dijo);
+ * - al empezar (etapa 1 sin datos capturados ni pregunta del bot pendiente), MSG_MEDIA_ASK: la pregunta por producto,
+ *   proyecto y cantidad aproximada (sin lista), que [CANTIDAD] queda anotada para el mensaje siguiente;
+ * - mas adelante (tambien en la etapa 1 con datos o con una pregunta pendiente, y en la instalacion), con una
+ *   pregunta del bot pendiente, MSG_MEDIA_PENDING: esa pregunta sigue pendiente y anotada, con rutAskedLast, y no se
+ *   repregunta lo que el cliente ya dijo (regla del dueno: solo se piden los datos que faltan);
  * - sin pregunta pendiente (cerrada con su solicitud), nada despues del aviso de archivos y MSG_VOICE_WRITE despues
  *   del de audios.
  * Archivos dentro de la rafaga, sin audio: '' (sin mensaje): ya tuvo el aviso y nada cambia.
@@ -3146,7 +3147,7 @@ export function recordMediaReply(phone: string, types: readonly string[] = [], n
   const { files, voice } = mediaKinds(types);
   const notice = files && !inMediaBurst(state, now) ? MSG_MEDIA_NOTICE : voice ? MSG_VOICE_NOTICE : '';
   const next: FlowState = files ? { ...state, lastMediaAt: now } : { ...state };
-  if (notice && state.stage === 'stage1' && !state.isInstallFlow) {
+  if (notice && state.stage === 'stage1' && !state.isInstallFlow && !state.lastQuestion && !hasCapturedData(state.captured)) {
     const asks = [...missingStage1(state.captured).filter((m) => m !== 'tipo de luz preferida'), ...(state.captured.proyecto_o_uso ? [] : ['espacio o proyecto de uso'])];
     saveFlowState(phone, { ...next, rutAskedLast: false, lastQuestion: askedIn(asks, 0) });
     return notice + '\n\n' + MSG_MEDIA_ASK;
@@ -3155,6 +3156,11 @@ export function recordMediaReply(phone: string, types: readonly string[] = [], n
   if (!notice) return '';
   const follow = awaitsAnswer(state) ? MSG_MEDIA_PENDING : notice === MSG_VOICE_NOTICE ? MSG_VOICE_WRITE : '';
   return follow ? notice + '\n\n' + follow : notice;
+}
+
+/** [ARCHIVOS] Algun dato capturado con valor (la conversacion ya empezo). */
+function hasCapturedData(captured: CapturedFields): boolean {
+  return Object.values(captured).some((v) => v !== undefined && v !== null && v !== '' && !(Array.isArray(v) && v.length === 0));
 }
 
 /**

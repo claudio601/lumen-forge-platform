@@ -780,8 +780,8 @@ export default async function handler(req: VercelRequest, res: VercelResponse): 
           console.log(LOG_PREFIX + ' Media from ' + redact(phone, 'phone') + ' [' + messageSid + ']');
           // [ARCHIVOS] Adjuntos sin texto, segun su tipo: imagenes o archivos, el aviso de que no pasan a la solicitud
           // (una vez por rafaga; nada si la rafaga ya lo tuvo); audios o videos, que no los podemos escuchar ni ver
-          // (siempre). Los dos con la invitacion a seguir por escrito (en la etapa 1, MSG_MEDIA_ASK, que [CANTIDAD]
-          // queda anotada para el mensaje siguiente). Si todavia falta el aviso de privacidad (la primera respuesta lo
+          // (siempre). Los dos con la invitacion a seguir por escrito (al empezar la etapa 1, MSG_MEDIA_ASK, que [CANTIDAD]
+          // queda anotada; despues, MSG_MEDIA_PENDING, sin repreguntar lo ya dicho). Si todavia falta el aviso de privacidad (la primera respuesta lo
           // lleva siempre), va con el de los archivos.
           const mediaReply = recordMediaReply(phone, mediaTypes);
           stepDone(phone, seq);
