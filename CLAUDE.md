@@ -101,7 +101,7 @@ gh pr create --fill               # revisar la preview de Vercel antes de mergea
 npm test                                        # frontend (src/)
 npx vitest run --config vitest.api.config.ts    # funciones api/ y scripts/
 npm run build && npm run check:prerender        # páginas estáticas (dist/)
-npm run smoke -- https://nuevo.elights.cl --all # después de cada merge: todas las páginas y assets
+npm run smoke -- https://elights.cl --all --expected-origin https://elights.cl  # después de cada merge: todas las páginas y assets
 ```
 
 ---
@@ -250,8 +250,8 @@ usa 5 subagentes para explorar la base de código:
 
 Plan completo: `~/proyectos/elights-auditoria-2026-09-28/plan-etapa2.md`.
 
-- **Dominio público (Etapa 3):** `SITE_URL = https://elights.cl` en `api/_lib/site.ts`; `src/config/site.ts` lo reexporta. Canonical, Open Graph, JSON-LD, sitemap, robots, enlaces del cotizador y política del asistente cambian juntos. **Fusionar y desplegar esta PR solo el día en que elights.cl y www pasen de Jumpseller a Vercel, nunca antes.** Reconstruir y verificar `dist/` y el sitio servido.
-- **Transición:** los formularios aceptan `elights.cl`, `www.elights.cl` y `nuevo.elights.cl`; la lista predeterminada de analítica (`DEFAULT_HOSTS`, `src/lib/analytics.ts`) solo `elights.cl` y `www.elights.cl`: en `nuevo` no se mide, salvo en el modo de prueba de GTM. La medición requiere consentimiento e ID de GTM válido; revisar overrides `VITE_ANALYTICS_HOSTS` y filtros del contenedor publicado. El consentimiento usa `localStorage`, sin cookie ni dominio fijo: cada origen guarda su propia decisión y debe solicitarla de nuevo al cambiar de host. La atribución ya considera internos los tres hosts; tampoco se traslada su `sessionStorage` entre orígenes.
+- **Dominio público (Etapa 3, hecho):** desde el 09-11-2026 a las 19:25, elights.cl y www son el sitio nuevo en Vercel (#129, `SITE_URL = https://elights.cl` en `api/_lib/site.ts`; `src/config/site.ts` lo reexporta). Canonical, Open Graph, JSON-LD, sitemap, robots, enlaces del cotizador y política del asistente salen de esa constante. El DNS está en Cloudflare (solo DNS); el registro del día y la vuelta atrás están en `ESTADO-ACTUAL.md` (09-11) de la carpeta de la auditoría.
+- **Hosts:** los formularios aceptan `elights.cl`, `www.elights.cl` y `nuevo.elights.cl`; la lista predeterminada de analítica (`DEFAULT_HOSTS`, `src/lib/analytics.ts`) solo `elights.cl` y `www.elights.cl`: en `nuevo` no se mide, salvo en el modo de prueba de GTM. La medición requiere consentimiento e ID de GTM válido; revisar overrides `VITE_ANALYTICS_HOSTS` y filtros del contenedor publicado. El consentimiento usa `localStorage`, sin cookie ni dominio fijo: cada origen guarda su propia decisión y debe solicitarla de nuevo al cambiar de host. La atribución ya considera internos los tres hosts; tampoco se traslada su `sessionStorage` entre orígenes.
 - **Integraciones:** `nuevo.elights.cl` sigue operativo con `X-Robots-Tag: noindex` solo por host; mantener `vercel.json`. Los callbacks de Twilio, Jumpseller y Pipedrive siguen en `nuevo`; `APP_BASE_URL` conserva la URL exacta usada en la firma de Twilio, independiente de `SITE_URL`. Las fichas del overlay editorial se corrigen por separado en la PR #125.
 
 - **vercel.json gobierna también producción.** En el mismo proyecto viven el webhook de Jumpseller, el bot de WhatsApp, el webhook de Pipedrive y los formularios. Reglas (las vigila `scripts/vercel-config.test.ts`):
@@ -271,7 +271,7 @@ Plan completo: `~/proyectos/elights-auditoria-2026-09-28/plan-etapa2.md`.
     - **URLs de elights.cl (PR 08, `scripts/redirects/legacy-urls.json`, ver §14):** una regla por fila con destino, `<url vieja>{/}?` → destino, con `statusCode: 301`, después del bloque de la PR 07, que no cambia (hoy 1.401; 1.453 en total). Salen de tablas congeladas o a mano, nunca del catálogo publicado: la PR del robot no las cambia.
     - Guardas de `vercel-config.test.ts`: fuente literal con la gramática estricta; compilada con el `path-to-regexp` de Vercel (6.1.0 y 6.3.0, fijados en devDependencies), sin parámetros; sin duplicados al normalizar mayúsculas, codificación y barra final; ningún primer segmento reservado (`RESERVED_FIRST_SEGMENTS` en `build.ts`: api, producto, catalogo, la app (también las páginas legales de la PR 12), `public/`, la build y las rutas de sistema de Jumpseller); una URL que la app sirve es `served`; destinos prerenderizados o `/buscar`; sin cadenas ni bucles.
     - `check:prerender` bloquea si una fuente tapa un archivo de `dist/` o si falta la página de un destino de categoría o página fija; avisa, sin bloquear, de los 301 a productos no publicados y de los permalinks publicados sin fila.
-    - Compuerta de la Etapa 3: ninguna fila `pending`; el sitemap vivo de elights.cl no tiene URLs fuera del archivo; y `npm run smoke -- <url> --legacy` pasa después del cambio de dominio.
+    - Compuerta de la Etapa 3 (cumplida el 09-11-2026: humo `--all` y `--legacy` OK en elights.cl): ninguna fila `pending`; el sitemap vivo de elights.cl no tiene URLs fuera del archivo; y `npm run smoke -- <url> --legacy` pasa después del cambio de dominio.
 - **Chequeo de humo** (`npm run smoke -- <url> [--all] [--compare https://nuevo.elights.cl] [--expected-origin <origen>] [--json reports/smoke/x.json]`, o `npm run smoke -- <url> --legacy [--expected-origin <origen>]`). Solo hace GET y nunca sigue redirecciones; los webhooks responden 405 antes de procesar nada.
   - Se corre en cada preview, comparando con producción, y después de cada merge (con `--all`: todas las páginas del sitemap y sus assets).
   - Juzga cada fila según su tipo:
@@ -286,12 +286,12 @@ Plan completo: `~/proyectos/elights-auditoria-2026-09-28/plan-etapa2.md`.
     - archivo: 200 y no HTML. `sitemap.xml`: tipo XML, `urlset` válido y todas las URLs indexables del repo, sin faltantes, extras ni duplicados, en el origen público esperado; `--all` valida el contenido antes de extraer rutas. `robots.txt`: texto con `User-agent: *`, `Allow: /`, `Disallow: /api/` y un solo `Sitemap: <origen esperado>/sitemap.xml`;
     - `api/`: 405.
   - Cabecera HTTP: `X-Robots-Tag: noindex` obligatoria en `nuevo.elights.cl` fuera de `/api` y `/api/…`; prohibida en páginas indexables de `elights.cl` y `www.elights.cl`. Las previews conservan la política anterior: no se exige ni se prohíbe esa cabecera.
-  - Día del cambio: `npm run smoke -- https://elights.cl --all --expected-origin https://elights.cl` y, por separado, `npm run smoke -- https://elights.cl --legacy --expected-origin https://elights.cl`; comprobar también `nuevo` con el mismo origen SEO esperado.
+  - En producción (después de cada merge): `npm run smoke -- https://elights.cl --all --expected-origin https://elights.cl`. Si la red local corta conexiones, las filas salen «sin respuesta» (no es una falla del sitio): repetirlo con la red estable.
   - También falla si una función de `api/` o un archivo cambia de estado o de tipo frente a la base comparada.
   - Las vistas previas piden inicio de sesión en Vercel. El chequeo marca ese 302 como falla, en vez de darlo por bueno.
   - Para correrlo en una vista previa, el dueño puede crear el secreto "Protection Bypass for Automation" y dejarlo en `VERCEL_AUTOMATION_BYPASS_SECRET` (`.env.local`). Si no, Claude prueba desde el navegador integrado.
-  - `--legacy`: cada fila de `legacy-urls.json` según lo que declara (301 exacto a su destino, la página servida o 404) y cada destino una vez (200), de a una URL cada 500 ms (~14 min). Se corre en nuevo.elights.cl después de cada merge que cambia la tabla: en las vistas previas el navegador integrado ve el destino final, no el código 301.
-- **nuevo.elights.cl está fuera de Google** hasta el cambio de dominio: cabecera `X-Robots-Tag: noindex` solo para ese host. Así no compite con elights.cl. Deja de aplicarse sola cuando el sitio se sirva como elights.cl.
+  - `--legacy`: cada fila de `legacy-urls.json` según lo que declara (301 exacto a su destino, la página servida o 404) y cada destino una vez (200), de a una URL cada 500 ms (~14 min). Se corre en elights.cl (con `--expected-origin https://elights.cl`) después de cada merge que cambia la tabla: en las vistas previas el navegador integrado ve el destino final, no el código 301.
+- **nuevo.elights.cl sigue fuera de Google:** cabecera `X-Robots-Tag: noindex` solo para ese host, para que no compita con elights.cl. Sigue atendiendo formularios y webhooks.
 - Claude prueba cada preview y publica el resultado en la PR. El dueño aprueba la fusión.
 
 **Páginas estáticas (prerender, PR 04)**
