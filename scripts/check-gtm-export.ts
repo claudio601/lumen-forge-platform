@@ -24,9 +24,11 @@
 //   4. Activadores: cada etiqueta con el suyo (tabla 6.3), las de configuración una vez por
 //      página con Inicialización y elights_consent_update. T07: link_url contiene
 //      ventas@elights.cl y no contiene subject=Datos (decisión 13: solo ventas@). T09: justo los
-//      eventos del sitio, y el informe nombra el que falta o sobra; un evento nuevo que la
-//      especificación aún no tiene (PENDING_SITE_EVENTS: guia_cta_click y search) puede faltar: nota.
-//      Lo mismo con un parámetro nuevo que GA03 aún no envía (PENDING_EVENT_PARAMS: results_count).
+//      eventos del sitio, y el informe nombra el que falta o sobra; un evento nuevo que el
+//      contenedor publicado aún no tiene (PENDING_SITE_EVENTS) puede faltar: nota. Lo mismo con
+//      un parámetro nuevo que GA03 aún no envía (PENDING_EVENT_PARAMS). Ambas listas están vacías:
+//      el contenedor propio, publicado desde el 8-11-2026, ya incluye guia_cta_click, search y results_count.
+//      GA03 tiene que enviar results_count (REQUIRED_EVENT_PARAMS); el resto de la tabla 3.5 es solo techo.
 //   5. Ajustes: send_page_view: false, Signals y personalización apagados y cookies de 395 días
 //      en GA4; la etiqueta de Google de Ads con sus cookies por defecto (_gcl_…, 90 días);
 //      conversiones sin valor, sin ID de transacción ni conversiones mejoradas; vinculador sin
@@ -119,14 +121,12 @@ export const SITE_EVENTS: readonly string[] = [
 ];
 
 /**
- * Eventos del sitio que la especificación de la agencia todavía no tiene (la v1.3 no los nombra
- * en las tablas 3.4, 3.5 y 6.3). Si el T09 de la exportación no los incluye, es una nota y no un
- * problema: el evento llega a la capa de datos pero no a GA4 hasta que la agencia lo sume. Cuando
- * la agencia publique la versión de la especificación que los trae, se sacan de esta lista y
- * vuelven a bloquear. guia_cta_click: los llamados de las guías (plan del blog, §5.5). search: la
- * búsqueda en /buscar, con results_count (auditoría UX, §7.2 y KPI 9).
+ * Eventos nuevos del sitio que el contenedor publicado todavía no tiene. Si T09 no los incluye,
+ * es una nota: llegan a la capa de datos pero no a GA4. Al sumarlos al contenedor publicado,
+ * se sacan de esta lista y su ausencia vuelve a bloquear. Hoy está vacía: el contenedor propio
+ * (desde el 8-11-2026) ya incluye guia_cta_click y search.
  */
-export const PENDING_SITE_EVENTS: readonly string[] = ['guia_cta_click', 'search'];
+export const PENDING_SITE_EVENTS: readonly string[] = [];
 
 /** Parámetros de evento del sitio (tabla 3.5, sin las claves de estado). */
 export const EVENT_PARAMS: readonly string[] = [
@@ -137,12 +137,19 @@ export const EVENT_PARAMS: readonly string[] = [
 ];
 
 /**
- * Parámetros del sitio que la especificación de la agencia todavía no tiene (la v1.3 no los nombra
- * en la tabla 3.5). Si GA03 no los envía, es una nota y no un problema: el evento llega a GA4 sin
- * ese dato hasta que la agencia sume la variable (DLV) y la fila en GA03. results_count: los
- * resultados de una búsqueda (search, KPI 9).
+ * Parámetros nuevos del sitio que el contenedor publicado todavía no tiene. Si GA03 no los envía,
+ * es una nota: el evento llega a GA4 sin ese dato hasta sumar la variable (DLV) y la fila en GA03.
+ * Al publicarlos se sacan de esta lista. Hoy está vacía: el contenedor propio (desde el 8-11-2026)
+ * ya envía results_count con search (KPI 9).
  */
-export const PENDING_EVENT_PARAMS: readonly string[] = ['results_count'];
+export const PENDING_EVENT_PARAMS: readonly string[] = [];
+
+/**
+ * Parámetros que GA03 tiene que enviar (piso; el resto de la tabla 3.5 es solo techo). results_count:
+ * sin él, la búsqueda llega a GA4 sin saber si dio resultados (KPI 9). Uno que vuelva a quedar
+ * pendiente (PENDING_EVENT_PARAMS) pasa a nota.
+ */
+export const REQUIRED_EVENT_PARAMS: readonly string[] = ['results_count'];
 
 /** content_name: la lista cerrada de 8 valores (decisión 1a del dueño; Política de privacidad 1.5). */
 export const CONTENT_NAME_VALUES: readonly string[] = [
@@ -351,8 +358,9 @@ const NOT_SITE_EVENTS = ['elights_page_view', 'elights_consent_update', 'elights
 
 /**
  * Lo que le falta o le sobra a la regex de eventos de T09 frente a SITE_EVENTS: `missing`, los
- * eventos acordados que no acepta (bloquea); `pending`, los de PENDING_SITE_EVENTS que no acepta
- * (nota); `extra`, lo que acepta y no debe (bloquea). null si la regex no se puede leer.
+ * eventos del contenedor publicado que no acepta (bloquea); `pending`, los nuevos aún no publicados
+ * de PENDING_SITE_EVENTS que no acepta (nota); `extra`, lo que acepta y no debe (bloquea).
+ * null si la regex no se puede leer.
  */
 export function siteEventsRegexGaps(source: string): { missing: string[]; pending: string[]; extra: string[] } | null {
   const re = safeRegex(source);
@@ -386,7 +394,7 @@ export function triggerRole(ix: ExportIndex, t: GtmTrigger): TriggerRole | null 
   const ev = eventMatch(ix, t);
   if (!ev) return null;
   if (ev.regex !== undefined) {
-    // T09: los eventos del sitio; los de PENDING_SITE_EVENTS pueden faltar (reviewExport lo anota)
+    // T09: los eventos del sitio; solo los aún no publicados (PENDING_SITE_EVENTS) pueden faltar (nota).
     const gaps = siteEventsRegexGaps(ev.regex);
     return filters.length === 0 && gaps && !gaps.missing.length && !gaps.extra.length ? 'site_events' : null;
   }
@@ -694,7 +702,7 @@ const listFew = (items: readonly string[], max = 3) =>
 
 /**
  * El activador de eventos de GA03 (T09), con nombre y apellido: qué evento del sitio le falta o
- * qué acepta de más (bloquea), y qué evento nuevo, aún fuera de la especificación de la agencia
+ * qué acepta de más (bloquea), y qué evento nuevo, aún fuera del contenedor publicado
  * (PENDING_SITE_EVENTS), no incluye todavía (nota).
  */
 function siteEventsTriggerReview(ix: ExportIndex, tag: GtmTag, issues: string[], notes: string[]): void {
@@ -711,8 +719,8 @@ function siteEventsTriggerReview(ix: ExportIndex, tag: GtmTag, issues: string[],
     if (gaps.extra.length) issues.push(`«${t.name}» acepta eventos que no son del sitio: ${listFew(gaps.extra)}`);
     if (gaps.pending.length) {
       notes.push(
-        `«${t.name}» no incluye ${gaps.pending.join(', ')}: es un evento nuevo del sitio que la especificación de la agencia aún no tiene ` +
-          '(tablas 3.4, 3.5 y 6.3). No bloquea, pero hasta que la agencia lo sume a T09 ese evento no llega a GA4.',
+        `«${t.name}» no incluye ${gaps.pending.join(', ')}: es un evento nuevo del sitio que el contenedor publicado aún no tiene. ` +
+          'No bloquea, pero hasta sumarlo a T09 ese evento no llega a GA4.',
       );
     }
   }
@@ -760,13 +768,15 @@ export function reviewExport(exp: GtmExport, opts: CheckOptions = {}): ExportVer
     }
     if (kind === 'GA_EVENTS') {
       siteEventsTriggerReview(ix, tag, issues, notes);
-      // Parámetros nuevos del sitio que la especificación aún no tiene (PENDING_EVENT_PARAMS)
+      // Parámetros nuevos del sitio que el contenedor publicado aún no tiene (PENDING_EVENT_PARAMS).
       const sent = settingsTable(tag, 'eventSettingsTable');
+      const required = REQUIRED_EVENT_PARAMS.filter(k => !PENDING_EVENT_PARAMS.includes(k) && !(k in sent));
+      if (required.length) issues.push(`faltan parámetros de evento del sitio (tabla 3.5): ${required.join(', ')}`);
       const unsent = PENDING_EVENT_PARAMS.filter(k => !(k in sent));
       if (unsent.length) {
         notes.push(
-          `«${tag.name}» no envía ${unsent.join(', ')}: es un parámetro nuevo del sitio que la especificación de la agencia aún no ` +
-            'tiene (tabla 3.5). No bloquea, pero hasta que la agencia sume su variable (DLV) y la fila en GA03 no llega a GA4.',
+          `«${tag.name}» no envía ${unsent.join(', ')}: es un parámetro nuevo del sitio que el contenedor publicado aún no ` +
+            'tiene. No bloquea, pero hasta sumar su variable (DLV) y la fila en GA03 no llega a GA4.',
         );
       }
     }

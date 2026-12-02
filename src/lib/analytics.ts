@@ -89,7 +89,7 @@ export const EVENT_PARAMS = [
   'reason',
   'http_status',
   'error_message',
-  // Búsqueda (auditoría UX, KPI 9): parámetro nuevo, aún fuera de la tabla 3.5 de la agencia
+  // Búsqueda (auditoría UX, KPI 9): GA03 del contenedor propio ya envía este parámetro.
   'results_count',
 ] as const;
 export type EventParam = (typeof EVENT_PARAMS)[number];
