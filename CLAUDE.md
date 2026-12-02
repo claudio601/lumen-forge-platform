@@ -258,6 +258,7 @@ Plan completo: `~/proyectos/elights-auditoria-2026-09-28/plan-etapa2.md`.
   - `/api/(.*)` sigue siendo la primera reescritura, sin cambios, y la región sigue en `iad1`.
   - Ninguna redirección ni cabecera alcanza `/api`, y no hay redirecciones por dominio.
   - Sin `cleanUrls` ni `trailingSlash`: convertirían los POST de los webhooks en redirecciones.
+  - **Caché de `/assets` (02-12-2026):** sus archivos llevan `Cache-Control: public, max-age=31536000, immutable`, porque Vite los escribe con un hash en el nombre (un cambio es otra URL). Por eso nada fuera de Vite escribe en `dist/assets`, `public/` no tiene carpeta `assets` y `vite.config.ts` no cambia esos nombres (lo vigila `vercel-config.test.ts`). El HTML, las fotos de `public/`, las fichas y el sitemap siguen sin caché larga.
   - **404 reales (PR 05):** no hay comodín fuera de `/api`. Una URL sin archivo ni regla recibe `dist/404.html` con estado 404.
   - Las páginas de `NOINDEX_ROUTES` (`/buscar`, `/cotizacion`, `/solicitar-pedido`) se reescriben a `spa.html`. Las de `REDIRECT_ROUTES` (`/carro`) redirigen con 307 al mismo destino que su `<Navigate>` en `src/routes.tsx`.
   - Las fuentes terminan en `{/}?`: Vercel compara en modo estricto y sin eso `/cotizacion/` daría 404.

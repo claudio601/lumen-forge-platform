@@ -7,7 +7,7 @@
 // Corren también en la sincronización diaria con Jumpseller: ninguna depende de qué
 // productos se publican (las redirecciones salen de tablas congeladas o a mano).
 
-import { readdirSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { pathToRegexp as pathToRegexp61, type Key } from 'path-to-regexp';
 import { pathToRegexp as pathToRegexp63 } from 'path-to-regexp-updated';
 import { describe, expect, it } from 'vitest';
@@ -32,6 +32,9 @@ import {
   UNPUBLISHED_RENAMED,
 } from './redirects/build';
 import { MERCHANT_FEED_PATH } from './merchant-feed';
+
+/** Archivos que escribe Vite (nombres con hash): se guardan un año en caché (vercel.json). */
+const ASSETS_SOURCE = '/assets/(.*)';
 
 interface Rule {
   source: string;
@@ -349,7 +352,7 @@ describe('vercel.json', () => {
   ] as const)('el feed de Merchant lleva noindex en todos los dominios, después de la regla de nuevo y solo en su URL (compilador %s)', (_version, compile) => {
     // CLAUDE.md §18: el feed no es una página; Merchant lo lee igual, Google no lo indexa.
     const headers = cfg.headers ?? [];
-    expect(headers.map(h => h.source)).toEqual(['/((?!api(?:/|$)).*)', MERCHANT_FEED_PATH]);
+    expect(headers.map(h => h.source)).toEqual(['/((?!api(?:/|$)).*)', MERCHANT_FEED_PATH, ASSETS_SOURCE]);
     const feed = headers[1];
     expect(feed.has).toBeUndefined(); // sin condición de dominio: también en elights.cl y www
     expect(feed.headers).toEqual([{ key: 'X-Robots-Tag', value: 'noindex' }]);
@@ -361,6 +364,29 @@ describe('vercel.json', () => {
     // Ninguna redirección ni fila de legacy-urls.json empieza por /feeds (taparía el archivo)
     for (const r of redirects) expect(firstSegment(r.source.replace(/\{\/\}\?$/, '')), r.source).not.toBe('feeds');
     for (const u of LEGACY_URLS) expect(firstSegment(u.source), u.source).not.toBe('feeds');
+  });
+
+  it.each([
+    ['6.1.0', pathToRegexp61],
+    ['6.3.0', pathToRegexp63],
+  ] as const)('los archivos de /assets se guardan un año en caché, y solo ellos (compilador %s)', (_version, compile) => {
+    // Vite escribe en dist/assets solo archivos con hash en el nombre: un cambio de contenido
+    // es otra URL, así que el navegador puede guardarlos sin volver a preguntar.
+    const rule = (cfg.headers ?? []).find(h => h.source === ASSETS_SOURCE);
+    expect(rule?.has).toBeUndefined();
+    expect(rule?.headers).toEqual([{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }]);
+    const re = compile(ASSETS_SOURCE, [], { strict: true, sensitive: true, delimiter: '/' });
+    for (const path of ['/assets/index-D67HH22x.js', '/assets/ProductDetail-a1B2c3D4.css', '/assets/logo-a1B2c3D4.svg']) {
+      expect(re.test(path), path).toBe(true);
+    }
+    for (const path of ['/', '/assets', '/catalogo', '/producto/panel-led', '/sitemap.xml', '/robots.txt', '/feeds/google-merchant.xml', '/og-default.jpg', '/fichas/a.pdf', '/api', '/api/assets/x.js', '/ASSETS/x.js']) {
+      expect(re.test(path), path).toBe(false);
+    }
+    // Solo Vite escribe en /assets: public/ no puede traer una carpeta assets (sus archivos no
+    // llevan hash y quedarían viejos en el navegador) y la build no cambia la carpeta ni los nombres.
+    expect(existsSync(new URL('../public/assets', import.meta.url))).toBe(false);
+    const viteConfig = readFileSync(new URL('../vite.config.ts', import.meta.url), 'utf-8');
+    expect(viteConfig).not.toMatch(/assetsDir|assetFileNames|chunkFileNames|entryFileNames/);
   });
 });
 
