@@ -137,11 +137,17 @@ function hostOf(origin: string): string {
   }
 }
 
+/** utm_medium de un correo: «email», «e-mail» o «correo», sin importar mayúsculas. */
+const EMAIL_MEDIUM = /^(e-?mail|correo)$/i;
+
 /** Línea "Canal:" según lo más fuerte que trae el origen. */
 function channelOf(a: Attribution | null): string {
   if (!a) return 'Sin datos (el formulario no envió el origen)';
   if (GOOGLE_ADS_IDS.some((key) => a[key])) return 'Google Ads (clic en anuncio)';
   if (a.fbclid) return 'Meta: Facebook / Instagram (fbclid)';
+  // Correo (plan de correo, PR 4): los enlaces de las campañas de EmailOctopus llevan
+  // utm_medium=email. Antes de la regla general de UTM, también sin utm_source.
+  if (EMAIL_MEDIUM.test((a.utm_medium ?? '').trim())) return 'Correo (campaña por email)';
   if (a.utm_source) return 'Campaña con etiquetas UTM';
   // Etiquetas UTM sin utm_source (un error común al etiquetar correos): sigue siendo una
   // campaña, nunca "Directo" con líneas UTM debajo.

@@ -230,8 +230,8 @@ describe('formatOrigenSection', () => {
   it('solo UTM: campaña con etiquetas UTM', () => {
     expect(
       formatOrigenSection({
-        utm_source: 'newsletter',
-        utm_medium: 'email',
+        utm_source: 'mercadopublico',
+        utm_medium: 'banner',
         utm_campaign: 'octubre-2026',
         utm_content: 'boton-cotizar',
         landing: '/estudio-luminico',
@@ -239,12 +239,44 @@ describe('formatOrigenSection', () => {
     ).toEqual([
       ORIGEN_HEADING,
       'Canal: Campaña con etiquetas UTM',
-      'utm_source: newsletter',
-      'utm_medium: email',
+      'utm_source: mercadopublico',
+      'utm_medium: banner',
       'utm_campaign: octubre-2026',
       'utm_content: boton-cotizar',
       'Página de entrada: /estudio-luminico',
     ]);
+  });
+
+  it('correo (PR 4 del plan de correo): utm_medium=email es el canal «Correo», con o sin utm_source', () => {
+    // Los enlaces de las campañas de EmailOctopus (01-12 y 03-12-2026)
+    expect(
+      formatOrigenSection({
+        utm_source: 'email',
+        utm_medium: 'email',
+        utm_campaign: '20261201-sitio-elights',
+        utm_content: 'boton',
+        landing: '/cotizador',
+      })
+    ).toEqual([
+      ORIGEN_HEADING,
+      'Canal: Correo (campaña por email)',
+      'utm_source: email',
+      'utm_medium: email',
+      'utm_campaign: 20261201-sitio-elights',
+      'utm_content: boton',
+      'Página de entrada: /cotizador',
+    ]);
+    for (const medium of ['email', 'Email', 'E-mail', 'e-mail', 'correo', ' email ']) {
+      expect(formatOrigenSection({ utm_medium: medium, landing: '/' })[1]).toBe('Canal: Correo (campaña por email)');
+    }
+    for (const medium of ['emailing', 'mail', 'cpc', '']) {
+      expect(formatOrigenSection({ utm_source: 'x', utm_medium: medium, landing: '/' })[1]).toBe('Canal: Campaña con etiquetas UTM');
+    }
+    // Un clic de anuncio pesa más que la etiqueta del correo
+    expect(formatOrigenSection({ gclid: 'EAIaIQ', utm_medium: 'email' })[1]).toBe('Canal: Google Ads (clic en anuncio)');
+    expect(formatOrigenSection({ fbclid: 'IwAR', utm_medium: 'email' })[1]).toBe('Canal: Meta: Facebook / Instagram (fbclid)');
+    // Desde el webmail, la etiqueta manda sobre el sitio anterior
+    expect(formatOrigenSection({ utm_medium: 'email', referrer: 'https://mail.google.com' })[1]).toBe('Canal: Correo (campaña por email)');
   });
 
   it('desde Google sin etiquetas: búsqueda orgánica', () => {
@@ -283,10 +315,10 @@ describe('formatOrigenSection', () => {
   });
 
   it('etiquetas UTM sin utm_source: sigue siendo campaña, nunca "Directo"', () => {
-    expect(formatOrigenSection(parseAttribution({ utm_medium: 'email', utm_campaign: 'promo-octubre', landing: '/' }))).toEqual([
+    expect(formatOrigenSection(parseAttribution({ utm_medium: 'banner', utm_campaign: 'promo-octubre', landing: '/' }))).toEqual([
       ORIGEN_HEADING,
       'Canal: Campaña con etiquetas UTM (sin utm_source)',
-      'utm_medium: email',
+      'utm_medium: banner',
       'utm_campaign: promo-octubre',
       'Página de entrada: /',
     ]);
