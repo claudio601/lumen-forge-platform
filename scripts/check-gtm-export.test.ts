@@ -11,6 +11,7 @@ import {
   EVENT_PARAMS,
   PENDING_EVENT_PARAMS,
   PENDING_SITE_EVENTS,
+  REQUIRED_EVENT_PARAMS,
   SITE_EVENTS,
   formatExportReport,
   hostRule,
@@ -57,53 +58,56 @@ describe('check-gtm-export: el contenedor de la tabla 6.4 pasa', () => {
     expect(v.approved).toBe(true);
     // La plantilla de Meta viene modificada (su permiso de scripts): recuerda comparar el código
     expect(v.notes.join(' ')).toMatch(/Comparar su código con el de la v2\.0\.9: solo debe cambiar ese permiso/);
+    expect(v.notes.join(' ')).not.toMatch(/guia_cta_click|search|results_count/);
   });
 
   it('las listas del script son las del sitio: eventos de GA4 (T09) y parámetros (tabla 3.5)', async () => {
     const a = (await import(/* @vite-ignore */ ANALYTICS)) as { SITE_EVENTS: readonly string[]; EVENT_PARAMS: readonly string[] };
     expect([...SITE_EVENTS]).toEqual([...a.SITE_EVENTS]);
     expect([...EVENT_PARAMS]).toEqual([...a.EVENT_PARAMS]);
-    // Los eventos nuevos que la agencia aún no tiene son eventos del sitio
+    // Todo pendiente debe pertenecer al sitio; hoy el contenedor publicado ya incluye todos.
     for (const e of PENDING_SITE_EVENTS) expect(SITE_EVENTS).toContain(e);
     for (const k of PENDING_EVENT_PARAMS) expect(EVENT_PARAMS).toContain(k);
+    for (const k of REQUIRED_EVENT_PARAMS) expect(EVENT_PARAMS).toContain(k);
+    expect(PENDING_SITE_EVENTS).toEqual([]);
+    expect(PENDING_EVENT_PARAMS).toEqual([]);
   });
 
-  it('search (auditoría UX, KPI 9): T09 de la v1.3 sin search y GA03 sin results_count pasan con una nota cada uno; con ellos, sin notas', () => {
-    const t09 = (e: GtmExport) => param(triggerNamed(e, 'T09').customEventFilter![0], 'arg1');
-    const ga03Rows = (e: GtmExport) => param(tagNamed(e, 'GA03'), 'eventSettingsTable') as unknown as { list: { map: GtmParam[] }[] };
-    expect(t09(FIXTURE).value).not.toMatch(/\|search\b/);
-    let v = reviewExport(FIXTURE);
-    expect(v.approved).toBe(true);
-    expect(v.notes.join(' ')).toMatch(/«T09[^»]*» no incluye guia_cta_click, search: .* no llega a GA4/);
-    expect(v.notes.join(' ')).toMatch(/«GA03[^»]*» no envía results_count: .*variable \(DLV\) y la fila en GA03/);
+  it.each(['guia_cta_click', 'search'])('T09 sin %s no pasa, y el informe nombra el evento que falta', event => {
     const e = clone();
-    t09(e).value = t09(e).value.replace(')$', '|guia_cta_click|search)$');
-    const rows = ga03Rows(e).list;
-    rows.push({
-      map: [
-        { type: 'TEMPLATE', key: 'parameter', value: 'results_count' },
-        { type: 'TEMPLATE', key: 'parameterValue', value: '{{DLV - results_count}}' },
-      ],
+    const p = param(triggerNamed(e, 'T09').customEventFilter![0], 'arg1');
+    expect(p.value).toContain(`|${event}`);
+    p.value = p.value.replace(`|${event}`, '');
+    const v = reviewExport(e);
+    expect(v.approved).toBe(false);
+    expect(v.tags.find(t => t.name.startsWith('GA03'))!.issues).toEqual([
+      'un activador de disparo no es de la tabla 6.3',
+      'activadores ninguno (deben ser site_events)',
+      `a «${triggerNamed(e, 'T09').name}» le faltan eventos del sitio (tabla 3.4): ${event}`,
+    ]);
+    expect(v.notes.join(' ')).not.toContain(event);
+  });
+
+  it('GA03 sin results_count no pasa, y el informe nombra el parámetro que falta', () => {
+    const e = clone();
+    const table = param(tagNamed(e, 'GA03'), 'eventSettingsTable');
+    expect(table.list!.some(row => row.map!.some(p => p.key === 'parameter' && p.value === 'results_count'))).toBe(true);
+    table.list = table.list!.filter(row => !row.map!.some(p => p.key === 'parameter' && p.value === 'results_count'));
+    const v = reviewExport(e);
+    expect(v.approved).toBe(false);
+    expect(v.tags.find(t => t.name.startsWith('GA03'))!.issues).toEqual([
+      'faltan parámetros de evento del sitio (tabla 3.5): results_count',
+    ]);
+    expect(v.notes.join(' ')).not.toContain('results_count');
+  });
+
+  it('un parámetro que no es del sitio sigue bloqueando', () => {
+    const e = clone();
+    param(tagNamed(e, 'GA03'), 'eventSettingsTable').list!.push({
+      type: 'MAP',
+      map: [{ type: 'TEMPLATE', key: 'parameter', value: 'search_term' }, { type: 'TEMPLATE', key: 'parameterValue', value: 'x' }],
     });
-    v = reviewExport(e);
-    expect(v.approved).toBe(true);
-    expect(v.notes.join(' ')).not.toMatch(/search|results_count/);
-    // Un parámetro que no es del sitio sigue bloqueando
-    rows.push({ map: [{ type: 'TEMPLATE', key: 'parameter', value: 'search_term' }, { type: 'TEMPLATE', key: 'parameterValue', value: 'x' }] });
     expect(issuesOf(e, 'GA03')).toEqual(['parámetros que no son de la tabla 3.5: search_term']);
-  });
-
-  it('el contenedor de la v1.3 (T09 sin guia_cta_click, evento nuevo de las guías) pasa con una nota; con él, sin la nota', () => {
-    const t09 = (e: GtmExport) => param(triggerNamed(e, 'T09').customEventFilter![0], 'arg1');
-    expect(t09(FIXTURE).value).not.toContain('guia_cta_click');
-    let v = reviewExport(FIXTURE);
-    expect(v.approved).toBe(true);
-    expect(v.notes.join(' ')).toMatch(/«T09[^»]*» no incluye [^:]*\bguia_cta_click\b[^:]*: .* no llega a GA4/);
-    const e = clone();
-    t09(e).value = t09(e).value.replace(')$', '|guia_cta_click)$');
-    v = reviewExport(e);
-    expect(v.approved).toBe(true);
-    expect(v.notes.join(' ')).not.toMatch(/guia_cta_click/);
   });
 
   it('content_name: 8 valores, los 5 tipos de formulario y los 3 medios de contacto, ni uno más', () => {

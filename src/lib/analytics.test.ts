@@ -36,17 +36,17 @@ const TABLE_3_5 = [
   'reason', 'http_status', 'error_message',
 ];
 /**
- * Parámetros nuevos del sitio que la especificación de la agencia (v1.3) todavía no tiene:
- * results_count (search, auditoría UX KPI 9). check-gtm-export los anota (PENDING_EVENT_PARAMS).
+ * Parámetros añadidos a la tabla 3.5 original: results_count (search, auditoría UX KPI 9),
+ * enviado por GA03 del contenedor propio publicado desde el 8-11-2026.
  */
 const NEW_PARAMS = ['results_count'];
 /** Las claves que lleva cada evento: la tabla 3.5 y los parámetros nuevos. */
 const EVENT_KEYS = [...TABLE_3_5, ...NEW_PARAMS];
 const STATE = ['site_platform', 'elights_env', 'meta_consent'];
 /**
- * Regex del activador T09 del contenedor (especificación 6.3). guia_cta_click (las guías) y search
- * (la búsqueda, auditoría UX KPI 9) todavía no están en la especificación de la agencia (v1.3):
- * mientras no los sume, check-gtm-export los anota en vez de bloquear (PENDING_SITE_EVENTS).
+ * Regex del activador T09 del contenedor propio publicado desde el 8-11-2026. Incluye
+ * guia_cta_click (las guías) y search (la búsqueda, auditoría UX KPI 9): check-gtm-export
+ * exige ambos eventos en una exportación nueva.
  */
 const T09 =
   /^(generate_lead|whatsapp_click|contact_email_click|contact_phone_click|add_to_quote|request_cart_add|request_cart_view|request_cart_remove|request_form_start|request_form_submit_error|cotizacion_form_submit_error|cotizador_submit_error|estudio_luminico_form_submit|estudio_luminico_form_submit_error|instalacion_form_view|instalacion_form_submit_attempt|instalacion_form_submit_failure|estudio_luminico_cta_hero_click|instalacion_cta_hero_click|instalacion_cta_final_click|guia_cta_click|search)$/;
