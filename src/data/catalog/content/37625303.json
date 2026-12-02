@@ -1,0 +1,39 @@
+{
+  "metaTitle": "Panel LED Cuadrado Embutido 15W IP44, 1.425 lm | eLIGHTS",
+  "metaDescription": "Panel LED cuadrado JIE de 15W y 1.425 lm, con marco de 19,7 cm, IP44 y certificación SEC. Cotiza en luz cálida, neutra o fría para interiores.",
+  "description": "El Panel LED Cuadrado Embutido 15W IP44 aporta **1.425 lm** para iluminación general de interiores residenciales y comerciales. Este modelo JIE tiene un marco blanco de **19,7 cm de lado** y se instala en un corte de 17,4 cm por lado. Conviene considerarlo desde el diseño del cielo o comprobar esas medidas si vas a renovar una instalación.\n\n**Planifica la distribución de los puntos**\n\nLa ficha da 8 m² como área recomendada. Ese valor sirve como referencia, pero no reemplaza el cálculo de iluminación: una sala de trabajo y un pasillo pueden tener la misma superficie y necesidades distintas. Para oficinas o locales, un estudio DIALux permite definir la cantidad y ubicación de los equipos según el uso real del espacio.\n\nCon 15W y 1.425 lm, su eficacia declarada es de 95 lm/W. El índice cromático supera 80, un dato que ayuda a evaluar la reproducción del color en ambientes de uso cotidiano.\n\n**Elige la temperatura de color**\n\nLa versión de 3000K ofrece luz cálida para livings y zonas de recepción; la de 4000K es neutra y puede acompañar espacios de trabajo interior. Si buscas un tono más frío para una zona de servicio, la variante es de 6500K. Cada temperatura corresponde a una opción del producto, así que especifícala al cotizar.\n\n**Terminación y protección para interiores**\n\nEl panel combina aluminio, un difusor acrílico y un perfil de 10 mm. Su protección IP44 contempla salpicaduras y cuerpos sólidos pequeños. En un baño o una cocina, la selección de la ubicación debe considerar la exposición al agua; evita el agua directa y deja la revisión del montaje al instalador.\n\n**Controlador y respaldo del producto**\n\nIncluye controlador externo de bajo voltaje y corriente constante. Trabaja con tensión nominal de 220V - 50Hz, tiene aislamiento Clase II y no admite regulación de intensidad. La ficha declara certificación SEC N° 598707, una vida útil de 50.000 horas y garantía de 1 año.\n\nPara un pedido con varios ambientes, prepara una lista con la cantidad por recinto y el tono elegido. Si estás reemplazando paneles, agrega las medidas del corte existente: así el equipo comercial puede revisar contigo el formato antes de emitir la cotización.",
+  "keyBenefits": [
+    "1.425 lm con 15W y eficacia declarada de 95 lm/W",
+    "Montaje empotrado con corte de 17,4 cm por lado y marco exterior de 19,7 cm",
+    "Perfil de 10 mm, cuerpo de aluminio y difusor acrílico",
+    "Protección IP44 para salpicaduras en recintos interiores",
+    "Opciones de 3000K, 4000K y 6500K, con CRI mayor a 80",
+    "Controlador incluido, certificación SEC N° 598707 y garantía de 1 año"
+  ],
+  "useCases": [
+    "Iluminación general de livings y comedores",
+    "Oficinas con distribución definida por estudio lumínico",
+    "Cocinas interiores de casas y departamentos",
+    "Recepciones y salas de espera",
+    "Locales comerciales con cielo apto para empotrar"
+  ],
+  "installationInfo": "El montaje es empotrado: comprueba un corte de **17,4 cm por lado** y espacio exterior para el marco de 19,7 cm. La altura del panel es de 10 mm; también hay que reservar lugar para el controlador externo incluido.\n\n- La ficha indica 220V - 50Hz como alimentación nominal.\n- Utiliza el controlador de corriente constante del equipo.\n- El aislamiento es Clase II y el panel no es regulable.\n\nCon el circuito desenergizado, un instalador eléctrico debe revisar las conexiones y la ubicación, especialmente en cocinas y baños.",
+  "faq": [
+    {
+      "question": "¿El corte es igual al lado del panel?",
+      "answer": "Son medidas diferentes: el corte debe tener 17,4 cm por lado y el marco exterior mide 19,7 cm. Si reemplazas un panel, comprueba la abertura y el espacio para el controlador; la potencia del equipo anterior no determina el tamaño."
+    },
+    {
+      "question": "¿Es suficiente uno por cada 8 m²?",
+      "answer": "Los 8 m² son el área recomendada que aparece en la ficha, sin un nivel de iluminación asociado. Usa ese dato como orientación y revisa las tareas del recinto. En oficinas o locales, el estudio lumínico ayuda a decidir cuántos instalar."
+    },
+    {
+      "question": "¿Se puede usar con un atenuador?",
+      "answer": "No está declarado como regulable. Para evitar una combinación inadecuada, no lo elijas para un circuito con dimmer. Si la regulación es parte de tu proyecto, escríbenos con ese requisito para revisar alternativas."
+    },
+    {
+      "question": "¿Qué información envío para cotizar una obra?",
+      "answer": "Indica cantidad por ambiente, temperatura de color y medidas de los cortes si ya existen. Puedes acompañar un plano para revisar la distribución. eLIGHTS prepara la cotización formal y emite boleta o factura según la compra."
+    }
+  ]
+}
