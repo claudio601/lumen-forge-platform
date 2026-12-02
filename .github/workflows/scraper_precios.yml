@@ -31,9 +31,9 @@ jobs:
       SCRAPER_MODE: ${{ github.event.inputs.scraper_mode || 'auto' }}
     steps:
       - name: Checkout repositorio
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
       - name: Configurar Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v6
         with:
           python-version: "3.11"
       - name: Instalar dependencias
@@ -43,7 +43,7 @@ jobs:
       - name: Ejecutar scraper
         run: python scripts/scraper_precios.py
       - name: Guardar reporte como artefacto
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: reporte-precios-competencia
           path: |
