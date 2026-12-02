@@ -144,6 +144,12 @@ function forms(word: string): string[] {
   return out;
 }
 
+/**
+ * El singular de 3 letras de una palabra de 4 terminada en «s» («kits» → «kit»). Solo cuenta como
+ * palabra completa, nunca como comienzo de otra: «gris» no busca «grilla».
+ */
+const shortSingular = (word: string) => (LETTERS.test(word) && word.length === 4 && word.endsWith('s') ? word.slice(0, 3) : null);
+
 const GENERIC = new Set(GENERIC_SEARCH_WORDS.map(normalizeSearchText));
 
 /** Palabra genérica, también en plural: «luminarias», «lámparas». */
@@ -187,7 +193,7 @@ function wordMatch(token: string, word: string, mode: Mode): Quality | null {
   if (mode === 'exact') return word === token ? 0 : null;
   if (mode === 'typo') return closeEnough(token, word) ? 2 : null;
   if (NUMBER.test(token)) return leadingNumber(word) === token ? 0 : null;
-  return forms(token).some(f => word.startsWith(f)) ? 0 : null;
+  return forms(token).some(f => word.startsWith(f)) || word === shortSingular(token) ? 0 : null;
 }
 
 // ── Sinónimos ─────────────────────────────────────────────────────────────────
@@ -305,10 +311,11 @@ function known(index: SearchIndex, token: string): boolean {
   if (cached !== undefined) return cached;
   if (index.known.size >= 500) index.known.clear();
   const prefixes = forms(token);
+  const singular = shortSingular(token);
   let found = NUMBER.test(token);
   for (const word of index.vocabulary.keys()) {
     if (found) break;
-    found = prefixes.some(f => word.startsWith(f));
+    found = prefixes.some(f => word.startsWith(f)) || word === singular;
   }
   index.known.set(token, found);
   return found;

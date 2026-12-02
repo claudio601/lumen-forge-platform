@@ -636,3 +636,23 @@ describe('sugerencias del encabezado: lo escrito en negrita', () => {
     expect(highlightMatches('', 'led')).toEqual([]);
   });
 });
+
+describe('plurales cortos y «exterior» (pendientes del 01-12-2026)', () => {
+  it('«kits» trae lo mismo que «kit»', () => {
+    const kit = search('kit');
+    expect(kit.length).toBeGreaterThan(0);
+    expect(search('kits').map(p => p.id)).toEqual(kit.map(p => p.id));
+  });
+
+  it('el singular de 3 letras solo cuenta como palabra completa: «gris» no busca lo que empieza con «gri»', () => {
+    for (const p of search('gris')) expect(haystack(p), p.name).toMatch(/gris/);
+  });
+
+  it('«sensor exterior» trae los productos con sensor de IP65 o más, no el sensor IP44', () => {
+    const r = search('sensor exterior');
+    expect(r.length).toBeGreaterThan(0);
+    for (const p of r) expect(haystack(p), p.name).toMatch(/sensor/);
+    for (const p of r) expect(haystack(p), p.name).toMatch(/exterior|ip6[5-7]/);
+    expect(r.some(p => /ip44/.test(haystack(p)))).toBe(false);
+  });
+});

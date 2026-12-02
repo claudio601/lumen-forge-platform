@@ -41,6 +41,8 @@ export const SEARCH_SYNONYMS: readonly SearchSynonym[] = [
   { busca: ['transformador', 'driver'], encuentra: 'fuente de poder' },
   { busca: ['letrero', 'cartel'], encuentra: 'señalética' },
   { busca: ['fotovoltaico'], encuentra: 'solar' },
+  // «Exterior»: además de los que lo dicen en el nombre, los de IP65 o más («sensor exterior»)
+  { busca: ['exterior'], encuentra: ['IP65', 'IP66', 'IP67'] },
   { busca: ['dimmer', 'dimerizable', 'regulable'], encuentra: ['regulable', 'dimerizable'] },
   { busca: ['triproof', 'tri proof'], encuentra: 'hermética' },
   { busca: ['empotrado'], encuentra: 'embutido' },
