@@ -52,6 +52,39 @@ export const GUIDES: readonly GuideMeta[] = [
     // Publicada sin indexar hasta el OK del dueño (plan §2.2, decisión 16)
     index: false,
   },
+  // G2 · Texto aprobado por el dueño el 03-12-2026.
+  {
+    slug: 'cuantos-lux-necesita-una-bodega',
+    h1: '¿Cuántos lux necesita una bodega? D.S. N°594, lúmenes y altura de montaje',
+    metaTitle: '¿Cuántos lux necesita una bodega? D.S. N°594 y lúmenes',
+    metaDescription:
+      'Conoce los lux que exige el D.S. N°594 para bodegas, la diferencia entre lux, lúmenes y watts, y cómo estimar cuántas luminarias necesitas según la altura.',
+    pillar: 'proyectos',
+    target: 'cuántos lux necesita una bodega',
+    intent: 'dimensionar',
+    datePublished: '2026-12-03T00:00:00-03:00',
+    dateModified: '2026-12-03T00:00:00-03:00',
+    publishedLabel: '03-12-2026',
+    author: 'claudio-quero',
+    index: true,
+  },
+  // G4 · Texto aprobado por el dueño el 03-12-2026.
+  {
+    slug: 'luz-calida-o-fria-en-exteriores',
+    h1: 'Luz cálida o fría en exteriores: temperatura de color, luz azul y contaminación lumínica',
+    metaTitle: 'Luz cálida o fría en exteriores: qué temperatura elegir',
+    metaDescription:
+      'Luz cálida, ámbar o fría en exteriores: qué es la temperatura de color, por qué importa la luz azul y qué exige el D.S. N°1/2022 según lo que iluminas.',
+    pillar: 'norma-luminica',
+    target: 'luz cálida o fría para exterior',
+    intent: 'normativa',
+    datePublished: '2026-12-03T00:00:00-03:00',
+    dateModified: '2026-12-03T00:00:00-03:00',
+    publishedLabel: '03-12-2026',
+    author: 'claudio-quero',
+    // Publicada sin indexar hasta el OK del dueño (plan §2.2, decisión 16)
+    index: false,
+  },
 ];
 
 /** La ficha de una guía publicada, o undefined. */

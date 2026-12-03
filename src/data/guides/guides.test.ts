@@ -39,7 +39,7 @@ import { SITE_URL } from '@/config/site';
 import { retiredIn } from '@/test/retired';
 import { isSyncBot } from '@/test/syncBot';
 import { findRuleBreaking } from '../../../scripts/jumpseller/descriptions';
-import { GUIDE_AUTHORS, GUIDES, GUIDES_INDEX, PLANNED_GUIDE_SLUGS, guideMeta, guidePath, guideTitle, isPublishedGuide } from './index';
+import { GUIDE_AUTHORS, GUIDE_PILLARS, GUIDES, GUIDES_INDEX, PLANNED_GUIDE_SLUGS, guideMeta, guidePath, guideTitle, isPublishedGuide } from './index';
 import { guideContentSlugs } from './content';
 import { ds1ItemSentence, KELVIN_TONE, kelvinText } from './ds1-block';
 import { ds1LineGroups, optionKelvin } from './ds1-lines';
@@ -124,7 +124,8 @@ const DS1_BLOCK_EXCLUDED: Readonly<Record<number, string>> = {
 };
 
 /** Fuentes externas: https y oficiales (plan §1.5). */
-const OFFICIAL = /^https:\/\/(?:[a-z0-9-]+\.)*(?:bcn\.cl|leychile\.cl|gob\.cl)\//;
+// sec.cl y upc.edu: decisión 8 del dueño, 23-10-2026
+const OFFICIAL = /^https:\/\/(?:[a-z0-9-]+\.)*(?:bcn\.cl|leychile\.cl|gob\.cl|sec\.cl|upc\.edu)\//;
 
 const NORM = /D\.S\. N°1\/2022|norma lum[ií]nica|contaminaci[oó]n lum[ií]nica|[ÁA]reas? de Protecci[oó]n Especial/i;
 
@@ -549,8 +550,11 @@ describe('guías: la página', () => {
     expect(linked).not.toContain('Proyector LED de estadio 500W');
     expect(linked).toContain('Proyector LED de estadio redondo 1000W');
     expect(section.innerHTML).not.toMatch(/proyector-led-de-estadio-(?:300|500)w/);
-    // Las oraciones que llevan a guías sin publicar (G3, G4, G5 y G7) no se ven todavía
-    expect(root.textContent).not.toMatch(/lee la guía|Para revisarlo paso a paso/);
+    // G4 ya está publicada: se ve el enlace; la oración de G3 sigue oculta.
+    expect(root.textContent).toContain('y lee la guía luz cálida o fría en exteriores');
+    expect(root.querySelector('main a[href="/guias/luz-calida-o-fria-en-exteriores"]')?.textContent).toBe('luz cálida o fría en exteriores');
+    expect(root.textContent).not.toContain('Para revisarlo paso a paso');
+    expect(root.querySelector('main a[href="/guias/como-verificar-certificado-norma-luminica"]')).toBeNull();
     // Los llamados: el correo de las Áreas de Protección Especial y la propuesta técnica (§3.3)
     const mail = [...root.querySelectorAll('main a[href^="mailto:"]')].map(a => decodeURIComponent(a.getAttribute('href')!.split('subject=')[1] ?? ''));
     expect(mail).toContain('Consulta D.S. N°1/2022: ¿mi comuna es Área de Protección Especial?');
@@ -574,7 +578,12 @@ describe('guías: la página', () => {
       const ld = [...document.head.querySelectorAll('script[type="application/ld+json"]')].map(s => JSON.parse(s.textContent ?? ''));
       expect(ld.map(d => d['@type'])).toEqual(['BreadcrumbList', 'Article']);
       const [crumbs, article] = ld;
-      expect(crumbs.itemListElement.map((i: { name: string }) => i.name)).toEqual(['Inicio', 'Guías', g.h1]); // G1 es el pilar: sin ese nivel
+      const pillar = g.slug === 'luz-calida-o-fria-en-exteriores' ? [guideMeta('norma-luminica-ds-1-2022')!] : [];
+      // G4 tiene G1 como pilar; G2 no suma G8 porque aún no está publicada.
+      expect(crumbs.itemListElement.map((i: { name: string }) => i.name)).toEqual(['Inicio', 'Guías', ...pillar.map(p => p.h1), g.h1]);
+      expect(crumbs.itemListElement.map((i: { item: string }) => i.item)).toEqual([
+        `${SITE_URL}/`, `${SITE_URL}/guias`, ...pillar.map(p => `${SITE_URL}${guidePath(p.slug)}`), `${SITE_URL}${path}`,
+      ]);
       expect(article).toMatchObject({
         headline: g.h1,
         description: g.metaDescription,
@@ -594,7 +603,7 @@ describe('guías: la página', () => {
     const { root } = await serverHtml('/guias');
     expect([...root.querySelectorAll('h1')].map(h => h.textContent)).toEqual([GUIDES_INDEX.h1]);
     const hrefs = [...root.querySelectorAll('main h3 a')].map(a => a.getAttribute('href'));
-    expect(hrefs).toEqual(GUIDES.map(g => guidePath(g.slug)));
+    expect(hrefs).toEqual(GUIDE_PILLARS.flatMap(p => GUIDES.filter(g => g.pillar === p.key).map(g => guidePath(g.slug))));
     expect(guideMeta('no-existe')).toBeUndefined();
   });
 
