@@ -184,9 +184,11 @@ const FaqItem = ({ q, a }: { q: string; a: string }) => (
   </details>
 );
 
-// ── Componente Preview (placeholder para imagenes reales) ─────────────────────
+// ── Partes del informe ────────────────────────────────────────────────────────
+// Tarjetas de texto (decisión del dueño, 02-12-2026, auditoría UX E-06): antes eran recuadros
+// «Preview» vacíos. Cuando haya capturas reales de un informe sin datos del cliente, se suman aquí.
 
-const ReportPreview = ({
+const ReportPart = ({
   title,
   subtitle,
   icon,
@@ -195,32 +197,12 @@ const ReportPreview = ({
   subtitle: string;
   icon: React.ReactNode;
 }) => (
-  <div
-    className="rounded-2xl overflow-hidden border border-cyan-200/30"
-    style={{ background: 'rgba(6,182,212,0.06)' }}
-  >
-    {/* Placeholder con aspect ratio 4/3 — reemplazar con imagen real */}
-    {/* TODO: reemplazar con <img src="..." alt="..." /> cuando esten las capturas DIALux */}
-    <div
-      className="flex flex-col items-center justify-center gap-3 text-center p-8"
-      style={{ aspectRatio: '4/3', background: 'rgba(6,182,212,0.08)' }}
-    >
-      <div
-        className="h-16 w-16 rounded-2xl flex items-center justify-center"
-        style={{ background: 'rgba(6,182,212,0.15)' }}
-      >
-        {icon}
-      </div>
-      <p className="text-sm font-semibold text-cyan-700">{title}</p>
-      <p className="text-xs text-cyan-600/70">{subtitle}</p>
-      <span className="text-xs text-cyan-500/50 mt-2 italic">
-        Preview del informe DIALux
-      </span>
+  <div className="rounded-2xl border border-cyan-200 bg-white p-6 flex flex-col items-start gap-3">
+    <div className="h-12 w-12 rounded-xl flex items-center justify-center bg-cyan-50" aria-hidden="true">
+      {icon}
     </div>
-    <div className="px-5 py-3 border-t border-cyan-200/20">
-      <p className="text-xs font-semibold text-cyan-800">{title}</p>
-      <p className="text-xs text-gray-500">{subtitle}</p>
-    </div>
+    <h3 className="text-base font-semibold text-gray-900">{title}</h3>
+    <p className="text-sm text-gray-600">{subtitle}</p>
   </div>
 );
 
@@ -410,20 +392,20 @@ const EstudioLuminicoPage = () => {
             </p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto">
-            <ReportPreview
+            <ReportPart
               title="Rendering de colores falsos"
               subtitle="Distribución de iluminancia sobre el recinto"
-              icon={<BarChart3 className="h-8 w-8" style={{ color: '#06B6D4' }} />}
+              icon={<BarChart3 className="h-6 w-6" style={{ color: '#06B6D4' }} />}
             />
-            <ReportPreview
+            <ReportPart
               title="Mapa de isolíneas"
               subtitle="Curvas de igual iluminancia sobre el plano de trabajo"
-              icon={<Globe className="h-8 w-8" style={{ color: '#06B6D4' }} />}
+              icon={<Globe className="h-6 w-6" style={{ color: '#06B6D4' }} />}
             />
-            <ReportPreview
+            <ReportPart
               title="Tabla de resumen"
               subtitle="Em, Emin, Emax, Emin/Em, Emin/Emax vs normativa objetivo"
-              icon={<FileText className="h-8 w-8" style={{ color: '#06B6D4' }} />}
+              icon={<FileText className="h-6 w-6" style={{ color: '#06B6D4' }} />}
             />
           </div>
         </div>
