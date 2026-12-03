@@ -1,3 +1,5 @@
+import { useRef } from 'react';
+import HomeBanners from './HomeBanners';
 import { Link } from 'react-router-dom';
 import { ArrowRight, FileText, Zap, Shield, Info } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -17,11 +19,14 @@ export const HERO_SRCSET = `${hero1280} 1280w, ${hero2000} 2000w`;
 // Hasta 1279 px de ancho la sección mide unos 540 a 640 px de alto, y la foto cubre unos 1.300 px.
 export const HERO_SIZES = '(max-width: 1279px) 1300px, 100vw';
 
-const HeroSection = () => (
+const HeroSection = () => {
+  const heroImageRef = useRef<HTMLImageElement>(null);
+  return (
   <section className="relative overflow-hidden" style={{ minHeight: '540px' }}>
     <picture>
       <source media={HERO_MOBILE_MEDIA} srcSet={heroMovil} width={520} height={936} />
       <img
+        ref={heroImageRef}
         src={hero2000}
         srcSet={HERO_SRCSET}
         sizes={HERO_SIZES}
@@ -48,7 +53,7 @@ const HeroSection = () => (
             invisible hasta que cargue el JavaScript (por eso ya no usa framer-motion). */}
         <div className="max-w-xl z-10">
           <div className="inline-flex items-center gap-2 bg-primary/20 border border-primary/30 text-primary-foreground/90 text-xs font-semibold px-3 py-1.5 rounded-full mb-6">
-            <span className="h-1.5 w-1.5 bg-primary rounded-full animate-pulse" />
+            <span className="h-1.5 w-1.5 bg-primary rounded-full motion-safe:animate-pulse" />
             Catálogo técnico · Asesoría especializada
           </div>
 
@@ -102,8 +107,10 @@ const HeroSection = () => (
           </div>
         </div>
       </div>
+      <HomeBanners heroImageRef={heroImageRef} />
     </div>
   </section>
-);
+  );
+};
 
 export default HeroSection;

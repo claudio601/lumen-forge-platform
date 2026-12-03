@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { renderToString } from 'react-dom/server';
 import { MemoryRouter } from 'react-router-dom';
+import { HOME_BANNERS } from '@/config/homeBanners';
 import HeroSection, { HERO_MOBILE_MEDIA, HERO_SIZES } from './HeroSection';
 
 describe('Hero de la portada (auditoría UX SEO-08)', () => {
@@ -26,4 +27,30 @@ describe('Hero de la portada (auditoría UX SEO-08)', () => {
     expect(picture.indexOf('<source')).toBeLessThan(picture.indexOf('<img'));
   });
 
+  it('conserva un h1 y una prioridad alta; entrega todos los textos y solo la primera foto de banner', () => {
+    const html = renderToString(<MemoryRouter><HeroSection /></MemoryRouter>);
+    const root = document.createElement('div');
+    root.innerHTML = html;
+    expect(root.querySelectorAll('h1')).toHaveLength(1);
+    expect(root.querySelectorAll('[fetchpriority]')).toHaveLength(1);
+    expect(root.querySelector('img')).toHaveAttribute('fetchpriority', 'high');
+    for (const [i, banner] of HOME_BANNERS.entries()) {
+      expect(root.textContent).toContain(banner.title);
+      expect(root.textContent).toContain(banner.text);
+      const box = root.querySelector(`[data-banner-image="${banner.id}"]`)!;
+      expect(box).not.toBeNull();
+      expect(box.className).toContain('h-20 w-20');
+      expect(box.childElementCount).toBe(i === 0 ? 1 : 0);
+      const slide = box.closest('[role="group"]')!;
+      expect(slide.querySelector('p')).toHaveTextContent(banner.title);
+      if (i > 0) expect(slide.className).toContain(']:invisible');
+      expect(root.querySelector(`[aria-label="Ir al banner ${i + 1} de 4"]`)).not.toBeNull();
+    }
+    const carousel = root.querySelector('[aria-roledescription="carrusel"]')!;
+    expect(carousel).toHaveAttribute('aria-label', 'Destacados');
+    expect(carousel.querySelector('button')).toHaveAttribute('aria-label', 'Pausar banners');
+    expect(root.querySelector('[aria-label="Banner anterior"]')).not.toBeNull();
+    expect(root.querySelector('[aria-label="Banner siguiente"]')).not.toBeNull();
+    expect(html).toContain('motion-safe:animate-pulse');
+  });
 });
