@@ -5,12 +5,16 @@
 // esta guía» y las guías relacionadas que ya estén publicadas. Sin new Date(), Intl ni
 // almacenamiento del navegador: se prerenderiza y se hidrata igual.
 
+import { Info, Lightbulb, TriangleAlert } from 'lucide-react';
 import { useEffect, type ReactNode } from 'react';
 import { Link, useLocation, useNavigationType } from 'react-router-dom';
 import { GUIDE_AUTHORS, guideCrumbs, isPublishedGuide } from '@/data/guides/index';
 import { guidePath } from '@/data/guides/paths';
 import { ds1ItemTail } from '@/data/guides/ds1-block';
 import type { GuideBlock, GuideContent, GuideMeta, GuideSection } from '@/data/guides/types';
+import { CALLOUT_LABELS, SUMMARY_LABEL } from '@/data/guides/figures';
+import GuideFigure from './figures/GuideFigure';
+import GuideProducts from './GuideProducts';
 import GuideCrumbs from './GuideCrumbs';
 import GuideFinalBox from './GuideFinalBox';
 import GuideRich, { GuideLinkView } from './GuideRich';
@@ -27,6 +31,30 @@ const isoDate = (iso: string) => iso.slice(0, 10);
 
 function Block({ block, pagePath }: { block: GuideBlock; pagePath: string }): ReactNode {
   switch (block.type) {
+    case 'figure':
+      return (
+        <figure className="not-prose my-8 min-w-0 rounded-xl border bg-card p-3 sm:p-5">
+          <GuideFigure figure={block.figure} alt={block.alt} />
+          <figcaption className="mt-4 text-center text-sm leading-relaxed text-muted-foreground">{block.caption}</figcaption>
+        </figure>
+      );
+    case 'products':
+      return <GuideProducts ids={block.products} />;
+    case 'callout': {
+      if (isEmptyRich(block.content)) return null;
+      const Icon = { dato: Info, consejo: Lightbulb, importante: TriangleAlert }[block.tone];
+      return (
+        <aside data-guide-callout={block.tone} className="not-prose my-6 rounded-lg border border-l-4 border-l-primary bg-primary/5 p-4 sm:p-5">
+          <p className="mb-2 flex items-center gap-2 font-semibold text-foreground">
+            <Icon aria-hidden="true" className="h-5 w-5 shrink-0 text-primary" />
+            {CALLOUT_LABELS[block.tone]}
+          </p>
+          <p className="text-sm leading-relaxed text-foreground/90 md:text-base">
+            <GuideRich content={block.content} pagePath={pagePath} />
+          </p>
+        </aside>
+      );
+    }
     case 'p': {
       if (isEmptyRich(block.content)) return null; // solo trozos de guías que aún no se publican
       const text = <GuideRich content={block.content} pagePath={pagePath} />;
@@ -42,7 +70,7 @@ function Block({ block, pagePath }: { block: GuideBlock; pagePath: string }): Re
     }
     case 'table':
       return (
-        <div className="overflow-x-auto">
+        <div className="my-6 max-w-full overflow-x-auto rounded-lg border [&_table]:my-0 [&_th]:bg-muted/60 [&_th]:p-3 [&_td]:p-3">
           <table>
             <thead>
               <tr>
@@ -129,7 +157,7 @@ const GuideLayout = ({ meta, content }: { meta: GuideMeta; content: GuideContent
   const related = content.related.filter(r => isPublishedGuide(r.guide));
   return (
     <div className="container py-8">
-      <article className="max-w-3xl">
+      <article className="min-w-0 max-w-3xl break-words">
         <GuideCrumbs crumbs={guideCrumbs(meta)} />
         <h1 className="text-2xl md:text-4xl font-bold mb-3">{meta.h1}</h1>
         <p className="text-sm text-muted-foreground mb-6">
@@ -143,11 +171,14 @@ const GuideLayout = ({ meta, content }: { meta: GuideMeta; content: GuideContent
         </p>
 
         <div className={proseClass}>
-          {content.answer.map((p, i) => (
-            <p key={i} className="text-base md:text-lg">
-              <GuideRich content={p} pagePath={pagePath} />
-            </p>
-          ))}
+          <aside data-guide-summary="" className="my-6 rounded-xl border border-primary/20 bg-primary/5 px-5 py-1">
+            <p className="font-semibold text-primary">{SUMMARY_LABEL}</p>
+            {content.answer.map((p, i) => (
+              <p key={i} className="text-base md:text-lg">
+                <GuideRich content={p} pagePath={pagePath} />
+              </p>
+            ))}
+          </aside>
 
           {content.sections.length >= TOC_MIN_SECTIONS && (
             <nav aria-labelledby="en-esta-guia" className="not-prose my-6 rounded-lg border bg-muted/40 p-4">

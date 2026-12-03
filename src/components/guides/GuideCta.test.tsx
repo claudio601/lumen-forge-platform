@@ -56,7 +56,7 @@ describe('llamados de una guía', () => {
         <p data-testid="p">
           <GuideRich
             pagePath={PAGE}
-            content={['Revisa las áreas', { ifGuide: 'luz-calida-o-fria-en-exteriores', parts: [', y lee la guía ', { text: 'luz cálida', to: { guide: 'luz-calida-o-fria-en-exteriores' } }] }, '.']}
+            content={['Revisa las áreas', { ifGuide: 'como-verificar-certificado-norma-luminica', parts: [', y lee la guía ', { text: 'del certificado', to: { guide: 'como-verificar-certificado-norma-luminica' } }] }, '.']}
           />
         </p>
       </MemoryRouter>,

@@ -2,6 +2,7 @@
 // El texto plano de una guía, como se lee en la página: lo usan las pruebas (reglas del sitio y
 // del D.S. N°1/2022 sobre el contenido) y el índice de secciones. Sin dependencias.
 
+import { FIGURE_LABELS } from './figures';
 import { ds1ItemSentence } from './ds1-block';
 import type { GuideBlock, GuideContent, GuideLink, GuideSection, Inline, Rich } from './types';
 
@@ -30,6 +31,11 @@ function inlineText(part: Inline, o: TextOptions): string {
 /** Los textos de un bloque, cada uno por separado (un párrafo, un ítem de lista o una fila de tabla). */
 export function blockTexts(block: GuideBlock, o: TextOptions = {}): string[] {
   switch (block.type) {
+    case 'figure':
+      return [block.alt, block.caption, ...FIGURE_LABELS[block.figure]];
+    case 'products':
+      return [];
+    case 'callout':
     case 'p':
       return [richText(block.content, o)].filter(Boolean);
     case 'list':
@@ -76,6 +82,11 @@ export function richLinks(rich: Rich): { text: string; to: GuideLink; ifGuide?: 
 
 function blockLinks(block: GuideBlock): { text: string; to: GuideLink; ifGuide?: string }[] {
   switch (block.type) {
+    case 'figure':
+      return [];
+    case 'products':
+      return block.products.map(id => ({ text: String(id), to: { products: [id] } }));
+    case 'callout':
     case 'p':
       return richLinks(block.content);
     case 'list':

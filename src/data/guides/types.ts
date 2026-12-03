@@ -5,6 +5,7 @@
 // correo, un ancla o una URL externa) para que guides.test.ts pueda verificarlos.
 // Solo imports relativos: lo importa src/lib/seo/routes.ts, que también corre en scripts/.
 
+import type { GuideFigureId } from './figures';
 import type { Ds1LineKey } from '../catalog/ds1';
 
 /** Pilares del blog (plan §1.1). */
@@ -103,7 +104,13 @@ export interface Ds1BlockItem {
   noLink?: true;
 }
 
+export type CalloutTone = 'dato' | 'consejo' | 'importante';
+
 export type GuideBlock =
+  | { type: 'figure'; figure: GuideFigureId; alt: string; caption: string }
+  | { type: 'callout'; tone: CalloutTone; content: Rich }
+  /** Fotos y nombres del catálogo local; solo ids ya enlazados en la misma sección. */
+  | { type: 'products'; products: readonly number[] }
   | { type: 'p'; content: Rich; strong?: true }
   | { type: 'list'; items: readonly Rich[]; ordered?: true }
   | { type: 'table'; head: readonly string[]; rows: readonly (readonly Rich[])[] }

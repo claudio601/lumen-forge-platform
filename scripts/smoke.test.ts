@@ -42,10 +42,11 @@ describe('chequeo de humo', () => {
   it('revisa páginas, rutas sin prerender (con y sin barra final), /carro, ids renombrados, URLs de elights.cl, 404, archivos y las funciones de api/ (solo GET)', () => {
     const t = buildTargets();
     const paths = (k: string) => t.filter(x => x.kind === k).map(x => x.path);
-    expect(paths('page')).toHaveLength(20); // /catalogo/ y 13 fijas (STATIC_ROUTES, con /guias), 3 fichas y 3 categorías
+    expect(paths('page')).toHaveLength(21); // /catalogo/ y 13 fijas (STATIC_ROUTES, con /guias), G2, 3 fichas y 3 categorías
     expect(paths('page')).toEqual(expect.arrayContaining(['/empresa', '/medios-de-pago', '/politica-de-privacidad', '/guias']));
     // Guías «publicadas sin indexar» (plan del blog, §2.2): con su noindex, aparte de las páginas
-    expect(paths('unindexed')).toEqual(['/guias/norma-luminica-ds-1-2022']);
+    expect(paths('unindexed')).toEqual(['/guias/norma-luminica-ds-1-2022', '/guias/luz-calida-o-fria-en-exteriores']);
+    expect(paths('page')).toContain('/guias/cuantos-lux-necesita-una-bodega');
     expect(paths('spa')).toEqual(expect.arrayContaining(['/cotizacion', '/cotizacion/', '/solicitar-pedido', '/solicitar-pedido/', '/buscar']));
     const nf3 = '/producto/campana-led-ufo-nf3-150w-150-lm-w-ip66';
     const solar = '/producto/alumbrado-publico-led-solar-150w-all-in-one-c-control-remoto';
