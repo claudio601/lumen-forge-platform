@@ -2,28 +2,37 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, FileText, Zap, Shield, Info } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { DS1_NOTICE } from '@/config/navigation';
-import hero800 from '@/assets/hero/hero-800.webp';
+import heroMovil from '@/assets/hero/hero-movil.webp';
 import hero1280 from '@/assets/hero/hero-1280.webp';
 import hero2000 from '@/assets/hero/hero-2000.webp';
 
 // Foto de fondo como <img> (auditoría UX SEO-08): el navegador la encuentra en el HTML y la pide
-// primero (fetchPriority), en WebP y del tamaño de la pantalla (13 KB en el teléfono, antes
-// 141 KB como fondo CSS). Va por /assets, con hash y caché de un año.
-export const HERO_SRCSET = `${hero800} 800w, ${hero1280} 1280w, ${hero2000} 2000w`;
+// primero (fetchPriority), en WebP (antes, un JPEG de 141 KB como fondo CSS). Va por /assets,
+// con hash y caché de un año.
+// La foto se recorta para cubrir la sección (object-cover), así que se dibuja más ancha que la
+// pantalla: en el teléfono, unas 4 veces. Por eso el teléfono recibe el centro de la foto a su
+// resolución completa (520x936, 12 KB) y no una versión achicada, que se vería borrosa.
+export const HERO_MOBILE_MEDIA = '(max-width: 767px)';
+export const HERO_SRCSET = `${hero1280} 1280w, ${hero2000} 2000w`;
+// Hasta 1279 px de ancho la sección mide unos 540 a 640 px de alto, y la foto cubre unos 1.300 px.
+export const HERO_SIZES = '(max-width: 1279px) 1300px, 100vw';
 
 const HeroSection = () => (
   <section className="relative overflow-hidden" style={{ minHeight: '540px' }}>
-    <img
-      src={hero1280}
-      srcSet={HERO_SRCSET}
-      sizes="100vw"
-      alt=""
-      width={2000}
-      height={936}
-      // React 18 solo pasa el atributo en minúsculas (fetchPriority da un aviso).
-      {...({ fetchpriority: 'high' } as Record<string, string>)}
-      className="absolute inset-0 h-full w-full object-cover object-center"
-    />
+    <picture>
+      <source media={HERO_MOBILE_MEDIA} srcSet={heroMovil} width={520} height={936} />
+      <img
+        src={hero2000}
+        srcSet={HERO_SRCSET}
+        sizes={HERO_SIZES}
+        alt=""
+        width={2000}
+        height={936}
+        // React 18 solo pasa el atributo en minúsculas (fetchPriority da un aviso).
+        {...({ fetchpriority: 'high' } as Record<string, string>)}
+        className="absolute inset-0 h-full w-full object-cover object-center"
+      />
+    </picture>
     {/* Dark overlay left-heavy so text is readable */}
     <div className="absolute inset-0" style={{
       background: 'linear-gradient(90deg, rgba(5,2,20,0.92) 0%, rgba(10,5,30,0.80) 40%, rgba(10,5,30,0.30) 70%, rgba(10,5,30,0.10) 100%)'
