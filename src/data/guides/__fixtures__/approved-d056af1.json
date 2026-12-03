@@ -1,0 +1,2306 @@
+[
+  {
+    "slug": "norma-luminica-ds-1-2022",
+    "answer": [
+      [
+        "La norma lumínica regula la luz artificial que emite el alumbrado exterior en Chile. Desde el 19 de octubre de 2026, el D.S. N°1/2022 del Ministerio del Medio Ambiente, la norma de contaminación lumínica, se exige en todo Chile a las luminarias exteriores de los proyectos de instalación o recambio que a esa fecha no estaban adjudicados ni iniciados. En las Áreas de Protección Especial se exige desde el 19 de octubre de 2024. Antes de cotizar, revisa el tipo de alumbrado, la zona y cuándo se adjudicó o empezó el proyecto, y pide el certificado de la versión exacta de cada luminaria."
+      ]
+    ],
+    "sections": [
+      {
+        "id": "que-es",
+        "title": "Qué es la norma lumínica y qué protege",
+        "blocks": [
+          {
+            "type": "p",
+            "content": [
+              "El D.S. N°1/2022 del Ministerio del Medio Ambiente se llama oficialmente «Establece norma de emisión de luminosidad artificial generada por alumbrados de exteriores, elaborada a partir de la revisión del Decreto Supremo Nº 43, de 2012, del Ministerio del Medio Ambiente»; ese D.S. N°43 quedó sin efecto cuando el D.S. N°1/2022 entró en vigencia."
+            ]
+          },
+          {
+            "type": "p",
+            "content": [
+              "Su objetivo es prevenir la contaminación por luminosidad artificial y proteger la calidad astronómica de los cielos nocturnos, la salud de las personas y la biodiversidad. La norma se aplica en todo el territorio nacional. Lo que exige cambia según el tipo de alumbrado, y desde cuándo se exige, según la zona."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "plazos",
+        "title": "Desde cuándo se exige la norma lumínica",
+        "blocks": [
+          {
+            "type": "p",
+            "content": [
+              "El D.S. N°1/2022 se publicó en el Diario Oficial el 18 de octubre de 2023 y entró en vigencia el 19 de octubre de 2024. Los proyectos que ingresaron al Sistema de Evaluación de Impacto Ambiental (SEIA) después del 18 de octubre de 2023 ya quedan sujetos al decreto. Para los demás, desde cuándo se exige depende de la zona y de cuándo se adjudicó o empezó el proyecto."
+            ]
+          }
+        ],
+        "subsections": [
+          {
+            "title": "Proyectos nuevos o de recambio",
+            "blocks": [
+              {
+                "type": "p",
+                "content": [
+                  "Desde el 19 de octubre de 2026, el D.S. N°1/2022 del Ministerio del Medio Ambiente, la norma de contaminación lumínica, se exige en todo Chile a las luminarias exteriores de los proyectos de instalación o recambio que a esa fecha no estaban adjudicados ni iniciados. En las Áreas de Protección Especial se exige desde el 19 de octubre de 2024."
+                ]
+              }
+            ]
+          },
+          {
+            "title": "Instalaciones existentes",
+            "blocks": [
+              {
+                "type": "p",
+                "content": [
+                  "Las luminarias de proyectos adjudicados, en ejecución o ya instalados antes de esas fechas cuentan como existentes: cumplen la norma cuando se recambian. En parte de las Áreas de Protección Especial hay además un plazo máximo: pregúntanos por tu comuna."
+                ]
+              },
+              {
+                "type": "p",
+                "content": [
+                  "Según el Ministerio del Medio Ambiente, el apagado entre las 00:00 y las 07:00 rige desde el 19 de octubre de 2024, también para las instalaciones existentes. El detalle por zona está en los ",
+                  {
+                    "text": "plazos de cumplimiento del Ministerio del Medio Ambiente",
+                    "to": {
+                      "external": "https://luminica.mma.gob.cl/plazos-norma-luminica/"
+                    }
+                  },
+                  "."
+                ]
+              }
+            ]
+          },
+          {
+            "title": "Qué cuenta como recambio",
+            "blocks": [
+              {
+                "type": "p",
+                "content": [
+                  "Según el Ministerio del Medio Ambiente, instalar luminarias nuevas en un sector que ya tenía alumbrado público es un recambio, y solo es una fuente nueva instalarlas donde no había luminarias. En los dos casos rigen las fechas de arriba: si el proyecto no estaba adjudicado ni iniciado a esa fecha, sus luminarias deben cumplir la norma."
+                ]
+              },
+              {
+                "type": "p",
+                "strong": true,
+                "content": [
+                  "Plazos revisados el 23-10-2026."
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "areas-de-proteccion-especial",
+        "title": "¿Tu proyecto está en un Área de Protección Especial?",
+        "blocks": [
+          {
+            "type": "p",
+            "content": [
+              "Las Áreas de Protección Especial no son regiones completas. Son las Áreas Astronómicas (29 comunas de Antofagasta, Atacama y Coquimbo), las áreas protegidas para la biodiversidad y las zonas de reproducción de especies amenazadas que definen los planes RECOGE. Revisa si tu proyecto está en una de ellas en luminica.mma.gob.cl o pregúntanos en ",
+              {
+                "text": "ventas@elights.cl",
+                "to": {
+                  "mail": {
+                    "subject": "Consulta D.S. N°1/2022: ¿mi comuna es Área de Protección Especial?"
+                  }
+                }
+              },
+              "."
+            ]
+          },
+          {
+            "type": "p",
+            "content": [
+              "En las áreas protegidas ligadas a especies amenazadas por la luz artificial, el Área de Protección Especial se extiende hasta 5 km desde su límite, y los planes RECOGE suman las comunas de mayor impacto para la especie."
+            ]
+          },
+          {
+            "type": "p",
+            "content": [
+              "En la página de ",
+              {
+                "text": "Áreas de Protección Especial del Ministerio del Medio Ambiente",
+                "to": {
+                  "external": "https://luminica.mma.gob.cl/areas-de-proteccion-especial/"
+                }
+              },
+              " están las comunas de las Áreas Astronómicas y las resoluciones que fijan las demás áreas."
+            ]
+          },
+          {
+            "type": "p",
+            "strong": true,
+            "content": [
+              "¿No sabes si tu comuna es Área de Protección Especial? Escríbenos a ",
+              {
+                "text": "ventas@elights.cl",
+                "to": {
+                  "mail": {
+                    "subject": "Consulta D.S. N°1/2022: ¿mi comuna es Área de Protección Especial?"
+                  }
+                }
+              },
+              "."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "tipo-de-alumbrado",
+        "title": "Qué exige la norma lumínica según el tipo de alumbrado",
+        "outdoor": true,
+        "blocks": [
+          {
+            "type": "p",
+            "content": [
+              "El D.S. N°1/2022 diferencia las exigencias según el uso de la iluminación:"
+            ]
+          },
+          {
+            "type": "table",
+            "head": [
+              "Tipo de alumbrado",
+              "Qué limita",
+              "Apagado o reducción"
+            ],
+            "rows": [
+              [
+                [
+                  "Peatonal, vehicular e industrial"
+                ],
+                [
+                  "El contenido de luz azul y la luz sobre la horizontal"
+                ],
+                [
+                  "El industrial, donde no hay faena: se apaga o se reduce al menos a la mitad"
+                ]
+              ],
+              [
+                [
+                  "Ornamental"
+                ],
+                [
+                  "La temperatura de color y la luz hacia el cielo"
+                ],
+                [
+                  "Apagado de 00:00 a 07:00, salvo eventos autorizados"
+                ]
+              ],
+              [
+                [
+                  "Publicitario"
+                ],
+                [
+                  "La luminancia de los avisos luminosos y la dirección de la luz"
+                ],
+                [
+                  "Apagado de 00:00 a 07:00, salvo los avisos con la ubicación y los precios de una estación de servicio"
+                ]
+              ]
+            ]
+          }
+        ],
+        "subsections": [
+          {
+            "title": "Calles, plazas y recintos industriales",
+            "blocks": [
+              {
+                "type": "p",
+                "content": [
+                  "El contenido de luz azul no puede superar el 1 % en las Áreas de Protección Especial ni el 7 % en el resto del país, y la luminaria no puede emitir luz sobre la horizontal."
+                ]
+              },
+              {
+                "type": "p",
+                "content": [
+                  "El alumbrado peatonal (por lo general, en soportes de 3 a 5 m), el vehicular y el industrial se instalan con el ángulo de montaje que indica el certificado de la luminaria."
+                ]
+              },
+              {
+                "type": "p",
+                "content": [
+                  "Los D.S. N°2, de 2014, y N°51, de 2015, del Ministerio de Energía, que reglamentan el alumbrado público vehicular y peatonal, siguen vigentes junto al D.S. N°1/2022. Según el Ministerio del Medio Ambiente, si sus exigencias chocan en la emisión de luz, manda la norma lumínica. Revisa las ",
+                  {
+                    "text": "luminarias de alumbrado público",
+                    "to": {
+                      "category": "alumbrado-publico"
+                    }
+                  },
+                  "."
+                ]
+              },
+              {
+                "type": "p",
+                "content": [
+                  "El alumbrado industrial, además, no puede superar en más de un 20 % los niveles de la NCh3833/2:2023, y donde no hay faena se apaga o se reduce al menos a la mitad. Para saber qué niveles corresponden a tu recinto, pide un ",
+                  {
+                    "text": "estudio lumínico",
+                    "to": {
+                      "route": "/estudio-luminico"
+                    }
+                  },
+                  ".",
+                  {
+                    "ifGuide": "iluminacion-de-patios-de-carga",
+                    "parts": [
+                      " Si es un patio o una zona de carga, lee la guía de ",
+                      {
+                        "text": "iluminación de patios de carga",
+                        "to": {
+                          "guide": "iluminacion-de-patios-de-carga"
+                        }
+                      },
+                      "."
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "p",
+                "content": [
+                  "Los galpones industriales con techo y sin muros cuentan como alumbrado exterior."
+                ]
+              }
+            ]
+          },
+          {
+            "title": "Alumbrado ornamental",
+            "blocks": [
+              {
+                "type": "p",
+                "content": [
+                  "Temperatura de color de hasta 2.700 K, o de 2.200 K en las Áreas de Protección Especial, sin luz hacia el cielo y apagado entre las 00:00 y las 07:00, salvo eventos autorizados."
+                ]
+              }
+            ]
+          },
+          {
+            "title": "Letreros publicitarios",
+            "blocks": [
+              {
+                "type": "p",
+                "content": [
+                  "Los avisos luminosos tienen una luminancia máxima de 50 cd/m². Si el letrero se ilumina desde fuera con luminarias, estas tienen los mismos límites de dirección de la luz y de luz azul que las de calles e industria, y deben iluminarlo de arriba hacia abajo. Todo el alumbrado publicitario se apaga entre las 00:00 y las 07:00, salvo los avisos que indican la ubicación de una estación de servicio y sus precios."
+                ]
+              }
+            ]
+          },
+          {
+            "title": "Lo que la norma no regula",
+            "blocks": [
+              {
+                "type": "p",
+                "content": [
+                  "El D.S. N°1/2022 no se aplica a:"
+                ]
+              },
+              {
+                "type": "list",
+                "items": [
+                  [
+                    "la iluminación no permanente de festividades oficiales, de hasta 1.500 lm por luminaria;"
+                  ],
+                  [
+                    "las balizas de navegación aérea y marítima, y las de torres, aerogeneradores y edificios;"
+                  ],
+                  [
+                    "las lámparas de emergencia que se usan solo para el tránsito o para evacuar ante catástrofes naturales;"
+                  ],
+                  [
+                    "los proyectores astronómicos."
+                  ]
+                ]
+              },
+              {
+                "type": "p",
+                "content": [
+                  "Si una luminaria sirve a la vez como alumbrado exterior y de emergencia, la norma sí la rige. Según el Ministerio del Medio Ambiente, tampoco regula el alumbrado de interiores, las luces de los vehículos ni el alumbrado exterior de las casas particulares."
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "canchas",
+        "title": "Canchas y recintos deportivos",
+        "outdoor": true,
+        "blocks": [
+          {
+            "type": "p",
+            "content": [
+              "La norma fija una temperatura de color máxima según la clase del recinto y exige apagar el alumbrado entre las 00:00 y las 07:00, salvo eventos autorizados. Cuentan como alumbrado exterior aunque estén techados, si no tienen muros."
+            ]
+          },
+          {
+            "type": "p",
+            "content": [
+              "El D.S. N°1/2022 clasifica los recintos deportivos en tres clases, según la norma NCh3834:2023, y su Tabla 4 fija el tope de temperatura de color de cada clase. Identifica la clase de tu recinto antes de elegir proyectores, e instálalos con el ángulo de montaje que indica su certificado."
+            ]
+          },
+          {
+            "type": "p",
+            "content": [
+              {
+                "ifGuide": "como-iluminar-una-cancha-o-multicancha",
+                "parts": [
+                  "Para elegir los proyectores y diseñar el proyecto, lee la guía ",
+                  {
+                    "text": "cómo iluminar una cancha o multicancha",
+                    "to": {
+                      "guide": "como-iluminar-una-cancha-o-multicancha"
+                    }
+                  },
+                  "."
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "acreditacion",
+        "title": "Cómo se acredita y quién fiscaliza",
+        "blocks": [],
+        "subsections": [
+          {
+            "title": "¿Cómo se acredita?",
+            "blocks": [
+              {
+                "type": "p",
+                "content": [
+                  "Con el certificado de cada luminaria, que emite un organismo autorizado por la SEC. La luminaria se instala respetando el ángulo de montaje que indica ese certificado."
+                ]
+              },
+              {
+                "type": "p",
+                "content": [
+                  "El organismo de certificación trabaja con las mediciones de un laboratorio, y la Superintendencia de Electricidad y Combustibles (SEC) autoriza a ambos. Revisa que el certificado corresponda al modelo y a la versión exacta que vas a comprar: en una misma línea, unas versiones pueden tenerlo y otras no.",
+                  {
+                    "ifGuide": "como-verificar-certificado-norma-luminica",
+                    "parts": [
+                      " Para revisarlo paso a paso, lee ",
+                      {
+                        "text": "cómo verificar el certificado de una luminaria",
+                        "to": {
+                          "guide": "como-verificar-certificado-norma-luminica"
+                        }
+                      },
+                      "."
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "title": "¿Qué protocolos se usan?",
+            "blocks": [
+              {
+                "type": "p",
+                "content": [
+                  "La Superintendencia del Medio Ambiente (SMA) tiene cuatro protocolos:"
+                ]
+              },
+              {
+                "type": "table",
+                "head": [
+                  "Protocolo",
+                  "Para qué sirve"
+                ],
+                "rows": [
+                  [
+                    [
+                      "PCL N°1"
+                    ],
+                    [
+                      "Ensayos de luminarias y proyectores exteriores"
+                    ]
+                  ],
+                  [
+                    [
+                      "PCL N°2"
+                    ],
+                    [
+                      "Mediciones en terreno"
+                    ]
+                  ],
+                  [
+                    [
+                      "PCL N°3"
+                    ],
+                    [
+                      "Medición de avisos luminosos"
+                    ]
+                  ],
+                  [
+                    [
+                      "PCL N°4"
+                    ],
+                    [
+                      "Regularización de fuentes existentes"
+                    ]
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "title": "¿Quién fiscaliza?",
+            "blocks": [
+              {
+                "type": "list",
+                "items": [
+                  [
+                    {
+                      "b": "SEC:"
+                    },
+                    " fiscaliza la venta de luminarias."
+                  ],
+                  [
+                    {
+                      "b": "SMA:"
+                    },
+                    " fiscaliza el cumplimiento de la norma."
+                  ]
+                ]
+              },
+              {
+                "type": "p",
+                "content": [
+                  "El alumbrado público peatonal y vehicular se declara en el trámite de Puesta en Servicio de Obras de Alumbrado Público, el ",
+                  {
+                    "b": "TE2"
+                  },
+                  ". Los demás titulares lo declaran una sola vez ante la SMA."
+                ]
+              },
+              {
+                "type": "p",
+                "strong": true,
+                "content": [
+                  "El cumplimiento del proyecto depende también del diseño y de la instalación."
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "lista-de-revision",
+        "title": "Lista de revisión antes de cotizar",
+        "blocks": [
+          {
+            "type": "p",
+            "content": [
+              "Reúne estos datos antes de pedir la cotización."
+            ]
+          },
+          {
+            "type": "table",
+            "head": [
+              "Revisión",
+              "Qué mirar",
+              "Dónde se verifica"
+            ],
+            "rows": [
+              [
+                [
+                  {
+                    "b": "Tipo de alumbrado"
+                  }
+                ],
+                [
+                  "Si es peatonal, vehicular, industrial, ornamental o publicitario"
+                ],
+                [
+                  "Antecedentes del proyecto y definiciones del D.S. N°1/2022 (art. 3)"
+                ]
+              ],
+              [
+                [
+                  {
+                    "b": "Ubicación"
+                  }
+                ],
+                [
+                  "Si está en un Área de Protección Especial o en el resto del país"
+                ],
+                [
+                  "luminica.mma.gob.cl o ",
+                  {
+                    "text": "ventas@elights.cl",
+                    "to": {
+                      "mail": {
+                        "subject": "Consulta D.S. N°1/2022: ¿mi comuna es Área de Protección Especial?"
+                      }
+                    }
+                  }
+                ]
+              ],
+              [
+                [
+                  {
+                    "b": "Fecha del proyecto"
+                  }
+                ],
+                [
+                  "Cuándo se adjudicó o empezó la instalación o el recambio"
+                ],
+                [
+                  "Antecedentes de adjudicación o inicio, y plazos del Ministerio del Medio Ambiente"
+                ]
+              ],
+              [
+                [
+                  {
+                    "b": "Características de la luz"
+                  }
+                ],
+                [
+                  "La temperatura de color o el contenido de luz azul que corresponde según el tipo de alumbrado"
+                ],
+                [
+                  "Secciones ",
+                  {
+                    "text": "4",
+                    "to": {
+                      "anchor": "tipo-de-alumbrado"
+                    }
+                  },
+                  " y ",
+                  {
+                    "text": "5",
+                    "to": {
+                      "anchor": "canchas"
+                    }
+                  },
+                  " de esta guía, y certificado de la luminaria"
+                ]
+              ],
+              [
+                [
+                  {
+                    "b": "Documento por luminaria"
+                  }
+                ],
+                [
+                  "Que el certificado sea del modelo y de la versión exacta que vas a comprar"
+                ],
+                [
+                  "Certificado de un organismo autorizado por la SEC"
+                ]
+              ],
+              [
+                [
+                  {
+                    "b": "Ángulo de montaje"
+                  }
+                ],
+                [
+                  "La inclinación con que se instalará cada luminaria"
+                ],
+                [
+                  "Certificado de la luminaria y planos del proyecto"
+                ]
+              ],
+              [
+                [
+                  {
+                    "b": "Luz sobre la horizontal"
+                  }
+                ],
+                [
+                  "Que la luminaria no emita luz sobre la horizontal ni hacia el cielo"
+                ],
+                [
+                  "Certificado de la luminaria y diseño de la instalación"
+                ]
+              ],
+              [
+                [
+                  {
+                    "b": "Horario de apagado"
+                  }
+                ],
+                [
+                  "Si el alumbrado debe apagarse o reducirse de noche"
+                ],
+                [
+                  "Horario de cada tipo de alumbrado en el D.S. N°1/2022 (secciones ",
+                  {
+                    "text": "4",
+                    "to": {
+                      "anchor": "tipo-de-alumbrado"
+                    }
+                  },
+                  " y ",
+                  {
+                    "text": "5",
+                    "to": {
+                      "anchor": "canchas"
+                    }
+                  },
+                  ")"
+                ]
+              ],
+              [
+                [
+                  {
+                    "b": "Declaración del alumbrado"
+                  }
+                ],
+                [
+                  "Qué trámite le corresponde al titular"
+                ],
+                [
+                  "TE2 (alumbrado público) o declaración única ante la SMA"
+                ]
+              ]
+            ]
+          },
+          {
+            "type": "p",
+            "strong": true,
+            "content": [
+              "Si quieres que revisemos tu proyecto con esta lista, ",
+              {
+                "text": "solicita una propuesta técnica",
+                "to": {
+                  "route": "/cotizador"
+                }
+              },
+              "."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "lo-que-vemos",
+        "title": "Lo que vemos en eLIGHTS",
+        "blocks": [
+          {
+            "type": "list",
+            "items": [
+              [
+                {
+                  "b": "Los watts no bastan."
+                },
+                " Vemos que muchos clientes se fijan principalmente en la potencia o el consumo (watts) y no en el flujo luminoso (lúmenes), que es más relevante porque define para qué aplicación sirve la luminaria. Dos luminarias de la misma potencia pueden entregar cantidades de luz muy distintas."
+              ],
+              [
+                {
+                  "b": "Ámbar o cálida."
+                },
+                " Con el D.S. N°1/2022 hay que distinguir con exactitud si tu proyecto requiere luz ámbar o luz cálida: depende del tipo de alumbrado y de si está en un Área de Protección Especial. Revisa ",
+                {
+                  "text": "las Áreas de Protección Especial",
+                  "to": {
+                    "anchor": "areas-de-proteccion-especial"
+                  }
+                },
+                " y ",
+                {
+                  "text": "qué exige cada tipo de alumbrado",
+                  "to": {
+                    "anchor": "tipo-de-alumbrado"
+                  }
+                },
+                {
+                  "ifGuide": "luz-calida-o-fria-en-exteriores",
+                  "parts": [
+                    ", y lee la guía ",
+                    {
+                      "text": "luz cálida o fría en exteriores",
+                      "to": {
+                        "guide": "luz-calida-o-fria-en-exteriores"
+                      }
+                    }
+                  ]
+                },
+                "."
+              ],
+              [
+                {
+                  "b": "IP e IK."
+                },
+                " A veces se pide un grado IP o IK muy alto sin que la aplicación lo justifique: te recomendamos pedir el que corresponde al uso real."
+              ]
+            ]
+          },
+          {
+            "type": "p",
+            "strong": true,
+            "content": [
+              "Si tu proyecto no tiene una especificación clara, te orientamos en ",
+              {
+                "text": "ventas@elights.cl",
+                "to": {
+                  "mail": {}
+                }
+              },
+              "."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "luminarias-con-certificado",
+        "title": "Luminarias con certificado en eLIGHTS",
+        "outdoor": true,
+        "blocks": [
+          {
+            "type": "p",
+            "content": [
+              "Estas luminarias tienen certificado D.S. N°1/2022 solo en las versiones que se nombran. Las demás versiones no lo tienen."
+            ]
+          },
+          {
+            "type": "ds1-lines",
+            "items": [
+              {
+                "line": "bestled",
+                "name": "Alumbrado público BESTLED",
+                "products": [
+                  2301101,
+                  2301098,
+                  2301105,
+                  2301110,
+                  4156930,
+                  2301114,
+                  15021313
+                ],
+                "kelvin": [
+                  2200,
+                  2700
+                ]
+              },
+              {
+                "line": "flyhawk",
+                "name": "Alumbrado público LED solar Flyhawk",
+                "products": [
+                  11521285
+                ],
+                "kelvin": [
+                  2200,
+                  2700
+                ]
+              },
+              {
+                "line": "solarIndustrial",
+                "name": "Alumbrado público LED solar All in One industrial",
+                "products": [
+                  30534071,
+                  26946977,
+                  30518805,
+                  30511210
+                ],
+                "kelvin": [
+                  2200,
+                  2700
+                ]
+              },
+              {
+                "line": "pagoda",
+                "name": "Pagoda LED solar UFO",
+                "products": [
+                  27936170
+                ],
+                "kelvin": [
+                  1600,
+                  2700
+                ]
+              },
+              {
+                "line": "island",
+                "name": "Luminaria ornamental Island",
+                "products": [
+                  2767982,
+                  10796623
+                ],
+                "kelvin": [
+                  2200,
+                  2700
+                ]
+              },
+              {
+                "line": "slim",
+                "name": "Proyector LED Slim SMD de 150, 300, 400 y 500W",
+                "products": [
+                  2340515,
+                  2340383,
+                  2340385,
+                  2993067
+                ],
+                "kelvin": [
+                  2200,
+                  2700
+                ]
+              },
+              {
+                "line": "slim",
+                "name": "Proyector LED Slim SMD de 200W",
+                "products": [
+                  2340521
+                ],
+                "kelvin": [
+                  2700
+                ]
+              }
+            ]
+          },
+          {
+            "type": "p",
+            "content": [
+              "En los proyectores de estadio, el certificado es para alumbrado deportivo:"
+            ]
+          },
+          {
+            "type": "ds1-lines",
+            "items": [
+              {
+                "line": "estadioModular",
+                "name": "Proyector LED de estadio modular de 100, 150, 200, 300, 400, 500, 600 y 1000W",
+                "products": [
+                  24696340,
+                  24657400,
+                  32913142,
+                  24663380,
+                  24669150,
+                  24698439,
+                  24696451,
+                  24697125
+                ],
+                "kelvin": [
+                  2700,
+                  4000,
+                  5000
+                ]
+              },
+              {
+                "line": "estadio",
+                "name": "Proyector LED de estadio 300W",
+                "products": [
+                  3313196
+                ],
+                "kelvin": [
+                  3000
+                ],
+                "noLink": true
+              },
+              {
+                "line": "estadio",
+                "name": "Proyector LED de estadio 500W",
+                "products": [
+                  3283555
+                ],
+                "kelvin": [
+                  2200
+                ],
+                "noLink": true
+              },
+              {
+                "line": "estadio",
+                "name": "Proyector LED de estadio redondo 1000W",
+                "products": [
+                  3309140
+                ],
+                "kelvin": [
+                  2200,
+                  2700,
+                  4000,
+                  5000
+                ]
+              }
+            ]
+          },
+          {
+            "type": "p",
+            "content": [
+              "El cumplimiento del proyecto depende también del diseño y de la instalación."
+            ]
+          }
+        ]
+      }
+    ],
+    "finalBox": {
+      "title": "Cotiza las luminarias de tu proyecto exterior",
+      "text": "Cuéntanos qué tipo de alumbrado necesitas y dónde está tu proyecto, y te orientamos en la elección de las luminarias y sus documentos.",
+      "button": {
+        "label": "Solicitar propuesta técnica",
+        "route": "/cotizador"
+      }
+    },
+    "sources": [
+      {
+        "label": "D.S. N°1/2022, Ministerio del Medio Ambiente. Biblioteca del Congreso Nacional",
+        "url": "https://www.bcn.cl/leychile/navegar?i=1197027",
+        "reviewed": "23-10-2026"
+      },
+      {
+        "label": "Plazos de cumplimiento, Ministerio del Medio Ambiente",
+        "url": "https://luminica.mma.gob.cl/plazos-norma-luminica/",
+        "reviewed": "23-10-2026"
+      },
+      {
+        "label": "Áreas de Protección Especial, Ministerio del Medio Ambiente",
+        "url": "https://luminica.mma.gob.cl/areas-de-proteccion-especial/",
+        "reviewed": "23-10-2026"
+      },
+      {
+        "label": "Preguntas frecuentes, Ministerio del Medio Ambiente",
+        "url": "https://luminica.mma.gob.cl/preguntas-frecuentes/",
+        "reviewed": "23-10-2026"
+      },
+      {
+        "label": "Norma lumínica y protocolos, Ministerio del Medio Ambiente",
+        "url": "https://luminica.mma.gob.cl/norma-luminica/",
+        "reviewed": "23-10-2026"
+      }
+    ],
+    "sourcesReviewed": "23-10-2026",
+    "history": [
+      {
+        "date": "23-10-2026",
+        "change": "publicación de la guía."
+      }
+    ],
+    "related": [
+      {
+        "guide": "como-verificar-certificado-norma-luminica",
+        "title": "Cómo verificar el certificado de una luminaria",
+        "text": "Qué revisar en el certificado de cada versión antes de comprar."
+      },
+      {
+        "guide": "luz-calida-o-fria-en-exteriores",
+        "title": "Luz cálida o fría en exteriores",
+        "text": "Qué temperatura de color conviene en cada tipo de alumbrado exterior."
+      }
+    ]
+  },
+  {
+    "slug": "cuantos-lux-necesita-una-bodega",
+    "answer": [
+      [
+        "El D.S. N°594 fija 150 lux como mínimo de la iluminación promedio en pasillos y bodegas. Si dentro del recinto realizas tareas más exigentes, el mismo decreto pide niveles superiores según la actividad. La cantidad de luminarias depende de sus lúmenes, la altura de montaje, la superficie y la suciedad del recinto: se estima con un cálculo y se confirma con un estudio lumínico."
+      ]
+    ],
+    "sections": [
+      {
+        "id": "lux-lumenes-y-watts-que-mide-cada-uno",
+        "title": "Lux, lúmenes y watts: qué mide cada uno",
+        "blocks": [
+          {
+            "type": "p",
+            "content": [
+              "El lumen mide el flujo luminoso, la luz que emite la fuente. El lux mide la iluminancia, es decir, los lúmenes por metro cuadrado: 1 lux es la iluminación de una superficie de 1 m² que recibe 1 lumen. Los watts miden la potencia eléctrica que consume la luminaria, y los lúmenes por watt (lm/W), que el Instituto de Salud Pública (ISP) llama «rendimiento lumínico», son sus lúmenes divididos por esos watts."
+            ]
+          }
+        ],
+        "subsections": [
+          {
+            "title": "Por qué los watts no bastan",
+            "blocks": [
+              {
+                "type": "p",
+                "content": [
+                  "Tres campanas de 200 W pueden entregar flujos luminosos muy distintos:"
+                ]
+              },
+              {
+                "type": "table",
+                "head": [
+                  "Campana",
+                  "Lúmenes",
+                  "Lúmenes por watt"
+                ],
+                "rows": [
+                  [
+                    [
+                      {
+                        "text": "Campana LED UFO NF3 200W",
+                        "to": {
+                          "products": [
+                            4122737
+                          ]
+                        }
+                      }
+                    ],
+                    [
+                      "30.000 lm"
+                    ],
+                    [
+                      "150 lm/W"
+                    ]
+                  ],
+                  [
+                    [
+                      {
+                        "text": "Campana LED UFO NF7 200W",
+                        "to": {
+                          "products": [
+                            33610052
+                          ]
+                        }
+                      }
+                    ],
+                    [
+                      "24.000 lm"
+                    ],
+                    [
+                      "120 lm/W"
+                    ]
+                  ],
+                  [
+                    [
+                      {
+                        "text": "Campana LED UFO NF6 200W",
+                        "to": {
+                          "products": [
+                            16068999
+                          ]
+                        }
+                      }
+                    ],
+                    [
+                      "22.000 lm"
+                    ],
+                    [
+                      "110 lm/W"
+                    ]
+                  ]
+                ]
+              },
+              {
+                "type": "p",
+                "content": [
+                  "Con la misma potencia de 200 W, la NF3 da 30.000 lm y la NF6, 22.000 lm: un 36 % más de luz (30.000 ÷ 22.000 = 1,36). La ",
+                  {
+                    "text": "Campana LED UFO NF3 150W",
+                    "to": {
+                      "products": [
+                        4122715
+                      ]
+                    }
+                  },
+                  ", de 22.500 lm, da un poco más de luz que la NF6 de 200 W, con 50 W menos."
+                ]
+              },
+              {
+                "type": "p",
+                "content": [
+                  {
+                    "ifGuide": "antes-de-cotizar-un-proyecto-led",
+                    "parts": [
+                      "Si estás preparando un proyecto completo, lee ",
+                      {
+                        "text": "antes de cotizar un proyecto de iluminación LED",
+                        "to": {
+                          "guide": "antes-de-cotizar-un-proyecto-led"
+                        }
+                      },
+                      "."
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "lo-que-exige-el-d-s-n594",
+        "title": "Lo que exige el D.S. N°594",
+        "blocks": [
+          {
+            "type": "p",
+            "content": [
+              "El artículo 103 del D.S. N°594 pide iluminar con luz natural o artificial todo lugar de trabajo, salvo las faenas mineras subterráneas o similares, según la faena o actividad que se realiza en él. Para pasillos y bodegas, su tabla fija 150 lux: son «el valor mínimo de la iluminación promedio», un piso para el promedio y no un mínimo en cada punto. Se miden sobre el plano de trabajo o, en la iluminación general, a 80 cm del suelo."
+            ]
+          },
+          {
+            "type": "p",
+            "content": [
+              "El instructivo del ISP pide definir la iluminancia de referencia mínima según el tipo de tarea que se mide. Si en una zona de la bodega se hace una tarea de otra fila de la tabla, revisa el nivel de esa fila. Estas son 4 de sus filas; la tabla completa está en el artículo 103 del D.S. N°594, en la Biblioteca del Congreso Nacional:"
+            ]
+          },
+          {
+            "type": "table",
+            "head": [
+              "Lux promedio mínimo",
+              "Tarea o lugar"
+            ],
+            "rows": [
+              [
+                [
+                  "150 lux"
+                ],
+                [
+                  "Pasillos, bodegas, salas de descanso, comedores y servicios higiénicos; trabajos que no exigen distinguir detalles finos o donde hay suficiente contraste."
+                ]
+              ],
+              [
+                [
+                  "300 lux"
+                ],
+                [
+                  "Trabajo prolongado con un requerimiento moderado sobre la visión; trabajo mecánico con cierta distinción de detalles."
+                ]
+              ],
+              [
+                [
+                  "500 lux"
+                ],
+                [
+                  "Trabajo con pocos contrastes; lectura continuada de letra pequeña; trabajo mecánico que exige distinguir detalles finos."
+                ]
+              ],
+              [
+                [
+                  "1.000 lux"
+                ],
+                [
+                  "Revisión prolija de artículos; corte y trazado; costura."
+                ]
+              ]
+            ]
+          },
+          {
+            "type": "p",
+            "content": [
+              "Si se necesitan más de 1.000 lux, la iluminación general se complementa con luz localizada."
+            ]
+          }
+        ],
+        "subsections": [
+          {
+            "title": "Cómo se mide",
+            "blocks": [
+              {
+                "type": "p",
+                "content": [
+                  "El instructivo del ISP para evaluar el cumplimiento del D.S. N°594 mide así un recinto amplio, como un galpón:"
+                ]
+              },
+              {
+                "type": "list",
+                "items": [
+                  [
+                    "Calcula el índice del local: k = largo × ancho ÷ [h × (largo + ancho)], donde h es la distancia vertical entre el centro de la fuente de luz y el plano de trabajo. k se redondea al entero superior."
+                  ],
+                  [
+                    "Mide en al menos (k + 2)² puntos, en el centro de cada cuadro de una grilla y a 80 cm del suelo, y compara los promedios con el artículo 103. En la bodega del ejemplo de más abajo, k = 1,67 se redondea a 2: son al menos (2 + 2)² = 16 puntos."
+                  ],
+                  [
+                    "El promedio vale solo si todas las lecturas están dentro de ±20 % de él; si no, se agregan puntos o se mide por sectores. Para la iluminación general, el ISP recomienda además una uniformidad de 0,8 (iluminancia mínima dividida por la media)."
+                  ]
+                ]
+              },
+              {
+                "type": "p",
+                "content": [
+                  "Según la Dirección del Trabajo, si la luz de un lugar de trabajo parece insuficiente, se puede pedir a la autoridad sanitaria que haga las mediciones. El empleador debe proteger la vida y la salud de los trabajadores (artículo 184 del Código del Trabajo), y eso incluye contar con la luz necesaria para las labores."
+                ]
+              }
+            ]
+          },
+          {
+            "title": "Otra tabla que vas a encontrar: la de la SEC",
+            "blocks": [
+              {
+                "type": "p",
+                "content": [
+                  "El Pliego Técnico Normativo RIC N°10 de la Superintendencia de Electricidad y Combustibles (SEC) pide determinar el nivel de iluminación mínimo de los locales comerciales e industriales con su tabla del anexo 10.1, basada en la norma europea UNE-EN 12464-1. Su anexo de criterios de diseño (10.2) aclara que no fija los requisitos de iluminación para la seguridad y salud de los trabajadores, que pueden estar en la legislación nacional. Son dos exigencias distintas que pueden aplicar a la misma bodega: como lugar de trabajo, el piso es de 150 lux, y para el proyecto eléctrico la tabla de la SEC puede pedir otro nivel según la zona y la tarea."
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "de-los-lux-a-la-cantidad-de-luminarias-un-calculo-aproximado",
+        "title": "De los lux a la cantidad de luminarias: un cálculo aproximado",
+        "blocks": [
+          {
+            "type": "p",
+            "content": [
+              "El método de los lúmenes, que explica el manual de la Universitat Politècnica de Catalunya (UPC), calcula la iluminancia media en servicio de un local con alumbrado general. Es práctico cuando no se necesita mucha precisión:"
+            ]
+          },
+          {
+            "type": "p",
+            "content": [
+              "N = (E × A) ÷ (Φ × CU × FM), redondeado hacia arriba."
+            ]
+          },
+          {
+            "type": "list",
+            "items": [
+              [
+                {
+                  "b": "N"
+                },
+                ": número de luminarias."
+              ],
+              [
+                {
+                  "b": "E"
+                },
+                ": lux que se exigen (150 en una bodega, según el D.S. N°594)."
+              ],
+              [
+                {
+                  "b": "A"
+                },
+                ": superficie del recinto en m²."
+              ],
+              [
+                {
+                  "b": "Φ"
+                },
+                ": lúmenes de cada luminaria, tomados de su ficha."
+              ],
+              [
+                {
+                  "b": "CU"
+                },
+                ": factor de utilización, la parte de la luz que llega al plano de trabajo. Lo entrega el fabricante en tablas: depende de la luminaria, de los colores del techo, las paredes y el suelo, y del índice del local k, que se calcula con la fórmula del ISP de más arriba (h hasta el plano de trabajo) y va de 1 a 10."
+              ],
+              [
+                {
+                  "b": "FM"
+                },
+                ": factor de mantenimiento según la suciedad del ambiente y la frecuencia de limpieza; con limpieza anual, 0,8 en un ambiente limpio y 0,6 en uno sucio."
+              ]
+            ]
+          }
+        ],
+        "subsections": [
+          {
+            "title": "Ejemplo: una bodega de 30 × 20 m con campanas a 8 m",
+            "blocks": [
+              {
+                "type": "p",
+                "content": [
+                  "Este ejemplo es solo una aproximación, no el proyecto de una bodega real. Supuestos:"
+                ]
+              },
+              {
+                "type": "list",
+                "items": [
+                  [
+                    "Bodega cerrada, con muros, de 30 × 20 m (600 m²) y hasta 10 m de alto, sin tareas que pidan más de 150 lux."
+                  ],
+                  [
+                    "Campanas colgadas a 8 m del suelo; la luz se mide a 0,80 m, así que h = 7,2 m."
+                  ],
+                  [
+                    "Índice del local: k = (30 × 20) ÷ [7,2 × (30 + 20)] = 1,67."
+                  ],
+                  [
+                    "Factor de utilización supuesto: CU = 0,75. Las fichas no traen la tabla del fabricante. En el ejercicio de la UPC, en una nave con k = 4,2 y techo y paredes que no reflejan, fue de 0,58 a 0,92 según la luminaria."
+                  ],
+                  [
+                    "Factor de mantenimiento: 0,8 en una bodega limpia y 0,6 en una con polvo, con limpieza anual."
+                  ],
+                  [
+                    "Campanas de haz abierto: la NF6 200W tiene 120° de apertura; la ficha de la NF3 200W no informa su apertura, así que en ella es un supuesto."
+                  ],
+                  [
+                    "Separación máxima entre campanas, con la regla general: 1,5 × 7,2 = 10,8 m, y la mitad hasta los muros."
+                  ]
+                ]
+              },
+              {
+                "type": "p",
+                "content": [
+                  "Cálculo:"
+                ]
+              },
+              {
+                "type": "list",
+                "items": [
+                  [
+                    "Luz que debe llegar al plano de trabajo: 150 lux × 600 m² = 90.000 lm."
+                  ],
+                  [
+                    "Bodega limpia: 90.000 ÷ (0,75 × 0,8) = 150.000 lm instalados."
+                  ],
+                  [
+                    "Bodega con polvo: 90.000 ÷ (0,75 × 0,6) = 200.000 lm instalados."
+                  ]
+                ]
+              },
+              {
+                "type": "p",
+                "content": [
+                  "Cantidad de campanas, potencia total y lux promedio que resultan:"
+                ]
+              },
+              {
+                "type": "table",
+                "head": [
+                  "",
+                  "Campana NF3 200W (30.000 lm)",
+                  "Campana NF6 200W (22.000 lm)"
+                ],
+                "rows": [
+                  [
+                    [
+                      "Bodega limpia (FM 0,8)"
+                    ],
+                    [
+                      "6 campanas, en 2 filas de 3 · 1.200 W · unos 180 lux"
+                    ],
+                    [
+                      "8 campanas, en 2 filas de 4 · 1.600 W · unos 176 lux"
+                    ]
+                  ],
+                  [
+                    [
+                      "Bodega con polvo (FM 0,6)"
+                    ],
+                    [
+                      "8 campanas, en 2 filas de 4 · 1.600 W · unos 180 lux"
+                    ],
+                    [
+                      "10 campanas, en 2 filas de 5 · 2.000 W · unos 165 lux"
+                    ]
+                  ]
+                ]
+              },
+              {
+                "type": "p",
+                "content": [
+                  "Notas del ejemplo:"
+                ]
+              },
+              {
+                "type": "list",
+                "items": [
+                  [
+                    "Con la NF3 en la bodega limpia, la fórmula da 5 campanas, pero 5 no se pueden repartir en filas sin pasar la separación máxima: hacen falta 6, en 2 filas de 3, a 10 m entre sí y a 5 m de los muros."
+                  ],
+                  [
+                    "Con la NF3 en la bodega con polvo y con la NF6 en la bodega limpia, la fórmula da 7 campanas: 7 no se reparten en 2 filas iguales, y hacen falta 8, en 2 filas de 4."
+                  ],
+                  [
+                    "Si la tabla de la luminaria pide una separación menor que la regla general, hacen falta más campanas."
+                  ],
+                  [
+                    "Los lux de la tabla son la comprobación: campanas × lúmenes × 0,75 × FM ÷ 600 m²."
+                  ],
+                  [
+                    "Con la misma potencia por campana, los lúmenes cambian la cantidad de campanas y la potencia total."
+                  ]
+                ]
+              },
+              {
+                "type": "p",
+                "content": [
+                  "Recuerda: es una aproximación, no el proyecto de tu bodega."
+                ]
+              }
+            ]
+          },
+          {
+            "title": "Por qué es solo una aproximación",
+            "blocks": [
+              {
+                "type": "list",
+                "items": [
+                  [
+                    {
+                      "b": "Solo da el valor medio"
+                    },
+                    ": para conocer la luz en puntos concretos o cómo se reparte, se usa el método del punto por punto o un software de cálculo."
+                  ],
+                  [
+                    {
+                      "b": "El CU cambia según la luminaria"
+                    },
+                    ": en un ejercicio de la UPC con una nave industrial y tres luminarias industriales suspendidas, el CU fue de 0,58, 0,92 y 0,73 según la luminaria, y la separación máxima la fijaba su tabla entre 0,7 y 1,1 veces la altura sobre el plano de trabajo, menos que la regla general."
+                  ],
+                  [
+                    {
+                      "b": "Separación según altura"
+                    },
+                    ": la regla general pide máximo 1,5 veces h en locales de 6 a 10 m con haz abierto, y 1,2 veces h sobre 10 m con haz cerrado, dejando la mitad al muro; si la separación queda mayor, la luz no se reparte pareja y conviene usar luminarias de menos lúmenes y poner más."
+                  ],
+                  [
+                    {
+                      "b": "El promedio no basta para la medición"
+                    },
+                    ": según el instructivo del ISP, el promedio vale solo si todas las lecturas están dentro de ±20 % de él, y para la iluminación general recomienda una uniformidad de 0,8. El método de los lúmenes no calcula ninguna de las dos."
+                  ]
+                ]
+              },
+              {
+                "type": "p",
+                "content": [
+                  {
+                    "ifGuide": "deslumbramiento-led-ugr",
+                    "parts": [
+                      "El deslumbramiento tampoco entra en este cálculo: lo explicamos en ",
+                      {
+                        "text": "la guía de deslumbramiento",
+                        "to": {
+                          "guide": "deslumbramiento-led-ugr"
+                        }
+                      },
+                      ". "
+                    ]
+                  },
+                  "Si quieres el cálculo de tu recinto, pide un ",
+                  {
+                    "text": "estudio lumínico",
+                    "to": {
+                      "route": "/estudio-luminico"
+                    }
+                  },
+                  "."
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "altura-de-montaje-y-tipo-de-luminaria",
+        "title": "Altura de montaje y tipo de luminaria",
+        "blocks": [
+          {
+            "type": "p",
+            "content": [
+              "Esta sección es para bodegas cerradas, con muros. Mientras más abierto es el haz y más alta está la luminaria, más superficie ilumina, pero llega menos luz al plano de trabajo (ley del inverso del cuadrado). Por eso la separación máxima depende del haz y de la altura sobre el plano de trabajo: como en el ejemplo, hasta 1,5 veces h con haz abierto en locales de 6 a 10 m, y 1,2 veces h con haz cerrado en los de más de 10 m."
+            ]
+          },
+          {
+            "type": "p",
+            "content": [
+              "Estas son algunas opciones del catálogo: dos ",
+              {
+                "text": "campanas LED",
+                "to": {
+                  "category": "campanas-led"
+                }
+              },
+              " y dos luminarias herméticas."
+            ]
+          },
+          {
+            "type": "list",
+            "items": [
+              [
+                {
+                  "text": "Campana LED UFO NF3 200W",
+                  "to": {
+                    "products": [
+                      4122737
+                    ]
+                  }
+                },
+                ": 200 W, 30.000 lm, 150 lm/W, IP66."
+              ],
+              [
+                {
+                  "text": "Campana LED UFO NF8 Pro 300W",
+                  "to": {
+                    "products": [
+                      24043822
+                    ]
+                  }
+                },
+                ": 300 W, 45.000 lm, 150 lm/W, IP65, apertura de 90°."
+              ],
+              [
+                {
+                  "text": "Estanca LED 40W",
+                  "to": {
+                    "products": [
+                      2506428
+                    ]
+                  }
+                },
+                " de 120 cm: 40 W, 4.400 lm, IP65 e IK08."
+              ],
+              [
+                {
+                  "text": "Canoa LED hermética 2x18W",
+                  "to": {
+                    "products": [
+                      2506690
+                    ]
+                  }
+                },
+                ": IP65 e IK07, para dos tubos LED T8 de 120 cm."
+              ]
+            ]
+          },
+          {
+            "type": "p",
+            "content": [
+              "También puedes ver ",
+              {
+                "text": "otras luminarias lineales del catálogo",
+                "to": {
+                  "category": "lineales-led"
+                }
+              },
+              ". Las fichas no indican una altura de montaje: la altura y la cantidad salen del cálculo. El grado IP indica la protección contra el polvo y el agua, y el IK, contra los golpes."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "galpon-sin-muros",
+        "title": "Galpón sin muros: cuenta como alumbrado exterior",
+        "blocks": [
+          {
+            "type": "p",
+            "content": [
+              "Según el D.S. N°1/2022, la norma lumínica, no pierden la condición de alumbrado exterior las fuentes instaladas bajo techo y sin muros que dejan salir la luz hacia el exterior, como los galpones industriales. Es decir, la norma alcanza a los exteriores, incluidos los techados sin muros."
+            ]
+          },
+          {
+            "type": "p",
+            "content": [
+              "En las áreas de trabajo exteriores con alumbrado industrial, el D.S. N°1/2022 no permite superar en más de un 20 % los niveles de la norma NCh3833/2:2023, y donde no hay faena la iluminación se apaga o se reduce al menos a la mitad: ahí más luz no siempre es mejor.",
+              {
+                "ifGuide": "norma-luminica-ds-1-2022",
+                "parts": [
+                  " Para saber qué más le exige a la luminaria y desde cuándo, consulta ",
+                  {
+                    "text": "la guía de la norma lumínica",
+                    "to": {
+                      "guide": "norma-luminica-ds-1-2022"
+                    }
+                  },
+                  "."
+                ]
+              }
+            ]
+          },
+          {
+            "type": "p",
+            "content": [
+              "¿Necesitas el D.S. N°1/2022? Te asesoramos: escríbenos a ",
+              {
+                "text": "ventas@elights.cl",
+                "to": {
+                  "mail": {}
+                }
+              },
+              "."
+            ]
+          },
+          {
+            "type": "p",
+            "content": [
+              "El cumplimiento del proyecto depende también del diseño y de la instalación."
+            ]
+          }
+        ],
+        "outdoor": true
+      },
+      {
+        "id": "lo-que-vemos-en-elights",
+        "title": "Lo que vemos en eLIGHTS",
+        "blocks": [
+          {
+            "type": "list",
+            "items": [
+              [
+                {
+                  "b": "Lúmenes antes que watts."
+                },
+                " Vemos que muchos clientes comparan las luminarias por su potencia o su consumo. Para nosotros pesa más el flujo luminoso, porque define para qué aplicación sirve cada una: en la bodega limpia del ejemplo, con campanas de 200 W, hacen falta 6 u 8 según sus lúmenes."
+              ],
+              [
+                {
+                  "b": "Protección a la medida del uso."
+                },
+                " No siempre hace falta el IP o el IK más alto: en ocasiones se pide uno que la aplicación no justifica. Te recomendamos pedir el grado que justifica el uso real de tu bodega."
+              ]
+            ]
+          },
+          {
+            "type": "p",
+            "content": [
+              "Si tu proyecto no tiene una especificación clara, te orientamos en ",
+              {
+                "text": "ventas@elights.cl",
+                "to": {
+                  "mail": {}
+                }
+              },
+              "."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "cuando-conviene-pedir-un-estudio-luminico",
+        "title": "Cuándo conviene pedir un estudio lumínico",
+        "blocks": [
+          {
+            "type": "list",
+            "items": [
+              [
+                "Cuando necesitas la luz en cada punto o la uniformidad, y no solo el promedio: el método de los lúmenes da solo el valor medio."
+              ],
+              [
+                "Cuando no tienes la tabla del factor de utilización de la luminaria: sin ella, el CU del cálculo es solo un supuesto."
+              ],
+              [
+                "Cuando la bodega tiene zonas con tareas distintas: en la tabla del artículo 103, una tarea puede pedir 300, 500 o 1.000 lux en vez de 150."
+              ],
+              [
+                "Cuando la separación entre luminarias no cuadra con la altura: si pasa del tope, la luz no se reparte pareja."
+              ],
+              [
+                "Cuando es un galpón sin muros: cuenta como alumbrado exterior."
+              ]
+            ]
+          },
+          {
+            "type": "p",
+            "content": [
+              "El estudio lumínico de eLIGHTS modela el recinto en DIALux con los archivos fotométricos (IES) de las luminarias propuestas y entrega los lux punto por punto, la iluminancia media y la uniformidad, y los compara con lo que pide el proyecto."
+            ]
+          },
+          {
+            "type": "p",
+            "content": [
+              "Esta guía no cubre la iluminación de emergencia: el instructivo del ISP la deja fuera y el ISP la trata en una nota técnica aparte, la NT N°126 de 2024."
+            ]
+          },
+          {
+            "type": "p",
+            "content": [
+              "Si ya tienes la especificación de tu bodega, ",
+              {
+                "text": "solicita una propuesta técnica",
+                "to": {
+                  "route": "/cotizador"
+                }
+              },
+              "."
+            ]
+          }
+        ]
+      }
+    ],
+    "finalBox": {
+      "title": "Pide un estudio lumínico",
+      "text": "Las medidas, la altura y el uso de la bodega nos permiten calcular su iluminación con la fotometría de las luminarias.",
+      "button": {
+        "label": "Solicitar estudio lumínico",
+        "route": "/estudio-luminico"
+      }
+    },
+    "sources": [
+      {
+        "label": "D.S. N°594, Reglamento sobre Condiciones Sanitarias y Ambientales Básicas en los Lugares de Trabajo, art. 103 — Ministerio de Salud (Biblioteca del Congreso Nacional)",
+        "url": "https://www.bcn.cl/leychile/navegar?idNorma=167766",
+        "reviewed": "03-12-2026"
+      },
+      {
+        "label": "Instructivo para evaluación de la luminancia e iluminancia en los lugares de trabajo (2.ª versión, 2021) — Instituto de Salud Pública (ISP)",
+        "url": "https://www.ispch.gob.cl/wp-content/uploads/2021/02/Instructivo-Evaluacion-Iluminaci%C3%B3n-Iluminancia-v2-2021.pdf",
+        "reviewed": "03-12-2026"
+      },
+      {
+        "label": "¿Qué luminosidad debe tener un lugar de trabajo? — Dirección del Trabajo",
+        "url": "https://dt.gob.cl/portal/1628/w3-article-60455.html",
+        "reviewed": "03-12-2026"
+      },
+      {
+        "label": "Cálculos en iluminación de interiores (Javier García Fernández y Oriol Boix) — Universitat Politècnica de Catalunya (UPC)",
+        "url": "https://recursos.citcea.upc.edu/llum/interior/iluint2.html",
+        "reviewed": "03-12-2026"
+      },
+      {
+        "label": "Ejercicios (iluminación de interiores, Javier García Fernández y Oriol Boix) — Universitat Politècnica de Catalunya (UPC)",
+        "url": "https://recursos.citcea.upc.edu/llum/interior/iluint3.html",
+        "reviewed": "03-12-2026"
+      },
+      {
+        "label": "D.S. N°1/2022 — Ministerio del Medio Ambiente (Biblioteca del Congreso Nacional)",
+        "url": "https://www.bcn.cl/leychile/navegar?i=1197027",
+        "reviewed": "03-12-2026"
+      },
+      {
+        "label": "Pliego Técnico Normativo RIC N°10 «Instalaciones de uso general» — Superintendencia de Electricidad y Combustibles (SEC)",
+        "url": "https://www.sec.cl/sitio-web/wp-content/uploads/2021/01/RIC-N10-Instalaciones-de-uso-general.pdf",
+        "reviewed": "03-12-2026"
+      },
+      {
+        "label": "Nota técnica N°126/2024, «Criterios a considerar para una iluminación de emergencia» — Instituto de Salud Pública (ISP)",
+        "url": "https://www.ispch.gob.cl/wp-content/uploads/2024/11/NT-126-CRITERIOS-A-CONSIDERAR-PARA-UNA-ILUMINACION-DE-EMERGENCIA.pdf",
+        "reviewed": "03-12-2026"
+      }
+    ],
+    "sourcesReviewed": "03-12-2026",
+    "history": [
+      {
+        "date": "03-12-2026",
+        "change": "publicación de la guía."
+      }
+    ],
+    "related": [
+      {
+        "guide": "deslumbramiento-led-ugr",
+        "title": "Deslumbramiento LED",
+        "text": "qué es y cómo evitarlo en oficinas, bodegas y patios."
+      },
+      {
+        "guide": "iluminacion-de-patios-de-carga",
+        "title": "Iluminación de patios de carga",
+        "text": "cómo iluminar las zonas exteriores de carga."
+      },
+      {
+        "guide": "antes-de-cotizar-un-proyecto-led",
+        "title": "Antes de cotizar un proyecto de iluminación LED",
+        "text": "qué revisar y qué datos reunir antes de pedir una propuesta."
+      }
+    ]
+  },
+  {
+    "slug": "luz-calida-o-fria-en-exteriores",
+    "answer": [
+      [
+        "Para exteriores conviene luz con menos proporción de azul, como la cálida (2700K) o la ámbar (2200K). La norma lumínica (D.S. N°1/2022) no usa un solo criterio: en fachadas, monumentos y fuentes fija la temperatura de color, y en calles, plazas, parques e industria, el contenido de luz azul. Así, la versión de cada luminaria depende de lo que vas a iluminar y de si tu proyecto está en un Área de Protección Especial."
+      ]
+    ],
+    "sections": [
+      {
+        "id": "que-es-la-temperatura-de-color",
+        "title": "Qué es la temperatura de color",
+        "blocks": [
+          {
+            "type": "p",
+            "content": [
+              "Según el Ministerio del Medio Ambiente (MMA), la temperatura de color se refiere al color de la luz y se expresa en kelvin (K). El mismo ministerio explica que la luz natural también cambia durante el día: al atardecer es más cálida y hacia el mediodía, más azulada. El D.S. N°1/2022 define la temperatura de color correlacionada como un valor en kelvin que sirve para diferenciar las luminarias cálidas (valores bajos) de las frías (valores altos)."
+            ]
+          },
+          {
+            "type": "p",
+            "content": [
+              "El MMA indica que los LED más comercializados emiten luz blanco azulada. Además, describe la «LED cálida» como una luz blanca con menos proporción de luz azul, y la «LED ámbar» como una luz anaranjada que prácticamente no emite luz blanco azulada. Son descripciones generales, sin una temperatura en kelvin: no describen una versión de un producto."
+            ]
+          },
+          {
+            "type": "p",
+            "content": [
+              "La tabla usa los nombres de tono de eLIGHTS, que no son una clasificación de la norma ni del MMA:"
+            ]
+          },
+          {
+            "type": "table",
+            "head": [
+              "Tono",
+              "Temperatura de color",
+              "Alumbrado ornamental con luz blanca (D.S. N°1/2022, art. 6)"
+            ],
+            "rows": [
+              [
+                [
+                  "Ámbar"
+                ],
+                [
+                  "2200K (y 1600K en un modelo solar)"
+                ],
+                [
+                  "Dentro del tope en todo Chile, también en las Áreas de Protección Especial"
+                ]
+              ],
+              [
+                [
+                  "Cálida"
+                ],
+                [
+                  "2700K"
+                ],
+                [
+                  "Dentro del tope fuera de las Áreas de Protección Especial; sobre el tope dentro de ellas"
+                ]
+              ],
+              [
+                [
+                  "Neutra"
+                ],
+                [
+                  "4000K"
+                ],
+                [
+                  "Sobre el tope en todo Chile"
+                ]
+              ],
+              [
+                [
+                  "Fría"
+                ],
+                [
+                  "5000K o más"
+                ],
+                [
+                  "Sobre el tope en todo Chile"
+                ]
+              ]
+            ]
+          },
+          {
+            "type": "p",
+            "content": [
+              "En el catálogo también hay versiones cálidas de 3000K. Con luz blanca, toda versión de más de 2.700 K queda sobre el tope del alumbrado ornamental en todo Chile."
+            ]
+          },
+          {
+            "type": "p",
+            "content": [
+              {
+                "ifGuide": "norma-luminica-ds-1-2022",
+                "parts": [
+                  "En calles, veredas, plazas, parques e industria, ",
+                  {
+                    "text": "la norma lumínica",
+                    "to": {
+                      "guide": "norma-luminica-ds-1-2022"
+                    }
+                  },
+                  " no fija kelvin: lo explicamos más abajo."
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "por-que-la-luz-azul-importa-de-noche",
+        "title": "Por qué la luz azul importa de noche",
+        "blocks": [
+          {
+            "type": "p",
+            "content": [
+              "El objetivo de la norma lumínica (D.S. N°1/2022) es controlar las emisiones del alumbrado de exteriores para prevenir la contaminación por luminosidad artificial, y así proteger la calidad astronómica de los cielos nocturnos, la salud de las personas y la biodiversidad. El MMA, además, recomienda promover el cuidado de los «cielos oscuros»."
+            ]
+          },
+          {
+            "type": "p",
+            "content": [
+              "Según el MMA, la luz blanco azulada es la que más altera la conducta de las especies de vida nocturna y dificulta la observación astronómica. Las lámparas que emiten más luz azul producen mayor resplandor en el cielo nocturno que las que emiten más en el rojo."
+            ]
+          },
+          {
+            "type": "p",
+            "content": [
+              "Según el MMA, para un espacio exterior conviene elegir la luz menos dañina para el medio ambiente, con menos proporción de azul. También según el MMA, la luz blanco azulada de los LED más comercializados es la que se difunde con mayor eficacia en la atmósfera, por lo que contamina más."
+            ]
+          },
+          {
+            "type": "p",
+            "content": [
+              "Lo que llamamos «contenido de luz azul» es, en el D.S. N°1/2022, la radiancia espectral entre 380 y 499 nanómetros (nm), comparada con la de todo el rango visible, de 380 a 780 nm. En las Áreas de Protección Especial rige la exigencia más estricta, y en el resto del país, una menos estricta."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "que-exige-la-norma-luminica-segun-el-lugar",
+        "title": "Qué exige la norma lumínica según el lugar",
+        "blocks": [
+          {
+            "type": "p",
+            "content": [
+              "La norma lumínica exige cosas distintas según el tipo de alumbrado: en el peatonal, el vehicular y el industrial limita el contenido de luz azul y la luz sobre la horizontal; en el ornamental, la temperatura de color. También fija niveles máximos de luz para el alumbrado vehicular, peatonal e industrial."
+            ]
+          },
+          {
+            "type": "p",
+            "content": [
+              "La norma clasifica el alumbrado por lo que ilumina, no por el nombre de la luminaria:"
+            ]
+          },
+          {
+            "type": "list",
+            "items": [
+              [
+                {
+                  "b": "Peatonal:"
+                },
+                " vías peatonales, parques y jardines, en general con soportes de 3 a 5 m."
+              ],
+              [
+                {
+                  "b": "Vehicular:"
+                },
+                " autopistas, carreteras y vías urbanas."
+              ],
+              [
+                {
+                  "b": "Industrial:"
+                },
+                " áreas donde se hacen tareas productivas, extractivas o manufactureras."
+              ],
+              [
+                {
+                  "b": "Ornamental y decorativo:"
+                },
+                " fachadas de edificios y monumentos, estatuas, murallas, fuentes y similares."
+              ]
+            ]
+          },
+          {
+            "type": "p",
+            "content": [
+              "Por eso cuenta lo que ilumina cada luminaria: un farol que ilumina una plaza o un jardín es alumbrado peatonal, aunque se vea decorativo; si ilumina una fachada, un monumento o una fuente, es ornamental."
+            ]
+          },
+          {
+            "type": "p",
+            "content": [
+              {
+                "ifGuide": "norma-luminica-ds-1-2022",
+                "parts": [
+                  "Desde cuándo se exige en cada zona, y cuáles son las Áreas de Protección Especial, lo explica ",
+                  {
+                    "text": "la guía de la norma lumínica",
+                    "to": {
+                      "guide": "norma-luminica-ds-1-2022"
+                    }
+                  },
+                  ". "
+                ]
+              },
+              "Las Áreas de Protección Especial no son regiones completas: el MMA publica cuáles son en luminica.mma.gob.cl."
+            ]
+          }
+        ],
+        "subsections": [
+          {
+            "title": "Calles, veredas, plazas, parques y patios industriales",
+            "blocks": [
+              {
+                "type": "p",
+                "content": [
+                  "El contenido de luz azul no puede superar el 1 % en las Áreas de Protección Especial ni el 7 % en el resto del país, y la luminaria no puede emitir luz sobre la horizontal."
+                ]
+              },
+              {
+                "type": "p",
+                "content": [
+                  "El artículo 5 del D.S. N°1/2022 no fija un tope en kelvin. Por eso, en calles, plazas, parques e industria el tono no basta: lo que acredita una versión es su certificado."
+                ]
+              },
+              {
+                "type": "p",
+                "content": [
+                  "La norma rige en exteriores, incluidos los techados sin muros: las luminarias de un galpón industrial con techo y sin muros también son alumbrado exterior. En las áreas de trabajo exteriores donde no hay faena, la luz se apaga o se reduce al menos a la mitad."
+                ]
+              }
+            ]
+          },
+          {
+            "title": "Fachadas, monumentos y fuentes: el alumbrado ornamental",
+            "blocks": [
+              {
+                "type": "p",
+                "content": [
+                  "Temperatura de color de hasta 2.700 K, o de 2.200 K en las Áreas de Protección Especial, sin luz hacia el cielo y apagado entre las 00:00 y las 07:00, salvo eventos autorizados."
+                ]
+              },
+              {
+                "type": "p",
+                "content": [
+                  "Los topes de temperatura de color rigen cuando se usa luz blanca. Con luces multicolor, en las Áreas de Protección Especial se debe evitar el azul."
+                ]
+              }
+            ]
+          },
+          {
+            "title": "El exterior de una casa particular",
+            "blocks": [
+              {
+                "type": "p",
+                "content": [
+                  "Según el MMA, la norma lumínica no regula el alumbrado exterior de las casas particulares. Para cualquier espacio exterior, el MMA recomienda luz con menos proporción de azul."
+                ]
+              }
+            ]
+          }
+        ],
+        "outdoor": true
+      },
+      {
+        "id": "como-elegir-la-temperatura-de-color-en-tu-proyecto",
+        "title": "Cómo elegir la temperatura de color en tu proyecto",
+        "blocks": [
+          {
+            "type": "p",
+            "content": [
+              "Primero define qué vas a iluminar y si tu proyecto está en un Área de Protección Especial; después, elige la versión de cada luminaria."
+            ]
+          },
+          {
+            "type": "table",
+            "head": [
+              "Lugar",
+              "Qué fija la norma lumínica",
+              "Qué definir antes de cotizar"
+            ],
+            "rows": [
+              [
+                [
+                  "Calles, veredas, plazas, parques y jardines"
+                ],
+                [
+                  "El contenido de luz azul según la zona, y nada de luz sobre la horizontal; no fija kelvin"
+                ],
+                [
+                  "Si el proyecto está en un Área de Protección Especial, y la versión exacta de cada luminaria"
+                ]
+              ],
+              [
+                [
+                  "Patios y áreas de trabajo industriales, incluidos los techados sin muros"
+                ],
+                [
+                  "Lo mismo que en las calles; además, donde no hay faena, la luz se apaga o se reduce al menos a la mitad"
+                ],
+                [
+                  "La zona, la versión exacta de cada luminaria y el horario de faena"
+                ]
+              ],
+              [
+                [
+                  "Fachadas, monumentos, estatuas, murallas y fuentes"
+                ],
+                [
+                  "Con luz blanca, hasta 2.700 K, o 2.200 K en las Áreas de Protección Especial; sin luz hacia el cielo; apagado de 00:00 a 07:00, salvo eventos autorizados"
+                ],
+                [
+                  "Ámbar de 2200K en un Área de Protección Especial; ámbar de 2200K o cálida de 2700K en el resto del país"
+                ]
+              ],
+              [
+                [
+                  "Exterior de una casa particular"
+                ],
+                [
+                  "Según el MMA, la norma lumínica no regula este alumbrado"
+                ],
+                [
+                  "El MMA recomienda, en exteriores, luz con menos proporción de azul"
+                ]
+              ]
+            ]
+          },
+          {
+            "type": "p",
+            "content": [
+              "Ejemplos del catálogo para exterior:"
+            ]
+          },
+          {
+            "type": "list",
+            "items": [
+              [
+                {
+                  "text": "Alumbrado público BESTLED 60W",
+                  "to": {
+                    "products": [
+                      2301101
+                    ]
+                  }
+                },
+                ": 60 W, 9.167 lm, IP66 e IK08, para calles y vías; para exterior, conviene en sus versiones ámbar de 2200K y cálida de 2700K. Está en la categoría ",
+                {
+                  "text": "alumbrado público",
+                  "to": {
+                    "category": "alumbrado-publico"
+                  }
+                },
+                "."
+              ],
+              [
+                {
+                  "text": "Farol LED Island 60W",
+                  "to": {
+                    "products": [
+                      2767982
+                    ]
+                  }
+                },
+                ": 60 W, 9.000 lm, IP66 e IK08, apertura de 120°, sobre poste; su ficha lo propone para plazas, paseos, condominios y jardines; para exterior, conviene en sus versiones ámbar de 2200K y cálida de 2700K. Está en la categoría ",
+                {
+                  "text": "iluminación exterior",
+                  "to": {
+                    "category": "iluminacion-exterior"
+                  }
+                },
+                ". Su nombre en el catálogo dice “ornamental”, pero si ilumina una plaza o un jardín, para la norma lumínica es alumbrado peatonal."
+              ]
+            ]
+          },
+          {
+            "type": "p",
+            "content": [
+              "Cuando una luminaria debe tener certificado, lo emite un organismo de certificación con las mediciones de un laboratorio, ambos autorizados por la Superintendencia de Electricidad y Combustibles (SEC), antes de que la luminaria se venda e instale. Revisa que cubra la versión exacta que vas a comprar, con su temperatura de color: en una misma línea, unas versiones pueden tenerlo y otras no.",
+              {
+                "ifGuide": "como-verificar-certificado-norma-luminica",
+                "parts": [
+                  " Para revisarlo paso a paso, lee ",
+                  {
+                    "text": "cómo verificar el certificado de una luminaria",
+                    "to": {
+                      "guide": "como-verificar-certificado-norma-luminica"
+                    }
+                  },
+                  "."
+                ]
+              }
+            ]
+          },
+          {
+            "type": "p",
+            "content": [
+              "¿Necesitas el D.S. N°1/2022? Te asesoramos: escríbenos a ",
+              {
+                "text": "ventas@elights.cl",
+                "to": {
+                  "mail": {}
+                }
+              },
+              "."
+            ]
+          },
+          {
+            "type": "p",
+            "content": [
+              "Revisa las versiones ámbar (2200K) y cálida (2700K) en ",
+              {
+                "text": "alumbrado público",
+                "to": {
+                  "category": "alumbrado-publico"
+                }
+              },
+              " o ",
+              {
+                "text": "solicita una propuesta técnica",
+                "to": {
+                  "route": "/cotizador"
+                }
+              },
+              "."
+            ]
+          },
+          {
+            "type": "p",
+            "content": [
+              "El cumplimiento del proyecto depende también del diseño y de la instalación."
+            ]
+          }
+        ],
+        "outdoor": true
+      },
+      {
+        "id": "lo-que-vemos-en-elights",
+        "title": "Lo que vemos en eLIGHTS",
+        "blocks": [
+          {
+            "type": "list",
+            "items": [
+              [
+                "Te recomendamos definir con precisión, antes de cotizar, si tu proyecto necesita luz ámbar o luz cálida. Con el D.S. N°1/2022, la respuesta depende de dos datos: qué vas a iluminar y si el proyecto está en un Área de Protección Especial. Los criterios están en «Qué exige la norma lumínica según el lugar» y en la tabla de «Cómo elegir la temperatura de color en tu proyecto»."
+              ],
+              [
+                "Para exteriores, la mayoría de nuestros clientes nos pide luz cálida, de 2700K o 3000K. Antes de cotizar revisamos el uso: si es alumbrado ornamental, la de 3000K queda sobre el tope de la norma, y en un Área de Protección Especial la que corresponde es la ámbar."
+              ]
+            ]
+          },
+          {
+            "type": "p",
+            "content": [
+              "Si tu proyecto no tiene una especificación clara, te orientamos en ",
+              {
+                "text": "ventas@elights.cl",
+                "to": {
+                  "mail": {}
+                }
+              },
+              "."
+            ]
+          }
+        ]
+      }
+    ],
+    "finalBox": {
+      "title": "Solicita una propuesta técnica",
+      "text": "Cuéntanos qué vas a iluminar, en qué comuna está el proyecto y qué temperatura de color buscas, y te ayudamos a elegir la versión de cada luminaria.",
+      "button": {
+        "label": "Solicitar propuesta técnica",
+        "route": "/cotizador"
+      }
+    },
+    "sources": [
+      {
+        "label": "D.S. N°1/2022, «Establece norma de emisión de luminosidad artificial generada por alumbrados de exteriores» — Ministerio del Medio Ambiente (Biblioteca del Congreso Nacional)",
+        "url": "https://www.bcn.cl/leychile/navegar?i=1197027",
+        "reviewed": "03-12-2026"
+      },
+      {
+        "label": "«Preguntas frecuentes» — Ministerio del Medio Ambiente",
+        "url": "https://luminica.mma.gob.cl/preguntas-frecuentes/",
+        "reviewed": "03-12-2026"
+      },
+      {
+        "label": "«Conceptos básicos» — Ministerio del Medio Ambiente",
+        "url": "https://luminica.mma.gob.cl/conceptos-basicos/",
+        "reviewed": "03-12-2026"
+      },
+      {
+        "label": "«¿Qué es la contaminación lumínica?» — Ministerio del Medio Ambiente",
+        "url": "https://luminica.mma.gob.cl/que-es-la-contaminacion-luminica/",
+        "reviewed": "03-12-2026"
+      },
+      {
+        "label": "«Fuentes de emisión» — Ministerio del Medio Ambiente",
+        "url": "https://luminica.mma.gob.cl/fuentes/",
+        "reviewed": "03-12-2026"
+      },
+      {
+        "label": "«Recomendaciones» — Ministerio del Medio Ambiente",
+        "url": "https://luminica.mma.gob.cl/recomendaciones/",
+        "reviewed": "03-12-2026"
+      },
+      {
+        "label": "«Áreas de Protección Especial» — Ministerio del Medio Ambiente",
+        "url": "https://luminica.mma.gob.cl/areas-de-proteccion-especial/",
+        "reviewed": "03-12-2026"
+      }
+    ],
+    "sourcesReviewed": "03-12-2026",
+    "history": [
+      {
+        "date": "03-12-2026",
+        "change": "publicación de la guía."
+      }
+    ],
+    "related": [
+      {
+        "guide": "norma-luminica-ds-1-2022",
+        "title": "Guía de la norma lumínica",
+        "text": "explica las zonas, los plazos de vigencia y cómo identificar las Áreas de Protección Especial."
+      },
+      {
+        "guide": "como-verificar-certificado-norma-luminica",
+        "title": "Cómo verificar el certificado de una luminaria",
+        "text": "indica qué revisar en el certificado antes de comprar e instalar."
+      }
+    ]
+  }
+]

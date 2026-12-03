@@ -43,7 +43,9 @@ import { GUIDE_AUTHORS, GUIDE_PILLARS, GUIDES, GUIDES_INDEX, PLANNED_GUIDE_SLUGS
 import { guideContentSlugs } from './content';
 import { ds1ItemSentence, KELVIN_TONE, kelvinText } from './ds1-block';
 import { ds1LineGroups, optionKelvin } from './ds1-lines';
-import { guideLinks, guideTexts, sectionTexts } from './text';
+import approvedAtD056af1 from './__fixtures__/approved-d056af1.json';
+import { CALLOUT_LABELS, FIGURE_LABELS, SUMMARY_LABEL } from './figures';
+import { guideLinks, guideTexts, richText, sectionTexts } from './text';
 import type { Ds1BlockItem, GuideContent } from './types';
 
 const CONTENTS = import.meta.glob<GuideContent>('./content/*.ts', { eager: true, import: 'default' });
@@ -228,7 +230,12 @@ describe('guías: formato', () => {
 
 describe('guías: reglas del sitio en el contenido', () => {
   // El texto más largo: con los trozos de las guías que aún no se publican
-  const all = contents.flatMap(({ slug, c }) => guideTexts(c).map(text => ({ slug, text })));
+  const all = contents.flatMap(({ slug, c }) => [
+    ...guideTexts(c),
+    // Las tarjetas repiten el nombre vigente de la ficha como alt y texto del enlace.
+    ...blocksOf(c).flatMap(b => b.type === 'products' ? b.products.flatMap(id => productName(id) ?? []) : []),
+    SUMMARY_LABEL, ...Object.values(CALLOUT_LABELS),
+  ].map(text => ({ slug, text })));
 
   it('sin stock, plazos de despacho distintos de «hasta 2 días hábiles», precios con «$» ni frases retiradas', () => {
     expect(all.length).toBeGreaterThan(50);
@@ -249,6 +256,70 @@ describe('guías: reglas del sitio en el contenido', () => {
     }
     for (const { c } of contents) {
       for (const l of guideLinks(c)) if ('mail' in l.to) expect(l.text).toBe(contactEmail);
+    }
+  });
+});
+
+describe('guías: conservación del texto aprobado en d056af1', () => {
+  // Normaliza solo formato: conserva palabras, puntuación, orden, destinos y metadatos.
+  // Se omiten las figuras nuevas y las tarjetas, que duplican enlaces del texto aprobado.
+  function approved(value: unknown): unknown {
+    if (Array.isArray(value)) {
+      const result: unknown[] = [];
+      for (const item of value) {
+        if (item && typeof item === 'object' && ['figure', 'products'].includes(item.type)) continue;
+        const next = approved(item);
+        if (typeof next === 'string' && typeof result[result.length - 1] === 'string') result[result.length - 1] += next;
+        else result.push(next);
+      }
+      return result;
+    }
+    if (!value || typeof value !== 'object') return value;
+    const obj = value as Record<string, unknown>;
+    if ('b' in obj) return obj.b;
+    return Object.fromEntries(Object.entries(obj).filter(([key]) => key !== 'tone' && key !== 'strong').map(([key, v]) => [key, key === 'type' && v === 'callout' ? 'p' : approved(v)]));
+  }
+
+  for (const { slug, c } of contents) {
+    it(`${slug}: cada palabra, enlace y dato aprobado sigue idéntico y en el mismo orden`, () => {
+      // Fixture extraída con git show d056af1:src/data/guides/content/<slug>.ts.
+      // Congelada para funcionar también con clones superficiales, sin ejecutar git en tests.
+      const original = approvedAtD056af1.find(guide => guide.slug === slug);
+      expect(original, `falta el original de ${slug}`).toBeDefined();
+      expect(approved(c)).toEqual(approved(original));
+    });
+  }
+});
+
+describe('guías: material visual', () => {
+  it('cada tarjeta repite un producto ya enlazado en su sección, también en exterior', () => {
+    for (const { slug, c } of contents) for (const section of c.sections) {
+      const blocks = [...section.blocks, ...(section.subsections ?? []).flatMap(sub => sub.blocks)];
+      const original = guideLinks({ ...c, sections: [{ ...section, blocks: blocks.filter(b => b.type !== 'products'), subsections: [] }] });
+      const linked = original.flatMap(l => 'products' in l.to ? l.to.products : []);
+      for (const block of blocks) if (block.type === 'products') {
+        expect(block.products.length).toBeGreaterThan(0);
+        expect(new Set(block.products).size).toBe(block.products.length);
+        for (const id of block.products) {
+          expect(linked, `${slug}#${section.id}: ${id}`).toContain(id);
+          expect(productName(id)).toBeTruthy();
+          if (section.outdoor) expect(DS1_CERTIFIED_IDS).toContain(id);
+        }
+      }
+    }
+  });
+
+  it('los seis diagramas previstos se usan, con alt y leyenda; cada guía tiene de 2 a 4 recuadros', () => {
+    const figures = contents.flatMap(({ c }) => blocksOf(c).filter(b => b.type === 'figure'));
+    expect(figures.map(b => b.figure).sort()).toEqual(Object.keys(FIGURE_LABELS).sort());
+    for (const figure of figures) {
+      expect(figure.alt.trim()).not.toBe('');
+      expect(figure.caption.trim()).not.toBe('');
+    }
+    for (const slug of ['cuantos-lux-necesita-una-bodega', 'luz-calida-o-fria-en-exteriores']) {
+      const count = blocksOf(contentOf(slug)).filter(b => b.type === 'callout').length;
+      expect(count).toBeGreaterThanOrEqual(2);
+      expect(count).toBeLessThanOrEqual(4);
     }
   });
 });
@@ -512,6 +583,34 @@ describe('guías: la página', () => {
       expect(byline).toBe(`Por ${GUIDE_AUTHORS[g.author].name} · Publicada el ${g.publishedLabel}`);
       expect(root.querySelector('main time')?.getAttribute('datetime')).toBe(g.datePublished.slice(0, 10));
       const c = contentOf(g.slug);
+      expect(root.querySelector('[data-guide-summary]')?.textContent).toContain(SUMMARY_LABEL);
+      const figureBlocks = blocksOf(c).filter(b => b.type === 'figure');
+      const renderedFigures = [...root.querySelectorAll('main figure')];
+      expect(renderedFigures).toHaveLength(figureBlocks.length);
+      renderedFigures.forEach((figure, i) => {
+        expect(figure.querySelector('svg[role="img"]')?.getAttribute('aria-label')).toBe(figureBlocks[i].alt);
+        expect(figure.querySelector('figcaption')?.textContent).toBe(figureBlocks[i].caption);
+        const labels = [...figure.querySelectorAll('svg text')].map(text => text.textContent);
+        expect([...new Set(labels)].sort()).toEqual([...FIGURE_LABELS[figureBlocks[i].figure]].sort());
+      });
+      const callouts = blocksOf(c).filter(b => b.type === 'callout');
+      const renderedCallouts = [...root.querySelectorAll('[data-guide-callout]')];
+      expect(renderedCallouts).toHaveLength(callouts.length);
+      renderedCallouts.forEach((callout, i) => {
+        expect(callout.querySelector('p')?.textContent).toBe(CALLOUT_LABELS[callouts[i].tone]);
+        expect(callout.lastElementChild?.textContent).toBe(richText(callouts[i].content, { guides: isPublishedGuide }));
+      });
+      const cards = blocksOf(c).filter(b => b.type === 'products').flatMap(b => b.products);
+      const images = [...root.querySelectorAll<HTMLImageElement>('[data-guide-products] img')];
+      expect(images).toHaveLength(cards.length);
+      images.forEach((img, i) => {
+        const product = products.find(p => p.jumpseller_id === cards[i])!;
+        expect(img.getAttribute('loading')).toBe('lazy');
+        expect(img.alt).toBe(product.name);
+        expect(img.closest('a')?.getAttribute('href')).toBe(`/producto/${product.id}`);
+        expect(img.closest('a')?.textContent).toBe(product.name);
+        expect(img.getAttribute('src')).toMatch(/^https:\/\/cdnx?\.jumpseller\.com\//);
+      });
       for (const s of c.sections) expect(root.querySelector(`main h2#${s.id}`)?.textContent, s.id).toBe(s.title);
       const guideHrefs = [...root.querySelectorAll('main a[href^="/guias/"]')].map(a => a.getAttribute('href')!);
       for (const href of guideHrefs) expect(isPublishedGuide(href.replace('/guias/', '')), href).toBe(true);

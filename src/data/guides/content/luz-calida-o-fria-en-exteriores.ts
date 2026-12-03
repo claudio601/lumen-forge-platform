@@ -18,7 +18,7 @@ const guide: GuideContent = {
         {
           type: 'p',
           content: [
-            'Según el Ministerio del Medio Ambiente (MMA), la temperatura de color se refiere al color de la luz y se expresa en kelvin (K). El mismo ministerio explica que la luz natural también cambia durante el día: al atardecer es más cálida y hacia el mediodía, más azulada. El D.S. N°1/2022 define la temperatura de color correlacionada como un valor en kelvin que sirve para diferenciar las luminarias cálidas (valores bajos) de las frías (valores altos).',
+            'Según el Ministerio del Medio Ambiente (MMA), la ', { b: 'temperatura de color' }, ' se refiere al color de la luz y se expresa en kelvin (K). El mismo ministerio explica que la luz natural también cambia durante el día: al atardecer es más cálida y hacia el mediodía, más azulada. El D.S. N°1/2022 define la temperatura de color correlacionada como un valor en kelvin que sirve para diferenciar las luminarias cálidas (valores bajos) de las frías (valores altos).',
           ],
         },
         {
@@ -27,6 +27,7 @@ const guide: GuideContent = {
             'El MMA indica que los LED más comercializados emiten luz blanco azulada. Además, describe la «LED cálida» como una luz blanca con menos proporción de luz azul, y la «LED ámbar» como una luz anaranjada que prácticamente no emite luz blanco azulada. Son descripciones generales, sin una temperatura en kelvin: no describen una versión de un producto.',
           ],
         },
+        { type: 'figure', figure: 'temperatura-color', alt: 'Escala de 1600K a 5000K: tonos ámbar, cálida, neutra y fría de eLIGHTS.', caption: 'Temperaturas de color y nombres de tono de eLIGHTS.' },
         { type: 'p', content: ['La tabla usa los nombres de tono de eLIGHTS, que no son una clasificación de la norma ni del MMA:'] },
         {
           type: 'table',
@@ -76,7 +77,8 @@ const guide: GuideContent = {
           ],
         },
         {
-          type: 'p',
+          type: 'callout',
+          tone: 'consejo',
           content: [
             'Según el MMA, para un espacio exterior conviene elegir la luz menos dañina para el medio ambiente, con menos proporción de azul. También según el MMA, la luz blanco azulada de los LED más comercializados es la que se difunde con mayor eficacia en la atmósfera, por lo que contamina más.',
           ],
@@ -84,9 +86,10 @@ const guide: GuideContent = {
         {
           type: 'p',
           content: [
-            'Lo que llamamos «contenido de luz azul» es, en el D.S. N°1/2022, la radiancia espectral entre 380 y 499 nanómetros (nm), comparada con la de todo el rango visible, de 380 a 780 nm. En las Áreas de Protección Especial rige la exigencia más estricta, y en el resto del país, una menos estricta.',
+            'Lo que llamamos «', { b: 'contenido de luz azul' }, '» es, en el D.S. N°1/2022, la radiancia espectral entre 380 y 499 nanómetros (nm), comparada con la de todo el rango visible, de 380 a 780 nm. En las Áreas de Protección Especial rige la exigencia más estricta, y en el resto del país, una menos estricta.',
           ],
         },
+        { type: 'figure', figure: 'espectro-visible', alt: 'Rango visible de 380 a 780 nm, con la banda azul de 380 a 499 nm marcada.', caption: 'La banda azul dentro del rango visible.' },
       ],
     },
     {
@@ -110,7 +113,8 @@ const guide: GuideContent = {
           ],
         },
         {
-          type: 'p',
+          type: 'callout',
+          tone: 'dato',
           content: [
             'Por eso cuenta lo que ilumina cada luminaria: un farol que ilumina una plaza o un jardín es alumbrado peatonal, aunque se vea decorativo; si ilumina una fachada, un monumento o una fuente, es ornamental.',
           ],
@@ -190,7 +194,8 @@ const guide: GuideContent = {
       title: 'Cómo elegir la temperatura de color en tu proyecto',
       blocks: [
         {
-          type: 'p',
+          type: 'callout',
+          tone: 'consejo',
           content: [
             'Primero define qué vas a iluminar y si tu proyecto está en un Área de Protección Especial; después, elige la versión de cada luminaria.',
           ],
@@ -241,6 +246,7 @@ const guide: GuideContent = {
             ],
           ],
         },
+        { type: 'products', products: [2301101, 2767982] },
         {
           type: 'p',
           content: [

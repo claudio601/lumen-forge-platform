@@ -15,10 +15,11 @@ const guide: GuideContent = {
       id: 'lux-lumenes-y-watts-que-mide-cada-uno',
       title: 'Lux, lúmenes y watts: qué mide cada uno',
       blocks: [
+        { type: 'figure', figure: 'lux-lumenes-watts', alt: 'La luminaria emite lúmenes; la superficie recibe lux; el consumo eléctrico se mide en watts.', caption: 'Lúmenes, lux y watts miden cosas distintas.' },
         {
           type: 'p',
           content: [
-            'El lumen mide el flujo luminoso, la luz que emite la fuente. El lux mide la iluminancia, es decir, los lúmenes por metro cuadrado: 1 lux es la iluminación de una superficie de 1 m² que recibe 1 lumen. Los watts miden la potencia eléctrica que consume la luminaria, y los lúmenes por watt (lm/W), que el Instituto de Salud Pública (ISP) llama «rendimiento lumínico», son sus lúmenes divididos por esos watts.',
+            'El ', { b: 'lumen' }, ' mide el ', { b: 'flujo luminoso' }, ', la luz que emite la fuente. El ', { b: 'lux' }, ' mide la ', { b: 'iluminancia' }, ', es decir, los lúmenes por metro cuadrado: 1 lux es la iluminación de una superficie de 1 m² que recibe 1 lumen. Los ', { b: 'watts' }, ' miden la potencia eléctrica que consume la luminaria, y los ', { b: 'lúmenes por watt (lm/W)' }, ', que el Instituto de Salud Pública (ISP) llama «rendimiento lumínico», son sus lúmenes divididos por esos watts.',
           ],
         },
       ],
@@ -36,6 +37,7 @@ const guide: GuideContent = {
                 [[{ text: 'Campana LED UFO NF6 200W', to: { products: [16068999] } }], ['22.000 lm'], ['110 lm/W']],
               ],
             },
+            { type: 'products', products: [4122737, 33610052, 16068999] },
             {
               type: 'p',
               content: [
@@ -44,6 +46,7 @@ const guide: GuideContent = {
                 ', de 22.500 lm, da un poco más de luz que la NF6 de 200 W, con 50 W menos.',
               ],
             },
+            { type: 'products', products: [4122715] },
             {
               type: 'p',
               content: [
@@ -122,6 +125,7 @@ const guide: GuideContent = {
                 ],
               ],
             },
+            { type: 'figure', figure: 'malla-medicion', alt: 'Grilla de 4 × 4, con un punto de medición en el centro de cada cuadro.', caption: 'Ejemplo con k = 2: (2 + 2)² = 16 puntos.' },
             {
               type: 'p',
               content: [
@@ -153,7 +157,7 @@ const guide: GuideContent = {
             'El método de los lúmenes, que explica el manual de la Universitat Politècnica de Catalunya (UPC), calcula la iluminancia media en servicio de un local con alumbrado general. Es práctico cuando no se necesita mucha precisión:',
           ],
         },
-        { type: 'p', content: ['N = (E × A) ÷ (Φ × CU × FM), redondeado hacia arriba.'] },
+        { type: 'callout', tone: 'dato', content: ['N = (E × A) ÷ (Φ × CU × FM), redondeado hacia arriba.'] },
         {
           type: 'list',
           items: [
@@ -193,6 +197,7 @@ const guide: GuideContent = {
                 ['Separación máxima entre campanas, con la regla general: 1,5 × 7,2 = 10,8 m, y la mitad hasta los muros.'],
               ],
             },
+            { type: 'figure', figure: 'bodega-corte', alt: 'Campanas a 8 m, plano de medición a 0,80 m y h = 7,2 m; separación máxima aproximada de 10,8 m.', caption: 'Alturas y separación máxima del ejemplo de la bodega.' },
             { type: 'p', content: ['Cálculo:'] },
             {
               type: 'list',
@@ -234,7 +239,8 @@ const guide: GuideContent = {
                 ['Con la misma potencia por campana, los lúmenes cambian la cantidad de campanas y la potencia total.'],
               ],
             },
-            { type: 'p', content: ['Recuerda: es una aproximación, no el proyecto de tu bodega.'] },
+            { type: 'figure', figure: 'bodega-planta', alt: 'Bodega de 30 × 20 m: 2 filas de 3 campanas NF3, a 10 m entre sí y a 5 m de los muros.', caption: 'Distribución del ejemplo con NF3 en una bodega limpia.' },
+            { type: 'callout', tone: 'importante', content: ['Recuerda: es una aproximación, no el proyecto de tu bodega.'] },
           ],
         },
         {
@@ -308,6 +314,7 @@ const guide: GuideContent = {
             [{ text: 'Canoa LED hermética 2x18W', to: { products: [2506690] } }, ': IP65 e IK07, para dos tubos LED T8 de 120 cm.'],
           ],
         },
+        { type: 'products', products: [4122737, 24043822, 2506428, 2506690] },
         {
           type: 'p',
           content: [
@@ -390,7 +397,8 @@ const guide: GuideContent = {
           ],
         },
         {
-          type: 'p',
+          type: 'callout',
+          tone: 'consejo',
           content: [
             'El estudio lumínico de eLIGHTS modela el recinto en DIALux con los archivos fotométricos (IES) de las luminarias propuestas y entrega los lux punto por punto, la iluminancia media y la uniformidad, y los compara con lo que pide el proyecto.',
           ],
