@@ -50,6 +50,17 @@ function hydrate({ ui, container }: ReturnType<typeof staticHtml>) {
 }
 const live = () => carousel().querySelector('[aria-live]')!;
 const current = (i: number) => expect(point(i)).toHaveAttribute('aria-current', 'true');
+// jsdom 20 no tiene PointerEvent: un MouseEvent con pointerType basta para React.
+function pointer(type: 'pointerover' | 'pointerout' | 'pointermove', target: Element, pointerType = 'mouse', relatedTarget: Element | null = document.body) {
+  const event = new MouseEvent(type, { bubbles: true, relatedTarget });
+  Object.defineProperty(event, 'pointerType', { value: pointerType });
+  act(() => { target.dispatchEvent(event); });
+}
+const setDesktopQuery = (matches: boolean) => act(() => {
+  const query = queries.get(desktopQuery)!;
+  query.matches = matches;
+  query.listeners.forEach(fn => fn());
+});
 
 beforeEach(() => {
   vi.useFakeTimers();
@@ -84,13 +95,32 @@ describe('Banners de portada', () => {
 
   it('pausa temporalmente con el mouse y empieza un intervalo completo al salir', () => {
     mount();
-    fireEvent.mouseEnter(carousel());
+    pointer('pointerover', carousel());
     tick(16000);
     current(1);
     expect(live()).toHaveAttribute('aria-live', 'polite');
-    fireEvent.mouseLeave(carousel());
+    pointer('pointerout', carousel());
     tick();
     current(2);
+  });
+
+  it('un toque no pausa como el mouse, y mover el mouse adentro pausa aunque no se viera entrar', () => {
+    mount();
+    pointer('pointerover', carousel(), 'touch');
+    tick();
+    current(2);
+    // El puntero ya estaba adentro al hidratar: no hubo entrada, solo movimiento interno.
+    pointer('pointermove', screen.getByRole('button', { name: 'Banner siguiente' }));
+    tick(16000);
+    current(2);
+  });
+
+  it('en escritorio un toque (portátil táctil) no detiene la rotación', () => {
+    mount();
+    fireEvent.touchStart(live());
+    tick();
+    current(2);
+    expect(screen.getByRole('button', { name: 'Pausar banners' })).toBeEnabled();
   });
 
   it('pausa mientras la pestaña está oculta', () => {
@@ -183,6 +213,44 @@ describe('Banners de portada', () => {
     current(1);
     expect(link.closest('[aria-roledescription="diapositiva"]')).not.toHaveAttribute('inert');
     expect(pause).toHaveAccessibleName('Reanudar banners');
+  });
+
+  it('entrar con Tab (primero al botón de pausa) pausa en el control siguiente', () => {
+    mount();
+    const pause = screen.getByRole('button', { name: 'Pausar banners' });
+    const previous = screen.getByRole('button', { name: 'Banner anterior' });
+    fireEvent.focus(pause, { relatedTarget: null });
+    expect(pause).toHaveAccessibleName('Pausar banners');
+    fireEvent.focus(previous, { relatedTarget: pause });
+    fireEvent.blur(previous, { relatedTarget: document.body });
+    tick(16000);
+    current(1);
+    expect(live()).toHaveAttribute('aria-live', 'polite');
+  });
+
+  it('tras «Reanudar», pasar con Tab a las flechas no vuelve a pausar', () => {
+    mount();
+    const pause = screen.getByRole('button', { name: 'Pausar banners' });
+    fireEvent.focus(pause, { relatedTarget: null });
+    fireEvent.click(pause);
+    fireEvent.click(pause);
+    fireEvent.focus(screen.getByRole('button', { name: 'Banner anterior' }), { relatedTarget: pause });
+    tick();
+    current(2);
+  });
+
+  it('al pasar de teléfono a escritorio la lámina con el foco queda activa, no inert', () => {
+    media(false);
+    mount();
+    const slides = carousel().querySelectorAll('[aria-roledescription="diapositiva"]');
+    const link = slides[3].querySelector('a')!;
+    act(() => link.focus());
+    setDesktopQuery(true);
+    current(4);
+    expect(slides[3]).not.toHaveAttribute('inert');
+    expect(link).toHaveFocus();
+    tick(16000);
+    current(4);
   });
 
   it('el foco en el botón de pausa antes de hidratar no pausa: lo decide su clic', () => {

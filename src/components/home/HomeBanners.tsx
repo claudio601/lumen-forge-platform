@@ -34,6 +34,8 @@ export default function HomeBanners({ heroImageRef, firstSlide, heading }: {
   const rootRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
   const pauseRef = useRef<HTMLButtonElement>(null);
+  // El foco entró desde fuera directo al botón de pausa (la primera parada de Tab) y no se pulsó.
+  const enteredOnPause = useRef(false);
   const wasDesktop = useRef(false);
   const [active, setActive] = useState(0);
   const [desktop, setDesktop] = useState(false);
@@ -50,7 +52,18 @@ export default function HomeBanners({ heroImageRef, firstSlide, heading }: {
   useEffect(() => {
     const screen = window.matchMedia(DESKTOP_QUERY);
     const motion = window.matchMedia(MOTION_QUERY);
-    const updateScreen = () => setDesktop(screen.matches);
+    const updateScreen = () => {
+      // Al pasar a escritorio, la lámina con el foco pasa a ser la activa (y se pausa) en el mismo
+      // render: si no, quedaría inert con el foco adentro y el foco caería a <body>.
+      const track = trackRef.current;
+      const slide = screen.matches && track ? (document.activeElement as Element | null)?.closest('.home-banner-slide') : null;
+      const index = slide && track ? Array.from(track.children).indexOf(slide) : -1;
+      if (index >= 0) {
+        setActive(index);
+        setUserPaused(true);
+      }
+      setDesktop(screen.matches);
+    };
     const updateMotion = () => {
       setReducedMotion(motion.matches);
       if (motion.matches) setUserPaused(true);
@@ -63,7 +76,12 @@ export default function HomeBanners({ heroImageRef, firstSlide, heading }: {
     const track = trackRef.current;
     if (!screen.matches && track && track.scrollLeft > 0) setActive(slideAtScroll(track));
     const focused = document.activeElement;
+    enteredOnPause.current = focused === pauseRef.current;
     if (focused !== pauseRef.current && rootRef.current?.contains(focused)) setUserPaused(true);
+    // El puntero ya estaba sobre el hero antes de hidratar: su entrada no llegó a React.
+    try {
+      if (rootRef.current?.matches(':hover')) setHovered(true);
+    } catch { /* navegador sin :hover en matches */ }
     screen.addEventListener('change', updateScreen);
     motion.addEventListener('change', updateMotion);
     document.addEventListener('visibilitychange', updateVisibility);
@@ -122,16 +140,24 @@ export default function HomeBanners({ heroImageRef, firstSlide, heading }: {
       aria-roledescription="carrusel"
       aria-label="Destacados"
       className="home-banners"
-      onMouseEnter={() => setHovered(true)}
-      onMouseLeave={() => setHovered(false)}
+      // Solo el mouse pausa al pasar por encima: un toque en un portátil táctil genera un
+      // mouseover de compatibilidad sin mouseleave, y la pausa quedaría pegada.
+      onPointerEnter={event => { if (event.pointerType === 'mouse') setHovered(true); }}
+      onPointerMove={event => { if (event.pointerType === 'mouse' && !hovered) setHovered(true); }}
+      onPointerLeave={event => { if (event.pointerType === 'mouse') setHovered(false); }}
       onFocusCapture={event => {
         // Pausa al enfocar algo de una lámina (así la lámina con el foco nunca pasa a inert y el foco
         // no cae a <body>, aunque antes se haya pulsado «Reanudar») y al entrar desde fuera. El botón
         // de pausa no pausa al recibir el foco: con lector de pantalla o control por voz el foco y el
-        // clic llegan juntos, y el clic desharía la pausa.
-        if ((event.target as Node) === pauseRef.current) return;
-        if (!event.currentTarget.contains(event.relatedTarget as Node | null) ||
-          trackRef.current?.contains(event.target as Node)) setUserPaused(true);
+        // clic llegan juntos, y el clic desharía la pausa. Si se entró con Tab a ese botón y se sigue
+        // sin pulsarlo, pausa en el control siguiente.
+        const fromOutside = !event.currentTarget.contains(event.relatedTarget as Node | null);
+        if ((event.target as Node) === pauseRef.current) {
+          enteredOnPause.current = fromOutside;
+          return;
+        }
+        if (fromOutside || enteredOnPause.current || trackRef.current?.contains(event.target as Node)) setUserPaused(true);
+        enteredOnPause.current = false;
       }}
     >
       {/* La primera lámina, con el h1, queda aria-hidden mientras se ve otra: el lector de
@@ -147,7 +173,10 @@ export default function HomeBanners({ heroImageRef, firstSlide, heading }: {
           className={`${controlClass} hidden px-3 text-xs [@media(min-width:1024px)_and_(hover:hover)_and_(pointer:fine)]:inline-flex`}
           aria-label={userPaused || reducedMotion || manualStopped || !HOME_BANNERS_ROTATE ? 'Reanudar banners' : 'Pausar banners'}
           disabled={manualStopped || reducedMotion || !HOME_BANNERS_ROTATE}
-          onClick={() => setUserPaused(paused => !paused)}
+          onClick={() => {
+            enteredOnPause.current = false;
+            setUserPaused(paused => !paused);
+          }}
         >
           {userPaused || reducedMotion || manualStopped || !HOME_BANNERS_ROTATE ? 'Reanudar banners' : 'Pausar banners'}
         </button>
@@ -169,7 +198,8 @@ export default function HomeBanners({ heroImageRef, firstSlide, heading }: {
         aria-live={desktop && !rotating ? 'polite' : 'off'}
         aria-atomic="false"
         className="home-banner-track"
-        onTouchStart={() => setManualStopped(true)}
+        // En escritorio el track no se desliza: un toque (portátil táctil) no es navegación.
+        onTouchStart={() => { if (!desktop) setManualStopped(true); }}
         onScroll={event => {
           if (desktop) return;
           // Solo un desplazamiento a otra lámina es del visitante: el del paso de escritorio a
