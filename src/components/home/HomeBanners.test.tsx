@@ -51,7 +51,7 @@ function hydrate({ ui, container }: ReturnType<typeof staticHtml>) {
 const live = () => carousel().querySelector('[aria-live]')!;
 const current = (i: number) => expect(point(i)).toHaveAttribute('aria-current', 'true');
 // jsdom 20 no tiene PointerEvent: un MouseEvent con pointerType basta para React.
-function pointer(type: 'pointerover' | 'pointerout' | 'pointermove', target: Element, pointerType = 'mouse', relatedTarget: Element | null = document.body) {
+function pointer(type: 'pointerover' | 'pointerout' | 'pointermove' | 'pointerdown' | 'pointerup', target: Element, pointerType = 'mouse', relatedTarget: Element | null = document.body) {
   const event = new MouseEvent(type, { bubbles: true, relatedTarget });
   Object.defineProperty(event, 'pointerType', { value: pointerType });
   act(() => { target.dispatchEvent(event); });
@@ -115,9 +115,13 @@ describe('Banners de portada', () => {
     current(2);
   });
 
-  it('en escritorio un toque (portátil táctil) no detiene la rotación', () => {
+  it('en escritorio un toque (portátil táctil) no detiene la rotación, pero no rota con el dedo apoyado', () => {
     mount();
+    pointer('pointerdown', live(), 'touch');
     fireEvent.touchStart(live());
+    tick(16000);
+    current(1);
+    pointer('pointerup', live(), 'touch');
     tick();
     current(2);
     expect(screen.getByRole('button', { name: 'Pausar banners' })).toBeEnabled();

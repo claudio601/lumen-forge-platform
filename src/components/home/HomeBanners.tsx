@@ -43,11 +43,12 @@ export default function HomeBanners({ heroImageRef, firstSlide, heading }: {
   const [userPaused, setUserPaused] = useState(false);
   const [manualStopped, setManualStopped] = useState(false);
   const [hovered, setHovered] = useState(false);
+  const [touching, setTouching] = useState(false);
   const [visible, setVisible] = useState(true);
   const [onScreen, setOnScreen] = useState(true);
   const [imagesReady, setImagesReady] = useState(false);
   const rotating = HOME_BANNERS_ROTATE && desktop && !reducedMotion && !userPaused &&
-    !manualStopped && !hovered && visible && onScreen;
+    !manualStopped && !hovered && !touching && visible && onScreen;
 
   useEffect(() => {
     const screen = window.matchMedia(DESKTOP_QUERY);
@@ -145,6 +146,10 @@ export default function HomeBanners({ heroImageRef, firstSlide, heading }: {
       onPointerEnter={event => { if (event.pointerType === 'mouse') setHovered(true); }}
       onPointerMove={event => { if (event.pointerType === 'mouse' && !hovered) setHovered(true); }}
       onPointerLeave={event => { if (event.pointerType === 'mouse') setHovered(false); }}
+      // Con el dedo apoyado (portátil táctil en escritorio) no rota: el clic cae en la lámina tocada.
+      onPointerDown={event => { if (event.pointerType === 'touch') setTouching(true); }}
+      onPointerUp={event => { if (event.pointerType === 'touch') setTouching(false); }}
+      onPointerCancel={event => { if (event.pointerType === 'touch') setTouching(false); }}
       onFocusCapture={event => {
         // Pausa al enfocar algo de una lámina (así la lámina con el foco nunca pasa a inert y el foco
         // no cae a <body>, aunque antes se haya pulsado «Reanudar») y al entrar desde fuera. El botón
