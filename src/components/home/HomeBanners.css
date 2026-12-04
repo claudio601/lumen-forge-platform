@@ -1,4 +1,7 @@
 /* CSS decide la distribución antes de hidratar. JS solo controla rotación y ARIA. */
+/* Altos mínimos, no fijos: con el texto agrandado (zoom del texto, 200 %) la lámina crece y no
+   recorta el título ni el botón. El bloque de contenido lleva el mismo mínimo porque h-full no
+   se resuelve contra un min-height y se perdería el centrado vertical. */
 .home-banners { display: flex; flex-direction: column; }
 .home-banner-controls { order: 2; }
 .home-banner-track {
@@ -12,18 +15,24 @@
   position: relative;
   isolation: isolate;
   flex: 0 0 100%;
-  height: 720px;
+  min-height: 720px;
   scroll-snap-align: start;
   scroll-snap-stop: always;
   overflow: hidden;
   background: #0b0d20;
 }
 .home-banner-image { background: #0b0d20; }
-.home-banner-content { align-items: flex-start; padding-top: 310px; padding-bottom: 32px; }
+/* En el teléfono el texto empieza donde la foto ya se fundió con el azul: con 310 px fijos, desde
+   390 px de ancho el título quedaba sobre la foto (contraste de 2,2:1 en la antiexplosiva). La foto
+   (520×936) se dibuja a min(ancho/520, 720/936) y su fundido termina en el 54 % de su alto. */
+.home-banner-content { align-items: flex-start; padding-top: min(87vw, 350px); padding-bottom: 32px; min-height: 720px; }
 /* La portada conserva su foto y composición; los nuevos sujetos van arriba en móvil. */
-.home-cover-content { max-width: 36rem; }
+.home-cover-content { max-width: 36rem; min-height: 720px; }
+@media (max-width: 767px) {
+  /* La foto conserva el alto de diseño aunque la lámina crezca, para que el texto no la pise. */
+  .home-banner-slide > .home-banner-image { bottom: auto; height: 720px; }
+}
 @media (min-width: 768px) {
-  .home-banner-slide { height: 720px; }
   .home-banner-content { align-items: center; padding-top: 48px; padding-bottom: 48px; }
   .home-banner-content > div { max-width: 48%; }
 }
@@ -32,11 +41,12 @@
   .home-banner-slide {
     grid-area: 1 / 1;
     width: 100%;
-    height: clamp(680px, 46.8vw, 820px);
+    min-height: clamp(680px, 46.8vw, 820px);
     visibility: hidden;
     opacity: 0;
     transition: opacity .5s, visibility .5s;
   }
+  .home-banner-content, .home-cover-content { min-height: clamp(680px, 46.8vw, 820px); }
   .home-banner-slide.is-active { visibility: visible; opacity: 1; }
   .home-banner-content > div { max-width: 36rem; }
 }

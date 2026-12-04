@@ -18,12 +18,14 @@ export const HERO_MOBILE_MEDIA = '(max-width: 767px)';
 export const HERO_SRCSET = `${hero1280} 1280w, ${hero2000} 2000w`;
 // El alto reservado del hero exige unos 1.550 px de foto horizontal en tabletas y escritorio chico.
 export const HERO_SIZES = '(max-width: 1279px) 1550px, 100vw';
+// El h1 de la página: la segunda parte va con el degradado de la marca.
+const HERO_TITLE = ['Iluminación LED profesional para', 'proyectos, empresas y hogar'] as const;
 
 const HeroSection = () => {
   const heroImageRef = useRef<HTMLImageElement>(null);
   return (
   <section className="relative overflow-hidden bg-slate-950">
-    <HomeBanners heroImageRef={heroImageRef} firstSlide={<>
+    <HomeBanners heroImageRef={heroImageRef} heading={HERO_TITLE.join(' ')} firstSlide={<>
       <picture>
         <source media={HERO_MOBILE_MEDIA} srcSet={heroMovil} width={520} height={936} />
         <img
@@ -59,9 +61,9 @@ const HeroSection = () => {
             </div>
 
             <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold leading-tight mb-5 text-white">
-              Iluminación LED profesional para{' '}
+              {HERO_TITLE[0]}{' '}
               <span className="text-gradient-primary">
-                proyectos, empresas y hogar
+                {HERO_TITLE[1]}
               </span>
             </h1>
 

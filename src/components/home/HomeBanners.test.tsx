@@ -1,6 +1,7 @@
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { MemoryRouter } from 'react-router-dom';
+import { renderToString } from 'react-dom/server';
 import { BANNER_INTERVAL_MS, HOME_BANNERS } from '@/config/homeBanners';
 import HeroSection from './HeroSection';
 
@@ -30,6 +31,22 @@ const carousel = () => screen.getByRole('region', { name: 'Destacados' });
 const next = () => screen.getByRole('button', { name: 'Banner siguiente' });
 const point = (i: number) => screen.getByRole('button', { name: `Ir al banner ${i} de 6` });
 const tick = (ms = BANNER_INTERVAL_MS) => act(() => vi.advanceTimersByTime(ms));
+// HTML del servidor en un contenedor, para hidratarlo después (como la página prerenderizada).
+function staticHtml() {
+  const ui = <MemoryRouter><HeroSection /></MemoryRouter>;
+  const silence = vi.spyOn(console, 'error').mockImplementation(() => {}); // useLayoutEffect de react-router en jsdom
+  const container = document.createElement('div');
+  container.innerHTML = renderToString(ui);
+  silence.mockRestore();
+  document.body.appendChild(container);
+  return { ui, container };
+}
+function hydrate({ ui, container }: ReturnType<typeof staticHtml>) {
+  const errors = vi.spyOn(console, 'error');
+  render(ui, { container, hydrate: true });
+  expect(errors).not.toHaveBeenCalled(); // sin diferencias de hidratación
+  errors.mockRestore();
+}
 const live = () => carousel().querySelector('[aria-live]')!;
 const current = (i: number) => expect(point(i)).toHaveAttribute('aria-current', 'true');
 
@@ -140,10 +157,59 @@ describe('Banners de portada', () => {
     const pause = screen.getByRole('button', { name: 'Pausar banners' });
     fireEvent.pointerDown(pause);
     fireEvent.focus(pause, { relatedTarget: null });
-    fireEvent.click(pause);
+    fireEvent.click(pause, { detail: 1 }); // un clic real del mouse
     tick();
     current(1);
     expect(pause).toHaveAccessibleName('Reanudar banners');
+  });
+
+  it('con teclado ignora la intención de un clic que no terminó', () => {
+    mount();
+    const pause = screen.getByRole('button', { name: 'Pausar banners' });
+    fireEvent.pointerDown(pause); // se apretó y se soltó fuera: no hubo click
+    fireEvent.focus(pause, { relatedTarget: null }); // el foco pausa
+    fireEvent.click(pause); // Enter: detail 0
+    tick();
+    current(2);
+    expect(pause).toHaveAccessibleName('Pausar banners');
+  });
+
+  it('el foco en una lámina la pausa aunque antes se reanudara: nunca queda inert', () => {
+    mount();
+    const pause = screen.getByRole('button', { name: 'Pausar banners' });
+    fireEvent.focus(pause, { relatedTarget: null });
+    fireEvent.click(screen.getByRole('button', { name: 'Reanudar banners' }));
+    const link = screen.getByRole('link', { name: /Explorar catálogo/ });
+    fireEvent.focus(link, { relatedTarget: pause });
+    tick(24000);
+    current(1);
+    expect(link.closest('[aria-roledescription="diapositiva"]')).not.toHaveAttribute('inert');
+    expect(pause).toHaveAccessibleName('Reanudar banners');
+  });
+
+  it('pausa si el foco ya estaba en el carrusel al hidratar', () => {
+    // HTML estático con el foco en un enlace de la portada antes de que React hidrate: no hay
+    // evento de foco que React vea, así que lo revisa el efecto inicial.
+    const page = staticHtml();
+    (page.container.querySelector('a[href="/catalogo"]') as HTMLElement).focus();
+    hydrate(page);
+    tick(24000);
+    current(1);
+    expect(screen.getByRole('button', { name: 'Reanudar banners' })).toBeEnabled();
+  });
+
+  it('en escritorio la página conserva un h1 expuesto mientras se ve otra lámina', () => {
+    mount();
+    const h1 = () => screen.getAllByRole('heading', { level: 1 });
+    expect(h1()).toHaveLength(1);
+    tick();
+    current(2);
+    expect(h1()).toHaveLength(1);
+    expect(h1()[0]).toHaveTextContent('Iluminación LED profesional para proyectos, empresas y hogar');
+    expect(h1()[0]).toHaveClass('sr-only');
+    fireEvent.click(point(1));
+    expect(h1()).toHaveLength(1);
+    expect(h1()[0]).not.toHaveClass('sr-only');
   });
 
   it.each(['flecha', 'punto'])('detiene la rotación para la visita al usar %s', kind => {
@@ -191,9 +257,13 @@ describe('Banners de portada', () => {
     vi.unstubAllGlobals(); // matchMedia por defecto del setup: todas las consultas falsas.
     vi.stubGlobal('IntersectionObserver', undefined);
     mount();
+    expect(live()).toHaveAttribute('aria-live', 'off');
     tick(24000);
     current(1);
     expect(screen.getAllByRole('group')).toHaveLength(6);
+    // Las fotos entran después de hidratar a una región que no anuncia: el lector no lee sus alt.
+    for (const banner of HOME_BANNERS) expect(screen.getByAltText(banner.imageAlt)).toBeInTheDocument();
+    expect(live()).toHaveAttribute('aria-live', 'off');
     const track = live() as HTMLElement;
     Array.from(track.children).forEach((slide, i) => Object.defineProperty(slide, 'offsetLeft', { value: i * 300 }));
     fireEvent.scroll(track, { target: { scrollLeft: 600 } });
@@ -202,6 +272,42 @@ describe('Banners de portada', () => {
     track.scrollTo = scrollTo;
     fireEvent.click(point(4));
     expect(scrollTo).toHaveBeenCalledWith({ left: 900, behavior: 'auto' });
+  });
+
+  it('en teléfono toma la lámina que el visitante deslizó antes de hidratar', () => {
+    vi.unstubAllGlobals();
+    vi.stubGlobal('IntersectionObserver', undefined);
+    const page = staticHtml();
+    const track = page.container.querySelector('.home-banner-track') as HTMLElement;
+    Array.from(track.children).forEach((slide, i) => Object.defineProperty(slide, 'offsetLeft', { value: i * 300 }));
+    Object.defineProperty(track, 'scrollLeft', { value: 600, configurable: true });
+    hydrate(page);
+    current(3);
+  });
+
+  it('al pasar de escritorio a teléfono el track muestra la lámina activa', () => {
+    mount();
+    fireEvent.click(point(4));
+    const track = live() as HTMLElement;
+    Array.from(track.children).forEach((slide, i) => Object.defineProperty(slide, 'offsetLeft', { value: i * 300 }));
+    const scrollTo = vi.fn();
+    track.scrollTo = scrollTo;
+    act(() => {
+      const query = queries.get(desktopQuery)!;
+      query.matches = false;
+      query.listeners.forEach(fn => fn());
+    });
+    expect(scrollTo).toHaveBeenCalledWith({ left: 900, behavior: 'auto' });
+    current(4);
+  });
+
+  it('en escritorio chico pide la foto al ancho con que se dibuja (1453 px), no al de la pantalla', () => {
+    vi.spyOn(HTMLImageElement.prototype, 'complete', 'get').mockReturnValue(true);
+    mount();
+    const img = screen.getByAltText(HOME_BANNERS[0].imageAlt);
+    expect(img.getAttribute('sizes')).toBe('(min-width: 1024px) and (max-width: 1452px) and (hover: hover) and (pointer: fine) 1453px, 100vw');
+    // 680 px de alto mínimo × 2000/936 de la foto.
+    expect(Math.ceil(680 * 2000 / 936)).toBe(1453);
   });
 
   it('las ocultas tienen aria-hidden y un atributo inert real, que retira sus enlaces del Tab', () => {

@@ -7,16 +7,20 @@ import { retiredIn } from '@/test/retired';
 import { isSyncBot } from '@/test/syncBot';
 import { prerenderedRoutes, STATIC_ROUTES, indexableGuideRoutes } from '@/lib/seo/routes';
 import { HOME_BANNERS, BANNER_INTERVAL_MS, HOME_BANNERS_ROTATE } from './homeBanners';
-import { products } from '@/data/products';
+import { products, type Product } from '@/data/products';
+import { productDescriptions } from '@/data/catalog/descriptions.generated';
+import { editorialOverlay } from '@/data/catalog/overlay/editorial';
 
 const words = (text: string) => text.trim().split(/\s+/).length;
 const unapproved = (text: string): string | null => {
   // Quita solo cada coincidencia aprobada. Una segunda infracción sigue fallando.
-  let remaining = text;
+  let remaining = text.replace(/\s+/g, ' ');
   let violation = findRuleBreaking(remaining);
   while (violation) {
     if (!KNOWN_PHRASES.some(k => k.routes.includes('/') && k.phrase.test(violation!))) return violation;
-    remaining = remaining.replace(violation, '');
+    const next = remaining.replace(violation, '');
+    if (next === remaining) return violation; // nunca un ciclo sin avance
+    remaining = next;
     violation = findRuleBreaking(remaining);
   }
   return null;
@@ -86,11 +90,48 @@ it('conserva palabra por palabra los mensajes aprobados por el dueño (04-12-202
   ]);
 });
 
-it('cada lámina de producto lleva a la ficha vigente de su jumpseller_id y sus cifras están en Jumpseller', () => {
+it('cada lámina de producto lleva a la ficha vigente de su jumpseller_id', () => {
   for (const banner of HOME_BANNERS.filter(b => b.cta.to.startsWith('/producto/'))) {
     const product = products.find(p => p.jumpseller_id === banner.jumpseller_id);
     if (!product && isSyncBot) { console.warn(`Banner ${banner.id}: ${banner.jumpseller_id} no está publicado`); continue; }
     expect(product, banner.id).toBeDefined();
     expect(`/producto/${product!.id}`, banner.id).toBe(banner.cta.to);
+  }
+});
+
+// Productos de los que sale cada cifra de una lámina: el de su jumpseller_id o, en la de
+// categoría, la línea que nombra.
+const sourcesOf = (banner: (typeof HOME_BANNERS)[number]): Product[] => banner.jumpseller_id
+  ? products.filter(p => p.jumpseller_id === banner.jumpseller_id)
+  : banner.id === 'alumbrado-publico'
+    ? products.filter(p => p.categories.includes('alumbrado-publico') && /BESTLED/i.test(p.name))
+    : [];
+const flat = (text: string) => text.toLowerCase().replace(/\s+/g, ' ');
+const factsOf = (product: Product) => flat([
+  product.name,
+  `${product.watts}W`,
+  ...product.kelvins.map(k => `${k}K`),
+  ...(product.variants ?? []).flatMap(v => Object.values(v.options ?? {})),
+  ...(['electricos', 'construccion', 'componentes'] as const).flatMap(group =>
+    (productDescriptions[product.jumpseller_id]?.[group] ?? []).map(r => `${r.label} ${r.value}`)),
+  JSON.stringify(editorialOverlay[product.jumpseller_id] ?? {}),
+].join(' | '));
+// Potencias, flujos, temperaturas de color, IP, IK y zonas Ex del texto de la lámina.
+const FIGURE = /\b\d{1,3}(?:\.\d{3})*\s?(?:W|lm|K)\b|\bIP\d\d\b|\bIK\d\d\b|\bZona \d\b/gi;
+
+it.skipIf(isSyncBot)('cada cifra de una lámina de producto está en los datos de Jumpseller de ese producto', () => {
+  for (const banner of HOME_BANNERS.filter(b => b.id !== 'estudio-dialux')) {
+    const sources = sourcesOf(banner);
+    const figures = [...banner.text.matchAll(FIGURE)].map(m => flat(m[0]));
+    if (!figures.length) continue;
+    expect(sources.length, `${banner.id}: sin productos de origen`).toBeGreaterThan(0);
+    const facts = sources.map(factsOf).join(' | ');
+    for (const figure of figures) expect(facts, `${banner.id}: ${figure}`).toContain(figure);
+    // Un rango «de 40 a 250W» es exactamente el de la línea.
+    const range = banner.text.match(/de (\d+) a (\d+)W/);
+    if (range) {
+      const watts = sources.map(p => p.watts);
+      expect([Math.min(...watts), Math.max(...watts)], banner.id).toEqual([Number(range[1]), Number(range[2])]);
+    }
   }
 });

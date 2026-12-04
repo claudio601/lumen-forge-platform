@@ -7,12 +7,34 @@ import { BANNER_INTERVAL_MS, HOME_BANNERS, HOME_BANNERS_ROTATE } from '@/config/
 const DESKTOP_QUERY = '(min-width: 1024px) and (hover: hover) and (pointer: fine)';
 const MOTION_QUERY = '(prefers-reduced-motion: reduce)';
 const SLIDE_COUNT = HOME_BANNERS.length + 1;
-const controlClass = 'inline-flex min-h-8 min-w-8 items-center justify-center rounded-full border border-white/30 text-white hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary';
+// En escritorio la foto cubre la lámina, de alto clamp(680px, 46.8vw, 820px) (HomeBanners.css): hasta
+// 1452 px de ancho se dibuja a 680 × 2000/936 = 1453 px, más ancha que la pantalla.
+const BANNER_SIZES = '(min-width: 1024px) and (max-width: 1452px) and (hover: hover) and (pointer: fine) 1453px, 100vw';
+// Blanco, no el morado de la marca: sobre el fondo oscuro el morado no llega a 3:1.
+const controlClass = 'inline-flex min-h-8 min-w-8 items-center justify-center rounded-full border border-white/30 text-white hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white';
 
-export default function HomeBanners({ heroImageRef, firstSlide }: { heroImageRef: RefObject<HTMLImageElement>; firstSlide: ReactNode }) {
+/** Lámina más cercana al desplazamiento del track (teléfono y tableta). */
+function slideAtScroll(track: HTMLElement) {
+  const first = track.children[0] as HTMLElement;
+  const distance = (i: number) => Math.abs((track.children[i] as HTMLElement).offsetLeft - first.offsetLeft - track.scrollLeft);
+  return Array.from(track.children).reduce((best, _, i) => distance(i) < distance(best) ? i : best, 0);
+}
+
+function scrollToSlide(track: HTMLElement | null, index: number) {
+  const slide = track?.children[index] as HTMLElement | undefined;
+  if (track && slide) track.scrollTo({ left: slide.offsetLeft - (track.children[0] as HTMLElement).offsetLeft, behavior: 'auto' });
+}
+
+export default function HomeBanners({ heroImageRef, firstSlide, heading }: {
+  heroImageRef: RefObject<HTMLImageElement>;
+  firstSlide: ReactNode;
+  /** Texto del h1 de la portada (está en la primera lámina). */
+  heading: string;
+}) {
   const rootRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
   const pauseIntent = useRef<boolean | null>(null);
+  const wasDesktop = useRef(false);
   const [active, setActive] = useState(0);
   const [desktop, setDesktop] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(false);
@@ -37,6 +59,10 @@ export default function HomeBanners({ heroImageRef, firstSlide }: { heroImageRef
     updateScreen();
     updateMotion();
     updateVisibility();
+    // Lo que el visitante hizo antes de hidratar: deslizar el track o enfocar un enlace.
+    const track = trackRef.current;
+    if (!screen.matches && track && track.scrollLeft > 0) setActive(slideAtScroll(track));
+    if (rootRef.current?.contains(document.activeElement)) setUserPaused(true);
     screen.addEventListener('change', updateScreen);
     motion.addEventListener('change', updateMotion);
     document.addEventListener('visibilitychange', updateVisibility);
@@ -64,7 +90,7 @@ export default function HomeBanners({ heroImageRef, firstSlide }: { heroImageRef
 
   useEffect(() => {
     if (typeof IntersectionObserver === 'undefined') return;
-    const observer = new IntersectionObserver(([entry]) => setOnScreen(entry.isIntersecting));
+    const observer = new IntersectionObserver(entries => setOnScreen(entries[entries.length - 1].isIntersecting));
     const hero = rootRef.current?.closest('section');
     if (hero) observer.observe(hero);
     return () => observer.disconnect();
@@ -76,14 +102,16 @@ export default function HomeBanners({ heroImageRef, firstSlide }: { heroImageRef
     return () => window.clearInterval(timer);
   }, [rotating]);
 
+  // Al pasar de escritorio a teléfono (ventana que se achica), el track muestra la lámina activa.
+  useEffect(() => {
+    if (wasDesktop.current && !desktop) scrollToSlide(trackRef.current, active);
+    wasDesktop.current = desktop;
+  }, [desktop, active]);
+
   const select = (index: number) => {
     setManualStopped(true);
     setActive(index);
-    if (!desktop) {
-      const track = trackRef.current;
-      const slide = track?.children[index] as HTMLElement | undefined;
-      if (track && slide) track.scrollTo({ left: slide.offsetLeft - (track.children[0] as HTMLElement).offsetLeft, behavior: 'auto' });
-    }
+    if (!desktop) scrollToSlide(trackRef.current, index);
   };
 
   return (
@@ -96,9 +124,16 @@ export default function HomeBanners({ heroImageRef, firstSlide }: { heroImageRef
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
       onFocusCapture={event => {
-        if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setUserPaused(true);
+        // Pausa al entrar desde fuera y al enfocar algo de una lámina: así la lámina con el foco
+        // nunca pasa a inert (el foco caería a <body>), aunque antes se haya pulsado «Reanudar».
+        if (!event.currentTarget.contains(event.relatedTarget as Node | null) ||
+          trackRef.current?.contains(event.target as Node)) setUserPaused(true);
       }}
     >
+      {/* La primera lámina, con el h1, queda aria-hidden mientras se ve otra: el lector de
+          pantalla conserva el h1 de la página. Solo después de hidratar (desktop nace en false),
+          así el HTML estático tiene un único h1, visible. */}
+      {desktop && active !== 0 && <h1 className="sr-only">{heading}</h1>}
       {/* Primero en el orden de Tab; CSS lo coloca después de las láminas. */}
 
       <div className="home-banner-controls flex items-center justify-center gap-3 border-t border-white/10 bg-slate-950 px-4 py-3 text-white">
@@ -107,9 +142,11 @@ export default function HomeBanners({ heroImageRef, firstSlide }: { heroImageRef
           className={`${controlClass} hidden px-3 text-xs [@media(min-width:1024px)_and_(hover:hover)_and_(pointer:fine)]:inline-flex`}
           aria-label={userPaused || reducedMotion || manualStopped || !HOME_BANNERS_ROTATE ? 'Reanudar banners' : 'Pausar banners'}
           disabled={manualStopped || reducedMotion || !HOME_BANNERS_ROTATE}
+          // El clic con mouse enfoca el botón (y pausa) antes del click: la intención se toma al
+          // apretar. Con teclado (detail 0) se ignora una intención vieja de un clic que no terminó.
           onPointerDown={() => { pauseIntent.current = !userPaused; }}
-          onClick={() => {
-            setUserPaused(pauseIntent.current ?? !userPaused);
+          onClick={event => {
+            setUserPaused(event.detail > 0 && pauseIntent.current !== null ? pauseIntent.current : !userPaused);
             pauseIntent.current = null;
           }}
         >
@@ -119,7 +156,7 @@ export default function HomeBanners({ heroImageRef, firstSlide }: { heroImageRef
           <button type="button" aria-label="Banner anterior" className={`${controlClass} hidden [@media(min-width:1024px)_and_(hover:hover)_and_(pointer:fine)]:inline-flex`} onClick={() => select((active + SLIDE_COUNT - 1) % SLIDE_COUNT)}>‹</button>
           {Array.from({ length: SLIDE_COUNT }, (_, i) => (
             <button key={i} type="button" aria-label={`Ir al banner ${i + 1} de ${SLIDE_COUNT}`} aria-current={i === active ? 'true' : undefined} className={controlClass} onClick={() => select(i)}>
-              <span aria-hidden="true" className={`h-1.5 w-1.5 rounded-full ${i === active ? 'bg-primary' : 'bg-white/40'}`} />
+              <span aria-hidden="true" className={`h-1.5 rounded-full ${i === active ? 'w-4 bg-white' : 'w-1.5 bg-white/40'}`} />
             </button>
           ))}
           <button type="button" aria-label="Banner siguiente" className={`${controlClass} hidden [@media(min-width:1024px)_and_(hover:hover)_and_(pointer:fine)]:inline-flex`} onClick={() => select((active + 1) % SLIDE_COUNT)}>›</button>
@@ -127,19 +164,17 @@ export default function HomeBanners({ heroImageRef, firstSlide }: { heroImageRef
       </div>
       <div
         ref={trackRef}
-        aria-live={rotating ? 'off' : 'polite'}
+        // Solo en escritorio y sin rotar, donde cambiar de lámina cambia lo que se expone. En
+        // teléfono todas las láminas están expuestas: con «polite», el lector leería los alt de las
+        // fotos al insertarse después de hidratar.
+        aria-live={desktop && !rotating ? 'polite' : 'off'}
         aria-atomic="false"
         className="home-banner-track"
         onTouchStart={() => setManualStopped(true)}
         onScroll={event => {
           if (desktop) return;
           setManualStopped(true);
-          const track = event.currentTarget;
-          const first = track.children[0] as HTMLElement;
-          const index = Array.from(track.children).reduce((best, slide, i) =>
-            Math.abs((slide as HTMLElement).offsetLeft - first.offsetLeft - track.scrollLeft) <
-            Math.abs((track.children[best] as HTMLElement).offsetLeft - first.offsetLeft - track.scrollLeft) ? i : best, 0);
-          setActive(index);
+          setActive(slideAtScroll(event.currentTarget));
         }}
       >
         {[null, ...HOME_BANNERS].map((banner, i) => (
@@ -157,7 +192,7 @@ export default function HomeBanners({ heroImageRef, firstSlide }: { heroImageRef
                 {imagesReady && (
                   <picture>
                     <source media="(max-width: 767px)" srcSet={banner.imageMobile} width={520} height={936} />
-                    <img src={banner.image} srcSet={`${banner.image1280} 1280w, ${banner.image} 2000w`} sizes="100vw" alt={banner.imageAlt} width={2000} height={936} className="absolute inset-0 h-full w-full object-cover" />
+                    <img src={banner.image} srcSet={`${banner.image1280} 1280w, ${banner.image} 2000w`} sizes={BANNER_SIZES} alt={banner.imageAlt} width={2000} height={936} className="absolute inset-0 h-full w-full object-cover" />
                   </picture>
                 )}
               </div>
