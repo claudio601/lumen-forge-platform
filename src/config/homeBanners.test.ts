@@ -111,13 +111,20 @@ const factsOf = (product: Product) => flat([
   product.name,
   `${product.watts}W`,
   ...product.kelvins.map(k => `${k}K`),
-  ...(product.variants ?? []).flatMap(v => Object.values(v.options ?? {})),
+  ...[...(product.variants ?? []), ...(product.singleVariant ? [product.singleVariant] : [])]
+    .flatMap(v => v.options.map(o => `${o.name} ${o.value}`)),
   ...(['electricos', 'construccion', 'componentes'] as const).flatMap(group =>
     (productDescriptions[product.jumpseller_id]?.[group] ?? []).map(r => `${r.label} ${r.value}`)),
   JSON.stringify(editorialOverlay[product.jumpseller_id] ?? {}),
 ].join(' | '));
 // Potencias, flujos, temperaturas de color, IP, IK y zonas Ex del texto de la lámina.
-const FIGURE = /\b\d{1,3}(?:\.\d{3})*\s?(?:W|lm|K)\b|\bIP\d\d\b|\bIK\d\d\b|\bZona \d\b/gi;
+const FIGURE = /\b(?:\d{1,3}(?:\.\d{3})+|\d+)\s?(?:W|lm|K)\b|\bIP\d\d\b|\bIK\d\d\b|\bZona \d\b/gi;
+
+it('el extractor de cifras toma potencias, flujos, temperaturas de color, IP, IK y zonas', () => {
+  const figures = (text: string) => [...text.matchAll(FIGURE)].map(m => m[0]);
+  expect(figures('BESTLED de 40 a 250W, IP66 e IK08, con versiones de 2200K y 2700K.')).toEqual(['250W', 'IP66', 'IK08', '2200K', '2700K']);
+  expect(figures('300W, 44.992 lm, IP66 e IK10. Zona 2 (gas). 1600 lm')).toEqual(['300W', '44.992 lm', 'IP66', 'IK10', 'Zona 2', '1600 lm']);
+});
 
 it.skipIf(isSyncBot)('cada cifra de una lámina de producto está en los datos de Jumpseller de ese producto', () => {
   for (const banner of HOME_BANNERS.filter(b => b.id !== 'estudio-dialux')) {

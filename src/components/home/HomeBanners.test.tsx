@@ -2,6 +2,7 @@ import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { MemoryRouter } from 'react-router-dom';
 import { renderToString } from 'react-dom/server';
+import { readFileSync } from 'node:fs';
 import { BANNER_INTERVAL_MS, HOME_BANNERS } from '@/config/homeBanners';
 import HeroSection from './HeroSection';
 
@@ -141,9 +142,8 @@ describe('Banners de portada', () => {
 
   it('al entrar el foco se pausa hasta una reanudación explícita, aunque salga con Tab', () => {
     mount();
-    const pause = screen.getByRole('button', { name: 'Pausar banners' });
-    fireEvent.focus(pause, { relatedTarget: null });
-    fireEvent.blur(pause, { relatedTarget: document.body });
+    fireEvent.focus(point(1), { relatedTarget: null });
+    fireEvent.blur(point(1), { relatedTarget: document.body });
     tick(16000);
     current(1);
     expect(live()).toHaveAttribute('aria-live', 'polite');
@@ -152,23 +152,19 @@ describe('Banners de portada', () => {
     current(2);
   });
 
-  it('un clic de pausa conserva la intención aunque antes entre el foco', () => {
+  it.each([
+    ['el mouse', (button: HTMLElement) => { fireEvent.pointerDown(button); fireEvent.focus(button, { relatedTarget: null }); fireEvent.click(button, { detail: 1 }); }],
+    ['el teclado', (button: HTMLElement) => { fireEvent.focus(button, { relatedTarget: null }); fireEvent.click(button); }],
+    // Lector de pantalla en modo exploración o control por voz: foco y clic juntos, sin pointerdown.
+    ['un lector de pantalla', (button: HTMLElement) => { fireEvent.focus(button, { relatedTarget: null }); fireEvent.mouseDown(button); fireEvent.mouseUp(button); fireEvent.click(button, { detail: 1 }); }],
+  ])('«Pausar banners» pausa a la primera con %s y «Reanudar» reanuda', (_, activate) => {
     mount();
     const pause = screen.getByRole('button', { name: 'Pausar banners' });
-    fireEvent.pointerDown(pause);
-    fireEvent.focus(pause, { relatedTarget: null });
-    fireEvent.click(pause, { detail: 1 }); // un clic real del mouse
+    activate(pause);
     tick();
     current(1);
     expect(pause).toHaveAccessibleName('Reanudar banners');
-  });
-
-  it('con teclado ignora la intención de un clic que no terminó', () => {
-    mount();
-    const pause = screen.getByRole('button', { name: 'Pausar banners' });
-    fireEvent.pointerDown(pause); // se apretó y se soltó fuera: no hubo click
-    fireEvent.focus(pause, { relatedTarget: null }); // el foco pausa
-    fireEvent.click(pause); // Enter: detail 0
+    fireEvent.click(pause);
     tick();
     current(2);
     expect(pause).toHaveAccessibleName('Pausar banners');
@@ -178,13 +174,24 @@ describe('Banners de portada', () => {
     mount();
     const pause = screen.getByRole('button', { name: 'Pausar banners' });
     fireEvent.focus(pause, { relatedTarget: null });
+    fireEvent.click(pause);
     fireEvent.click(screen.getByRole('button', { name: 'Reanudar banners' }));
+    expect(pause).toHaveAccessibleName('Pausar banners');
     const link = screen.getByRole('link', { name: /Explorar catálogo/ });
     fireEvent.focus(link, { relatedTarget: pause });
     tick(24000);
     current(1);
     expect(link.closest('[aria-roledescription="diapositiva"]')).not.toHaveAttribute('inert');
     expect(pause).toHaveAccessibleName('Reanudar banners');
+  });
+
+  it('el foco en el botón de pausa antes de hidratar no pausa: lo decide su clic', () => {
+    const page = staticHtml();
+    (page.container.querySelector('.home-banners button') as HTMLElement).focus();
+    hydrate(page);
+    tick();
+    current(2);
+    expect(screen.getByRole('button', { name: 'Pausar banners' })).toHaveFocus();
   });
 
   it('pausa si el foco ya estaba en el carrusel al hidratar', () => {
@@ -301,13 +308,37 @@ describe('Banners de portada', () => {
     current(4);
   });
 
-  it('en escritorio chico pide la foto al ancho con que se dibuja (1453 px), no al de la pantalla', () => {
+  it('achicar y volver a agrandar la ventana no detiene la rotación', () => {
+    mount();
+    tick(BANNER_INTERVAL_MS * 2);
+    current(3);
+    const track = live() as HTMLElement;
+    Array.from(track.children).forEach((slide, i) => Object.defineProperty(slide, 'offsetLeft', { value: i * 300 }));
+    // Como el navegador: el desplazamiento propio también emite «scroll».
+    track.scrollTo = ((options: ScrollToOptions) => { fireEvent.scroll(track, { target: { scrollLeft: options.left } }); }) as HTMLElement['scrollTo'];
+    const setDesktop = (matches: boolean) => act(() => {
+      const query = queries.get(desktopQuery)!;
+      query.matches = matches;
+      query.listeners.forEach(fn => fn());
+    });
+    setDesktop(false);
+    current(3);
+    setDesktop(true);
+    tick();
+    current(4);
+    expect(screen.getByRole('button', { name: 'Pausar banners' })).toBeEnabled();
+  });
+
+  it('en escritorio chico pide la foto al ancho con que se dibuja, no al de la pantalla', () => {
     vi.spyOn(HTMLImageElement.prototype, 'complete', 'get').mockReturnValue(true);
     mount();
+    // Alto mínimo de la lámina en escritorio (HomeBanners.css) × 2000/936 de la foto que la cubre.
+    const css = readFileSync('src/components/home/HomeBanners.css', 'utf8');
+    const minHeight = Number(css.match(/\.home-banner-slide \{[^}]*min-height: clamp\((\d+)px/)![1]);
+    const drawn = Math.ceil(minHeight * 2000 / 936);
+    expect(drawn).toBe(1453);
     const img = screen.getByAltText(HOME_BANNERS[0].imageAlt);
-    expect(img.getAttribute('sizes')).toBe('(min-width: 1024px) and (max-width: 1452px) and (hover: hover) and (pointer: fine) 1453px, 100vw');
-    // 680 px de alto mínimo × 2000/936 de la foto.
-    expect(Math.ceil(680 * 2000 / 936)).toBe(1453);
+    expect(img.getAttribute('sizes')).toBe(`(min-width: 1024px) and (max-width: ${drawn - 1}px) and (hover: hover) and (pointer: fine) ${drawn}px, 100vw`);
   });
 
   it('las ocultas tienen aria-hidden y un atributo inert real, que retira sus enlaces del Tab', () => {

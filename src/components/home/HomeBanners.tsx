@@ -33,7 +33,7 @@ export default function HomeBanners({ heroImageRef, firstSlide, heading }: {
 }) {
   const rootRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
-  const pauseIntent = useRef<boolean | null>(null);
+  const pauseRef = useRef<HTMLButtonElement>(null);
   const wasDesktop = useRef(false);
   const [active, setActive] = useState(0);
   const [desktop, setDesktop] = useState(false);
@@ -62,7 +62,8 @@ export default function HomeBanners({ heroImageRef, firstSlide, heading }: {
     // Lo que el visitante hizo antes de hidratar: deslizar el track o enfocar un enlace.
     const track = trackRef.current;
     if (!screen.matches && track && track.scrollLeft > 0) setActive(slideAtScroll(track));
-    if (rootRef.current?.contains(document.activeElement)) setUserPaused(true);
+    const focused = document.activeElement;
+    if (focused !== pauseRef.current && rootRef.current?.contains(focused)) setUserPaused(true);
     screen.addEventListener('change', updateScreen);
     motion.addEventListener('change', updateMotion);
     document.addEventListener('visibilitychange', updateVisibility);
@@ -124,8 +125,11 @@ export default function HomeBanners({ heroImageRef, firstSlide, heading }: {
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
       onFocusCapture={event => {
-        // Pausa al entrar desde fuera y al enfocar algo de una lámina: así la lámina con el foco
-        // nunca pasa a inert (el foco caería a <body>), aunque antes se haya pulsado «Reanudar».
+        // Pausa al enfocar algo de una lámina (así la lámina con el foco nunca pasa a inert y el foco
+        // no cae a <body>, aunque antes se haya pulsado «Reanudar») y al entrar desde fuera. El botón
+        // de pausa no pausa al recibir el foco: con lector de pantalla o control por voz el foco y el
+        // clic llegan juntos, y el clic desharía la pausa.
+        if ((event.target as Node) === pauseRef.current) return;
         if (!event.currentTarget.contains(event.relatedTarget as Node | null) ||
           trackRef.current?.contains(event.target as Node)) setUserPaused(true);
       }}
@@ -138,17 +142,12 @@ export default function HomeBanners({ heroImageRef, firstSlide, heading }: {
 
       <div className="home-banner-controls flex items-center justify-center gap-3 border-t border-white/10 bg-slate-950 px-4 py-3 text-white">
         <button
+          ref={pauseRef}
           type="button"
           className={`${controlClass} hidden px-3 text-xs [@media(min-width:1024px)_and_(hover:hover)_and_(pointer:fine)]:inline-flex`}
           aria-label={userPaused || reducedMotion || manualStopped || !HOME_BANNERS_ROTATE ? 'Reanudar banners' : 'Pausar banners'}
           disabled={manualStopped || reducedMotion || !HOME_BANNERS_ROTATE}
-          // El clic con mouse enfoca el botón (y pausa) antes del click: la intención se toma al
-          // apretar. Con teclado (detail 0) se ignora una intención vieja de un clic que no terminó.
-          onPointerDown={() => { pauseIntent.current = !userPaused; }}
-          onClick={event => {
-            setUserPaused(event.detail > 0 && pauseIntent.current !== null ? pauseIntent.current : !userPaused);
-            pauseIntent.current = null;
-          }}
+          onClick={() => setUserPaused(paused => !paused)}
         >
           {userPaused || reducedMotion || manualStopped || !HOME_BANNERS_ROTATE ? 'Reanudar banners' : 'Pausar banners'}
         </button>
@@ -173,8 +172,12 @@ export default function HomeBanners({ heroImageRef, firstSlide, heading }: {
         onTouchStart={() => setManualStopped(true)}
         onScroll={event => {
           if (desktop) return;
+          // Solo un desplazamiento a otra lámina es del visitante: el del paso de escritorio a
+          // teléfono (efecto de arriba) cae justo en la activa y no detiene la rotación.
+          const index = slideAtScroll(event.currentTarget);
+          if (index === active) return;
           setManualStopped(true);
-          setActive(slideAtScroll(event.currentTarget));
+          setActive(index);
         }}
       >
         {[null, ...HOME_BANNERS].map((banner, i) => (
