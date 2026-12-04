@@ -14,6 +14,8 @@ export default defineConfig(({ mode, isSsrBuild }) => ({
   },
   plugins: [react(), mode === "development" && componentTagger()].filter(Boolean),
   build: {
+    // Las fotos del carrusel se piden después de cargar el hero, incluso las menores de 4 KB.
+    assetsInlineLimit: (file) => file.includes('/src/assets/banners/') ? false : undefined,
     // Mapa de archivos fuente → trozos de JS: scripts/prerender.ts lo usa para precargar
     // el trozo de cada página estática (y lo borra de dist/ al terminar).
     manifest: !isSsrBuild,

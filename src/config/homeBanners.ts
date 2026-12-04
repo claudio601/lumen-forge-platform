@@ -1,0 +1,86 @@
+import solar from '@/assets/banners/solar-residencial-2000.webp';
+import solar1280 from '@/assets/banners/solar-residencial-1280.webp';
+import solarMobile from '@/assets/banners/solar-residencial-movil.webp';
+import vial from '@/assets/banners/alumbrado-publico-2000.webp';
+import vial1280 from '@/assets/banners/alumbrado-publico-1280.webp';
+import vialMobile from '@/assets/banners/alumbrado-publico-movil.webp';
+import apex from '@/assets/banners/antiexplosiva-2000.webp';
+import apex1280 from '@/assets/banners/antiexplosiva-1280.webp';
+import apexMobile from '@/assets/banners/antiexplosiva-movil.webp';
+import estadio from '@/assets/banners/proyectores-estadio-2000.webp';
+import estadio1280 from '@/assets/banners/proyectores-estadio-1280.webp';
+import estadioMobile from '@/assets/banners/proyectores-estadio-movil.webp';
+import dialux from '@/assets/banners/estudio-dialux-2000.webp';
+import dialux1280 from '@/assets/banners/estudio-dialux-1280.webp';
+import dialuxMobile from '@/assets/banners/estudio-dialux-movil.webp';
+
+export const BANNER_INTERVAL_MS = 8000;
+export const HOME_BANNERS_ROTATE = true;
+
+export interface HomeBanner {
+  id: string;
+  title: string;
+  text: string;
+  cta: { label: string; to: string };
+  image: string;
+  image1280: string;
+  imageMobile: string;
+  imageAlt: string;
+  jumpseller_id?: number;
+}
+
+export const HOME_BANNERS: readonly HomeBanner[] = [
+  {
+    id: 'solar-residencial',
+    title: 'Alumbrado solar para calles y condominios',
+    text: 'Panel, batería y fotocelda en un solo equipo, sin zanjas ni tendido de cables.',
+    cta: { label: 'Ver la luminaria', to: '/producto/alumbrado-publico-led-solar-flyhawk-40-80w' },
+    image: solar,
+    image1280: solar1280,
+    imageMobile: solarMobile,
+    imageAlt: 'Luminaria LED solar blanca con panel solar sobre el poste, encendida con luz cálida en una calle residencial al atardecer, con la cordillera nevada al fondo',
+    jumpseller_id: 11521285,
+  },
+  {
+    id: 'alumbrado-publico',
+    title: 'Alumbrado público para calles y avenidas',
+    text: 'BESTLED de 40 a 250W, IP66 e IK08, con versiones de 2200K y 2700K.',
+    cta: { label: 'Ver alumbrado público', to: '/catalogo/alumbrado-publico' },
+    image: vial,
+    image1280: vial1280,
+    imageMobile: vialMobile,
+    imageAlt: 'Luminaria LED de alumbrado público gris encendida sobre un poste, en una calle con neblina de noche',
+  },
+  {
+    id: 'antiexplosiva',
+    title: 'Campana LED a prueba de explosión',
+    text: '300W, 44.992 lm, IP66 e IK10. Para áreas clasificadas como Zona 2 (gas).',
+    cta: { label: 'Ver la campana', to: '/producto/campana-led-ufo-a-prueba-de-explosion-300w' },
+    image: apex,
+    image1280: apex1280,
+    imageMobile: apexMobile,
+    imageAlt: 'Campana LED UFO amarilla a prueba de explosión, encendida y colgada de una cadena bajo una viga de acero en una planta industrial',
+    jumpseller_id: 37404730,
+  },
+  {
+    id: 'proyectores-estadio',
+    title: 'Proyector LED de estadio modular',
+    text: '34.000 lm con 200W, IP66 e IK10. Para estadios y gimnasios.',
+    cta: { label: 'Ver el proyector', to: '/producto/proyector-led-de-estadio-modular-200w-ip66-ik10' },
+    image: estadio,
+    image1280: estadio1280,
+    imageMobile: estadioMobile,
+    imageAlt: 'Proyector LED de dos módulos con visera, montado en un poste, encendido bajo un cielo de atardecer',
+    jumpseller_id: 24663380,
+  },
+  {
+    id: 'estudio-dialux',
+    title: 'Estudio Lumínico DIALux',
+    text: 'Informe técnico con verificación normativa. Entrega en 48 horas desde los antecedentes completos y el pago acreditado.',
+    cta: { label: 'Conocer servicio', to: '/estudio-luminico' },
+    image: dialux,
+    image1280: dialux1280,
+    imageMobile: dialuxMobile,
+    imageAlt: 'Planta ilustrativa con curvas de igual iluminación y puntos de luminarias',
+  },
+];
