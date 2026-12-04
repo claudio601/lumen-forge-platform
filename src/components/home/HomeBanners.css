@@ -1,0 +1,53 @@
+/* CSS decide la distribución antes de hidratar. JS solo controla rotación y ARIA. */
+.home-banners { display: flex; flex-direction: column; }
+.home-banner-controls { order: 2; }
+.home-banner-track {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.home-banner-track::-webkit-scrollbar { display: none; }
+.home-banner-slide {
+  position: relative;
+  isolation: isolate;
+  flex: 0 0 100%;
+  height: 720px;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  overflow: hidden;
+  background: #0b0d20;
+}
+.home-banner-image { background: #0b0d20; }
+.home-banner-content { align-items: flex-start; padding-top: 310px; padding-bottom: 32px; }
+/* La portada conserva su foto y composición; los nuevos sujetos van arriba en móvil. */
+.home-cover-content { max-width: 36rem; }
+@media (min-width: 768px) {
+  .home-banner-slide { height: 720px; }
+  .home-banner-content { align-items: center; padding-top: 48px; padding-bottom: 48px; }
+  .home-banner-content > div { max-width: 48%; }
+}
+@media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
+  .home-banner-track { display: grid; overflow: visible; }
+  .home-banner-slide {
+    grid-area: 1 / 1;
+    width: 100%;
+    height: clamp(680px, 46.8vw, 820px);
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity .5s, visibility .5s;
+  }
+  .home-banner-slide.is-active { visibility: visible; opacity: 1; }
+  .home-banner-content > div { max-width: 36rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .home-banner-slide { transition: none; }
+}
+/* Conserva completo el sujeto en teléfonos anchos y tabletas. */
+.home-banner-image img { object-fit: contain; object-position: top center; }
+@media (min-width: 768px) {
+  .home-banner-image img { object-position: center; }
+}
+@media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
+  .home-banner-image img { object-fit: cover; }
+}

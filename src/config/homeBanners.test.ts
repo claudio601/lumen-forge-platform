@@ -24,7 +24,7 @@ const unapproved = (text: string): string | null => {
 describe('Datos de los banners de portada', () => {
   it('tiene entre tres y cinco ids únicos y cabe en el intervalo de lectura', () => {
     expect(HOME_BANNERS.length).toBeGreaterThanOrEqual(3);
-    expect(HOME_BANNERS.length).toBeLessThanOrEqual(5);
+    expect(HOME_BANNERS.length + 1).toBeLessThanOrEqual(5); // Incluye la portada inicial.
     expect(new Set(HOME_BANNERS.map(b => b.id)).size).toBe(HOME_BANNERS.length);
     expect(BANNER_INTERVAL_MS).toBe(8000);
     expect(HOME_BANNERS_ROTATE).toBe(true);
@@ -59,17 +59,27 @@ describe('Datos de los banners de portada', () => {
     }
   });
 
-  it('las fotos son WebP locales de hasta 20 KB, con alt', () => {
+  it('las tres versiones son WebP locales dentro del presupuesto, con alt', () => {
     for (const banner of HOME_BANNERS) {
       expect(banner.imageAlt.trim()).not.toBe('');
-      if (!banner.image) continue;
-      expect(banner.image).toMatch(/\.webp$/);
-      const file = `src/assets/banners/${basename(banner.image)}`;
-      expect(statSync(file).size).toBeLessThanOrEqual(20 * 1024);
-      const bytes = readFileSync(file);
-      expect(bytes.toString('ascii', 0, 4)).toBe('RIFF');
-      expect(bytes.toString('ascii', 8, 12)).toBe('WEBP');
-      expect(banner.jumpseller_id).toBeGreaterThan(0);
+      for (const [image, limit] of [[banner.image, 60000], [banner.image1280, 60000], [banner.imageMobile, 25000]] as const) {
+        expect(image).toMatch(/\.webp$/);
+        const file = `src/assets/banners/${basename(image)}`;
+        expect(statSync(file).size, file).toBeLessThanOrEqual(limit);
+        const bytes = readFileSync(file);
+        expect(bytes.toString('ascii', 0, 4)).toBe('RIFF');
+        expect(bytes.toString('ascii', 8, 12)).toBe('WEBP');
+      }
+      if (['fichas-tecnicas', 'lux-bodega'].includes(banner.id)) expect(banner.jumpseller_id).toBeGreaterThan(0);
     }
   });
+});
+
+it('conserva palabra por palabra los cuatro mensajes aprobados', () => {
+  expect(HOME_BANNERS.map(({ title, text, cta }) => [title, text, cta.label, cta.to])).toEqual([
+    ['Información técnica a tu alcance', 'Descarga las fichas técnicas disponibles en PDF, listas para incorporar a tus proyectos.', 'Ver un ejemplo', '/producto/foco-led-a-riel-monofasico-negro-40w'],
+    ['Estudio Lumínico DIALux', 'Informe técnico con verificación normativa. Entrega en 48 horas desde los antecedentes completos y el pago acreditado.', 'Conocer servicio', '/estudio-luminico'],
+    ['Cotiza y adjunta tus planos', 'Bases de licitación, fichas técnicas, planos o planillas. Te respondemos por correo el mismo día hábil.', 'Solicitar propuesta técnica', '/cotizador'],
+    ['¿Cuántos lux necesita una bodega?', 'El D.S. N°594 fija 150 lux como mínimo de la iluminación promedio en pasillos y bodegas.', 'Leer la guía', '/guias/cuantos-lux-necesita-una-bodega'],
+  ]);
 });

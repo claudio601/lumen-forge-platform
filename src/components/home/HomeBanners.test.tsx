@@ -28,7 +28,7 @@ function media(desktop = true, reduced = false) {
 const mount = () => render(<MemoryRouter><HeroSection /></MemoryRouter>);
 const carousel = () => screen.getByRole('region', { name: 'Destacados' });
 const next = () => screen.getByRole('button', { name: 'Banner siguiente' });
-const point = (i: number) => screen.getByRole('button', { name: `Ir al banner ${i} de 4` });
+const point = (i: number) => screen.getByRole('button', { name: `Ir al banner ${i} de 5` });
 const tick = (ms = BANNER_INTERVAL_MS) => act(() => vi.advanceTimersByTime(ms));
 const live = () => carousel().querySelector('[aria-live]')!;
 const current = (i: number) => expect(point(i)).toHaveAttribute('aria-current', 'true');
@@ -52,7 +52,7 @@ afterEach(() => {
 });
 
 describe('Banners de portada', () => {
-  it('avanza cada ocho segundos y vuelve a la primera tarjeta', () => {
+  it('avanza cada ocho segundos y vuelve a la primera lámina', () => {
     mount();
     current(1);
     expect(live()).toHaveAttribute('aria-live', 'off');
@@ -60,7 +60,7 @@ describe('Banners de portada', () => {
     current(1);
     tick(1);
     current(2);
-    tick(24000);
+    tick(32000);
     current(1);
   });
 
@@ -193,7 +193,7 @@ describe('Banners de portada', () => {
     mount();
     tick(24000);
     current(1);
-    expect(screen.getAllByRole('group')).toHaveLength(4);
+    expect(screen.getAllByRole('group')).toHaveLength(5);
     const track = live() as HTMLElement;
     Array.from(track.children).forEach((slide, i) => Object.defineProperty(slide, 'offsetLeft', { value: i * 300 }));
     fireEvent.scroll(track, { target: { scrollLeft: 600 } });
@@ -221,21 +221,21 @@ describe('Banners de portada', () => {
   it('monta las imágenes restantes aunque la foto del hero cargara antes de hidratar', () => {
     vi.spyOn(HTMLImageElement.prototype, 'complete', 'get').mockReturnValue(true);
     mount();
-    expect(screen.getByAltText(HOME_BANNERS[2].imageAlt)).toBeInTheDocument();
+    for (const banner of HOME_BANNERS) expect(screen.getByAltText(banner.imageAlt)).toBeInTheDocument();
     expect(screen.getByAltText(HOME_BANNERS[3].imageAlt)).toBeInTheDocument();
-    expect(carousel().querySelector('svg[role="img"]')).toBeInTheDocument();
+    expect(screen.getByAltText(HOME_BANNERS[1].imageAlt)).toBeInTheDocument();
   });
 
   it.each(['load', 'plazo'])('monta las imágenes con %s si la foto aún no termina', kind => {
     vi.spyOn(HTMLImageElement.prototype, 'complete', 'get').mockReturnValue(false);
     const view = mount();
-    expect(screen.queryByAltText(HOME_BANNERS[2].imageAlt)).toBeNull();
+    for (const banner of HOME_BANNERS) expect(screen.queryByAltText(banner.imageAlt)).toBeNull();
     if (kind === 'load') fireEvent.load(view.container.querySelector('img')!);
     else {
       tick(2999);
-      expect(screen.queryByAltText(HOME_BANNERS[2].imageAlt)).toBeNull();
+      for (const banner of HOME_BANNERS) expect(screen.queryByAltText(banner.imageAlt)).toBeNull();
       tick(1);
     }
-    expect(screen.getByAltText(HOME_BANNERS[2].imageAlt)).toBeInTheDocument();
+    for (const banner of HOME_BANNERS) expect(screen.getByAltText(banner.imageAlt)).toBeInTheDocument();
   });
 });
