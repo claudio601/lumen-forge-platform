@@ -28,7 +28,7 @@ function media(desktop = true, reduced = false) {
 const mount = () => render(<MemoryRouter><HeroSection /></MemoryRouter>);
 const carousel = () => screen.getByRole('region', { name: 'Destacados' });
 const next = () => screen.getByRole('button', { name: 'Banner siguiente' });
-const point = (i: number) => screen.getByRole('button', { name: `Ir al banner ${i} de 5` });
+const point = (i: number) => screen.getByRole('button', { name: `Ir al banner ${i} de 6` });
 const tick = (ms = BANNER_INTERVAL_MS) => act(() => vi.advanceTimersByTime(ms));
 const live = () => carousel().querySelector('[aria-live]')!;
 const current = (i: number) => expect(point(i)).toHaveAttribute('aria-current', 'true');
@@ -60,7 +60,7 @@ describe('Banners de portada', () => {
     current(1);
     tick(1);
     current(2);
-    tick(32000);
+    tick(BANNER_INTERVAL_MS * HOME_BANNERS.length); // da la vuelta completa
     current(1);
   });
 
@@ -193,7 +193,7 @@ describe('Banners de portada', () => {
     mount();
     tick(24000);
     current(1);
-    expect(screen.getAllByRole('group')).toHaveLength(5);
+    expect(screen.getAllByRole('group')).toHaveLength(6);
     const track = live() as HTMLElement;
     Array.from(track.children).forEach((slide, i) => Object.defineProperty(slide, 'offsetLeft', { value: i * 300 }));
     fireEvent.scroll(track, { target: { scrollLeft: 600 } });

@@ -39,7 +39,7 @@ describe('Hero de la portada (auditoría UX SEO-08)', () => {
     expect(notice).toHaveTextContent(DS1_NOTICE.label);
     expect(notice).toHaveTextContent(DS1_NOTICE.text);
     expect(notice.closest('[aria-roledescription="diapositiva"]')).toBeNull();
-    expect(root.querySelectorAll('[aria-roledescription="diapositiva"]')).toHaveLength(5);
+    expect(root.querySelectorAll('[aria-roledescription="diapositiva"]')).toHaveLength(6);
     expect(root.querySelectorAll('[fetchpriority]')).toHaveLength(1);
     expect(root.querySelector('img')).toHaveAttribute('fetchpriority', 'high');
     for (const [i, banner] of HOME_BANNERS.entries()) {
@@ -52,7 +52,7 @@ describe('Hero de la portada (auditoría UX SEO-08)', () => {
       const slide = box.closest('[role="group"]')!;
       expect(slide.querySelector('p')).toHaveTextContent(banner.title);
       expect(slide).not.toHaveClass('is-active');
-      expect(root.querySelector(`[aria-label="Ir al banner ${i + 2} de 5"]`)).not.toBeNull();
+      expect(root.querySelector(`[aria-label="Ir al banner ${i + 2} de 6"]`)).not.toBeNull();
     }
     const carousel = root.querySelector('[aria-roledescription="carrusel"]')!;
     expect(carousel).toHaveAttribute('aria-label', 'Destacados');

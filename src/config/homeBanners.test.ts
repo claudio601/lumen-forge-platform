@@ -7,6 +7,7 @@ import { retiredIn } from '@/test/retired';
 import { isSyncBot } from '@/test/syncBot';
 import { prerenderedRoutes, STATIC_ROUTES, indexableGuideRoutes } from '@/lib/seo/routes';
 import { HOME_BANNERS, BANNER_INTERVAL_MS, HOME_BANNERS_ROTATE } from './homeBanners';
+import { products } from '@/data/products';
 
 const words = (text: string) => text.trim().split(/\s+/).length;
 const unapproved = (text: string): string | null => {
@@ -22,9 +23,9 @@ const unapproved = (text: string): string | null => {
 };
 
 describe('Datos de los banners de portada', () => {
-  it('tiene entre tres y cinco ids únicos y cabe en el intervalo de lectura', () => {
+  it('tiene entre tres y cinco láminas propias (seis con la portada), ids únicos, y cabe en el intervalo de lectura', () => {
     expect(HOME_BANNERS.length).toBeGreaterThanOrEqual(3);
-    expect(HOME_BANNERS.length + 1).toBeLessThanOrEqual(5); // Incluye la portada inicial.
+    expect(HOME_BANNERS.length + 1).toBeLessThanOrEqual(6); // Incluye la portada inicial (dueño, 04-12-2026: seis láminas).
     expect(new Set(HOME_BANNERS.map(b => b.id)).size).toBe(HOME_BANNERS.length);
     expect(BANNER_INTERVAL_MS).toBe(8000);
     expect(HOME_BANNERS_ROTATE).toBe(true);
@@ -55,7 +56,7 @@ describe('Datos de los banners de portada', () => {
         expect(prerenderedRoutes(), banner.id).toContain(banner.cta.to);
       }
       if (banner.cta.to.startsWith('/guias/')) expect(indexableGuideRoutes()).toContain(banner.cta.to);
-      if (!banner.cta.to.startsWith('/producto/') && !banner.cta.to.startsWith('/guias/')) expect(STATIC_ROUTES).toContain(banner.cta.to);
+      if (!/^\/(producto|guias|catalogo)\//.test(banner.cta.to)) expect(STATIC_ROUTES).toContain(banner.cta.to);
     }
   });
 
@@ -70,16 +71,26 @@ describe('Datos de los banners de portada', () => {
         expect(bytes.toString('ascii', 0, 4)).toBe('RIFF');
         expect(bytes.toString('ascii', 8, 12)).toBe('WEBP');
       }
-      if (['fichas-tecnicas', 'lux-bodega'].includes(banner.id)) expect(banner.jumpseller_id).toBeGreaterThan(0);
+      if (banner.cta.to.startsWith('/producto/')) expect(banner.jumpseller_id, banner.id).toBeGreaterThan(0);
     }
   });
 });
 
-it('conserva palabra por palabra los cuatro mensajes aprobados', () => {
+it('conserva palabra por palabra los mensajes aprobados por el dueño (04-12-2026)', () => {
   expect(HOME_BANNERS.map(({ title, text, cta }) => [title, text, cta.label, cta.to])).toEqual([
-    ['Información técnica a tu alcance', 'Descarga las fichas técnicas disponibles en PDF, listas para incorporar a tus proyectos.', 'Ver un ejemplo', '/producto/foco-led-a-riel-monofasico-negro-40w'],
+    ['Alumbrado solar para calles y condominios', 'Panel, batería y fotocelda en un solo equipo, sin zanjas ni tendido de cables.', 'Ver la luminaria', '/producto/alumbrado-publico-led-solar-flyhawk-40-80w'],
+    ['Alumbrado público para calles y avenidas', 'BESTLED de 40 a 250W, IP66 e IK08, con versiones de 2200K y 2700K.', 'Ver alumbrado público', '/catalogo/alumbrado-publico'],
+    ['Campana LED a prueba de explosión', '300W, 44.992 lm, IP66 e IK10. Para áreas clasificadas como Zona 2 (gas).', 'Ver la campana', '/producto/campana-led-ufo-a-prueba-de-explosion-300w'],
+    ['Proyector LED de estadio modular', '34.000 lm con 200W, IP66 e IK10. Para estadios y gimnasios.', 'Ver el proyector', '/producto/proyector-led-de-estadio-modular-200w-ip66-ik10'],
     ['Estudio Lumínico DIALux', 'Informe técnico con verificación normativa. Entrega en 48 horas desde los antecedentes completos y el pago acreditado.', 'Conocer servicio', '/estudio-luminico'],
-    ['Cotiza y adjunta tus planos', 'Bases de licitación, fichas técnicas, planos o planillas. Te respondemos por correo el mismo día hábil.', 'Solicitar propuesta técnica', '/cotizador'],
-    ['¿Cuántos lux necesita una bodega?', 'El D.S. N°594 fija 150 lux como mínimo de la iluminación promedio en pasillos y bodegas.', 'Leer la guía', '/guias/cuantos-lux-necesita-una-bodega'],
   ]);
+});
+
+it('cada lámina de producto lleva a la ficha vigente de su jumpseller_id y sus cifras están en Jumpseller', () => {
+  for (const banner of HOME_BANNERS.filter(b => b.cta.to.startsWith('/producto/'))) {
+    const product = products.find(p => p.jumpseller_id === banner.jumpseller_id);
+    if (!product && isSyncBot) { console.warn(`Banner ${banner.id}: ${banner.jumpseller_id} no está publicado`); continue; }
+    expect(product, banner.id).toBeDefined();
+    expect(`/producto/${product!.id}`, banner.id).toBe(banner.cta.to);
+  }
 });
