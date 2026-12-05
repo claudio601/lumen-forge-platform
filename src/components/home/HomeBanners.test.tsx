@@ -497,12 +497,14 @@ describe('Banners de portada', () => {
     });
   });
 
-  it('corre la foto a la derecha solo en las láminas que lo piden (imageShiftX)', () => {
+  it('usa el velo de la portada salvo en la BESTLED, que lo termina después del texto para que se vea la luminaria', () => {
     mount();
-    HOME_BANNERS.forEach(banner => {
-      const image = carousel().querySelector(`[data-banner-image="${banner.id}"]`) as HTMLElement;
-      expect(image.style.getPropertyValue('--home-banner-shift')).toBe(banner.imageShiftX ? `${banner.imageShiftX}%` : '');
+    const slides = carousel().querySelectorAll('[aria-roledescription="diapositiva"]');
+    HOME_BANNERS.forEach((banner, i) => {
+      const veil = slides[i + 1].querySelector('.home-banner-veil') as HTMLElement;
+      expect(veil).toHaveClass(`home-banner-veil--${banner.veil ?? 'portada'}`);
+      expect(veil.getAttribute('style')).toBeNull();
     });
-    expect(HOME_BANNERS.find(b => b.id === 'alumbrado-publico')?.imageShiftX).toBe(6);
+    expect(HOME_BANNERS.filter(b => b.veil === 'texto').map(b => b.id)).toEqual(['alumbrado-publico']);
   });
 });

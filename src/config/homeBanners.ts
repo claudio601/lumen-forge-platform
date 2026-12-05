@@ -19,6 +19,11 @@ export const COVER_INTERVAL_MS = 8000;
 export const BANNER_INTERVAL_MS = 6000;
 export const HOME_BANNERS_ROTATE = true;
 
+/** Velo sobre la foto desde tableta (HomeBanners.css). 'portada': el mismo de la portada, que
+ *  oscurece toda la foto. 'texto': el mismo degradado largo, pero termina unos 340 px después del
+ *  bloque de texto, para que el sujeto de la foto se vea con su luz (dueño, 05-12-2026, BESTLED). */
+export type BannerVeil = 'portada' | 'texto';
+
 /** Ícono de cada dato bajo los botones (HomeBanners.tsx los traduce a lucide). */
 export type BannerHighlightIcon = 'shield' | 'cpu' | 'clock' | 'file' | 'check' | 'sun';
 
@@ -37,9 +42,8 @@ export interface HomeBanner {
   image1280: string;
   imageMobile: string;
   imageAlt: string;
-  /** Cuánto se corre la foto a la derecha en tableta y escritorio, en % del ancho de la lámina,
-   *  para alejar el sujeto del velo del texto. Va junto a la foto: si se cambia la foto, se revisa. */
-  imageShiftX?: number;
+  /** Sin indicar, 'portada'. */
+  veil?: BannerVeil;
   jumpseller_id?: number;
 }
 
@@ -70,8 +74,9 @@ export const HOME_BANNERS: readonly HomeBanner[] = [
     image1280: vial1280,
     imageMobile: vialMobile,
     imageAlt: 'Luminaria LED de alumbrado público gris encendida sobre un poste, en una calle con neblina de noche',
-    // Dueño, 05-12-2026: la luminaria quedaba muy pegada al degradado del texto.
-    imageShiftX: 6,
+    // Dueño, 05-12-2026: la luminaria tiene que verse y el degradado, como el de la portada. La foto
+    // de escritorio trae la escena completa (sin bloque azul) y la luminaria ya corrida a la derecha.
+    veil: 'texto',
   },
   {
     id: 'antiexplosiva',
