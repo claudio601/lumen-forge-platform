@@ -19,11 +19,6 @@ export const COVER_INTERVAL_MS = 8000;
 export const BANNER_INTERVAL_MS = 6000;
 export const HOME_BANNERS_ROTATE = true;
 
-/** Velo sobre la foto desde tableta (HomeBanners.css). 'portada': el mismo de la portada, que
- *  oscurece toda la foto. 'texto': el mismo degradado largo, pero termina unos 340 px después del
- *  bloque de texto, para que el sujeto de la foto se vea con su luz (dueño, 05-12-2026, BESTLED). */
-export type BannerVeil = 'portada' | 'texto';
-
 /** Ícono de cada dato bajo los botones (HomeBanners.tsx los traduce a lucide). */
 export type BannerHighlightIcon = 'shield' | 'cpu' | 'clock' | 'file' | 'check' | 'sun';
 
@@ -38,12 +33,17 @@ export interface HomeBanner {
   cta: { label: string; to: string };
   /** Dos datos con ícono bajo los botones, como la garantía y el despacho en la portada. */
   highlights: readonly [{ icon: BannerHighlightIcon; text: string }, { icon: BannerHighlightIcon; text: string }];
+  /** Escritorio (2000 y 1280 px), en las láminas de producto: la escena completa detrás del texto,
+   *  sin un bloque azul pintado en la foto, y el producto encendido a la derecha. El velo de
+   *  HomeBanners.css la oscurece bajo el texto y termina antes del producto (estilo aprobado por el
+   *  dueño, 05-12-2026). Las genera generar_fotos.py, fuera del repo. */
   image: string;
   image1280: string;
   imageMobile: string;
   imageAlt: string;
-  /** Sin indicar, 'portada'. */
-  veil?: BannerVeil;
+  /** Ilustración (DIALux), no foto: sin piso que recortar, en escritorio ancho va centrada en alto
+   *  y no anclada arriba como las fotos de producto (HomeBanners.css). */
+  illustration?: true;
   jumpseller_id?: number;
 }
 
@@ -74,9 +74,6 @@ export const HOME_BANNERS: readonly HomeBanner[] = [
     image1280: vial1280,
     imageMobile: vialMobile,
     imageAlt: 'Luminaria LED de alumbrado público gris encendida sobre un poste, en una calle con neblina de noche',
-    // Dueño, 05-12-2026: la luminaria tiene que verse y el degradado, como el de la portada. La foto
-    // de escritorio trae la escena completa (sin bloque azul) y la luminaria ya corrida a la derecha.
-    veil: 'texto',
   },
   {
     id: 'antiexplosiva',
@@ -118,5 +115,6 @@ export const HOME_BANNERS: readonly HomeBanner[] = [
     image1280: dialux1280,
     imageMobile: dialuxMobile,
     imageAlt: 'Planta ilustrativa con curvas de igual iluminación y puntos de luminarias',
+    illustration: true,
   },
 ];

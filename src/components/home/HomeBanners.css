@@ -28,17 +28,14 @@
 .home-banner-content { align-items: flex-start; padding-top: min(87vw, 350px); padding-bottom: 32px; min-height: 720px; }
 /* La portada conserva su foto y composición; los nuevos sujetos van arriba en móvil. */
 .home-cover-content { max-width: 36rem; min-height: 720px; }
-/* El velo de la portada (HeroSection) oscurece toda la foto. */
-.home-banner-veil--portada {
-  background: linear-gradient(90deg, rgba(5,2,20,0.92) 0%, rgba(10,5,30,0.80) 40%, rgba(10,5,30,0.30) 70%, rgba(10,5,30,0.10) 100%);
-}
-/* «texto»: el degradado largo de la portada, pero medido desde el borde derecho del bloque de
-   texto y terminado 340 px después, para que el sujeto de la foto se vea con su luz. Necesita una
-   foto con la escena completa: sobre un bloque azul pintado en la foto se notaría el corte.
+/* El degradado largo de la portada (HeroSection), pero medido desde el borde derecho del bloque de
+   texto y terminado 340 px después, para que el producto se vea con su luz (dueño, 05-12-2026).
+   Necesita una foto con la escena completa: sobre un bloque azul pintado en la foto se notaría el
+   corte.
    --text-edge es ese borde: el margen del contenedor (Tailwind: 1400 px como máximo y 1 rem de
    relleno) más el ancho del bloque (48 % del contenedor en tableta, 36 rem en escritorio). Va en
    rem: con el texto agrandado el velo crece con él. */
-.home-banner-veil--texto {
+.home-banner-veil {
   --text-edge: calc(max(0px, (100% - 1400px) / 2) + 1rem + 0.48 * (min(100%, 1400px) - 2rem));
   background: linear-gradient(90deg,
     rgba(5,2,20,0.92) 0,
@@ -70,7 +67,7 @@
   .home-banner-content, .home-cover-content { min-height: clamp(680px, 46.8vw, 820px); }
   .home-banner-slide.is-active { visibility: visible; opacity: 1; }
   .home-banner-content > div { max-width: 36rem; }
-  .home-banner-veil--texto { --text-edge: calc(max(0px, (100% - 1400px) / 2) + 1rem + 36rem); }
+  .home-banner-veil { --text-edge: calc(max(0px, (100% - 1400px) / 2) + 1rem + 36rem); }
 }
 @media (prefers-reduced-motion: reduce) {
   .home-banner-slide { transition: none; }
@@ -81,5 +78,10 @@
   .home-banner-image img { object-position: center; }
 }
 @media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
-  .home-banner-image img { object-fit: cover; }
+  /* Desde 1752 px de ancho la lámina deja de crecer en alto (820 px) y la foto se recorta en alto:
+     anclada arriba, el recorte cae en el piso y no en el producto (en 2560 px, unos 380 px). */
+  .home-banner-image img { object-fit: cover; object-position: center top; }
+  /* La ilustración DIALux no tiene piso: anclada arriba, desde unos 2.400 px se cortaría el pie de
+     la planta (y en 3.440 px, la última fila de luminarias). Centrada se recorta parejo. */
+  .home-banner-image--ilustracion img { object-position: center; }
 }

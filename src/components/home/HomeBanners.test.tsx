@@ -497,14 +497,20 @@ describe('Banners de portada', () => {
     });
   });
 
-  it('usa el velo de la portada salvo en la BESTLED, que lo termina después del texto para que se vea la luminaria', () => {
+  it('todas las láminas usan el mismo velo, que termina después del texto para que se vea el producto', () => {
     mount();
     const slides = carousel().querySelectorAll('[aria-roledescription="diapositiva"]');
-    HOME_BANNERS.forEach((banner, i) => {
+    HOME_BANNERS.forEach((_, i) => {
       const veil = slides[i + 1].querySelector('.home-banner-veil') as HTMLElement;
-      expect(veil).toHaveClass(`home-banner-veil--${banner.veil ?? 'portada'}`);
+      expect(veil.className).toBe('home-banner-veil absolute inset-0');
       expect(veil.getAttribute('style')).toBeNull();
     });
-    expect(HOME_BANNERS.filter(b => b.veil === 'texto').map(b => b.id)).toEqual(['alumbrado-publico']);
+  });
+
+  it('solo la ilustración DIALux queda centrada en alto; las fotos de producto van ancladas arriba', () => {
+    mount();
+    const centered = [...carousel().querySelectorAll('.home-banner-image--ilustracion')].map(el => el.getAttribute('data-banner-image'));
+    expect(centered).toEqual(['estudio-dialux']);
+    expect(HOME_BANNERS.filter(b => b.illustration).map(b => b.id)).toEqual(['estudio-dialux']);
   });
 });
