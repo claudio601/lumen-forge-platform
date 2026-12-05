@@ -496,4 +496,13 @@ describe('Banners de portada', () => {
       expect(slide.querySelector('.home-banner-veil')).toHaveAttribute('aria-hidden', 'true');
     });
   });
+
+  it('corre la foto a la derecha solo en las láminas que lo piden (imageShiftX)', () => {
+    mount();
+    HOME_BANNERS.forEach(banner => {
+      const image = carousel().querySelector(`[data-banner-image="${banner.id}"]`) as HTMLElement;
+      expect(image.style.getPropertyValue('--home-banner-shift')).toBe(banner.imageShiftX ? `${banner.imageShiftX}%` : '');
+    });
+    expect(HOME_BANNERS.find(b => b.id === 'alumbrado-publico')?.imageShiftX).toBe(6);
+  });
 });

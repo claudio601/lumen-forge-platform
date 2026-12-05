@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ReactNode, type RefObject } from 'react';
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode, type RefObject } from 'react';
 import './HomeBanners.css';
 import { Link } from 'react-router-dom';
 import { ArrowRight, CheckCircle2, Clock, Cpu, FileText, Shield, Sun, type LucideIcon } from 'lucide-react';
@@ -234,7 +234,7 @@ export default function HomeBanners({ heroImageRef, firstSlide, heading }: {
             className={`home-banner-slide ${i === active ? 'is-active' : ''}`}
           >
             {banner ? <>
-              <div data-banner-image={banner.id} className="home-banner-image absolute inset-0">
+              <div data-banner-image={banner.id} className="home-banner-image absolute inset-0" style={banner.imageShiftX ? { '--home-banner-shift': `${banner.imageShiftX}%` } as CSSProperties : undefined}>
                 {imagesReady && (
                   <picture>
                     <source media="(max-width: 767px)" srcSet={banner.imageMobile} width={520} height={936} />

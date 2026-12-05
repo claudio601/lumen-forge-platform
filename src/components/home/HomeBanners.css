@@ -58,7 +58,9 @@
 /* Conserva completo el sujeto en teléfonos anchos y tabletas. */
 .home-banner-image img { object-fit: contain; object-position: top center; }
 @media (min-width: 768px) {
-  .home-banner-image img { object-position: center; }
+  /* --home-banner-shift sale de imageShiftX (homeBanners.ts). El borde que queda a la izquierda
+     cae bajo el velo más oscuro, al 92 %, y se ve igual que el resto del fondo. */
+  .home-banner-image img { object-position: center; transform: translateX(var(--home-banner-shift, 0)); }
 }
 @media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
   .home-banner-image img { object-fit: cover; }

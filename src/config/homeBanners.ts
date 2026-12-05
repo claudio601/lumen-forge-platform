@@ -37,6 +37,9 @@ export interface HomeBanner {
   image1280: string;
   imageMobile: string;
   imageAlt: string;
+  /** Cuánto se corre la foto a la derecha en tableta y escritorio, en % del ancho de la lámina,
+   *  para alejar el sujeto del velo del texto. Va junto a la foto: si se cambia la foto, se revisa. */
+  imageShiftX?: number;
   jumpseller_id?: number;
 }
 
@@ -67,6 +70,8 @@ export const HOME_BANNERS: readonly HomeBanner[] = [
     image1280: vial1280,
     imageMobile: vialMobile,
     imageAlt: 'Luminaria LED de alumbrado público gris encendida sobre un poste, en una calle con neblina de noche',
+    // Dueño, 05-12-2026: la luminaria quedaba muy pegada al degradado del texto.
+    imageShiftX: 6,
   },
   {
     id: 'antiexplosiva',
