@@ -69,7 +69,9 @@ describe('Datos de los banners de portada', () => {
   it('las tres versiones son WebP locales dentro del presupuesto, con alt', () => {
     for (const banner of HOME_BANNERS) {
       expect(banner.imageAlt.trim()).not.toBe('');
-      for (const [image, limit] of [[banner.image, 60000], [banner.image1280, 60000], [banner.imageMobile, 25000]] as const) {
+      // 2000 px: 100 KB desde la escena completa detrás del texto (05-12-2026): con el detalle de
+      // una planta industrial no cabe en 60 KB sin perder nitidez. Se descarga después de la carga.
+      for (const [image, limit] of [[banner.image, 100000], [banner.image1280, 60000], [banner.imageMobile, 25000]] as const) {
         expect(image).toMatch(/\.webp$/);
         const file = `src/assets/banners/${basename(image)}`;
         expect(statSync(file).size, file).toBeLessThanOrEqual(limit);
