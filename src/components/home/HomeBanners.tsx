@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type CSSProperties, type ReactNode, type RefObject } from 'react';
+import { useEffect, useRef, useState, type ReactNode, type RefObject } from 'react';
 import './HomeBanners.css';
 import { Link } from 'react-router-dom';
 import { ArrowRight, CheckCircle2, Clock, Cpu, FileText, Shield, Sun, type LucideIcon } from 'lucide-react';
@@ -234,7 +234,7 @@ export default function HomeBanners({ heroImageRef, firstSlide, heading }: {
             className={`home-banner-slide ${i === active ? 'is-active' : ''}`}
           >
             {banner ? <>
-              <div data-banner-image={banner.id} className="home-banner-image absolute inset-0" style={banner.imageShiftX ? { '--home-banner-shift': `${banner.imageShiftX}%` } as CSSProperties : undefined}>
+              <div data-banner-image={banner.id} className="home-banner-image absolute inset-0">
                 {imagesReady && (
                   <picture>
                     <source media="(max-width: 767px)" srcSet={banner.imageMobile} width={520} height={936} />
@@ -242,12 +242,10 @@ export default function HomeBanners({ heroImageRef, firstSlide, heading }: {
                   </picture>
                 )}
               </div>
-              {/* El mismo filtro de la portada (HeroSection): velo oscuro a la izquierda, donde va el
-                  texto, y un tinte de la marca en diagonal. En el teléfono, solo el tinte: la foto va
-                  arriba y el texto abajo, sobre el azul. */}
-              <div aria-hidden="true" className="home-banner-veil absolute inset-0" style={{
-                background: 'linear-gradient(90deg, rgba(5,2,20,0.92) 0%, rgba(10,5,30,0.80) 40%, rgba(10,5,30,0.30) 70%, rgba(10,5,30,0.10) 100%)',
-              }} />
+              {/* El filtro de la portada (HeroSection): velo oscuro a la izquierda, donde va el texto
+                  (HomeBanners.css, según banner.veil), y un tinte de la marca en diagonal. En el
+                  teléfono, solo el tinte: la foto va arriba y el texto abajo, sobre el azul. */}
+              <div aria-hidden="true" className={`home-banner-veil home-banner-veil--${banner.veil ?? 'portada'} absolute inset-0`} />
               <div aria-hidden="true" className="absolute inset-0" style={{
                 background: 'linear-gradient(135deg, hsl(var(--primary) / 0.25) 0%, transparent 60%)',
               }} />

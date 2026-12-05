@@ -28,6 +28,25 @@
 .home-banner-content { align-items: flex-start; padding-top: min(87vw, 350px); padding-bottom: 32px; min-height: 720px; }
 /* La portada conserva su foto y composición; los nuevos sujetos van arriba en móvil. */
 .home-cover-content { max-width: 36rem; min-height: 720px; }
+/* El velo de la portada (HeroSection) oscurece toda la foto. */
+.home-banner-veil--portada {
+  background: linear-gradient(90deg, rgba(5,2,20,0.92) 0%, rgba(10,5,30,0.80) 40%, rgba(10,5,30,0.30) 70%, rgba(10,5,30,0.10) 100%);
+}
+/* «texto»: el degradado largo de la portada, pero medido desde el borde derecho del bloque de
+   texto y terminado 340 px después, para que el sujeto de la foto se vea con su luz. Necesita una
+   foto con la escena completa: sobre un bloque azul pintado en la foto se notaría el corte.
+   --text-edge es ese borde: el margen del contenedor (Tailwind: 1400 px como máximo y 1 rem de
+   relleno) más el ancho del bloque (48 % del contenedor en tableta, 36 rem en escritorio). Va en
+   rem: con el texto agrandado el velo crece con él. */
+.home-banner-veil--texto {
+  --text-edge: calc(max(0px, (100% - 1400px) / 2) + 1rem + 0.48 * (min(100%, 1400px) - 2rem));
+  background: linear-gradient(90deg,
+    rgba(5,2,20,0.92) 0,
+    rgba(10,5,30,0.80) calc(var(--text-edge) - 100px),
+    rgba(10,5,30,0.40) calc(var(--text-edge) + 60px),
+    rgba(10,5,30,0.12) calc(var(--text-edge) + 200px),
+    rgba(10,5,30,0) calc(var(--text-edge) + 340px));
+}
 @media (max-width: 767px) {
   /* La foto conserva el alto de diseño aunque la lámina crezca, para que el texto no la pise. */
   .home-banner-slide > .home-banner-image { bottom: auto; height: 720px; }
@@ -51,6 +70,7 @@
   .home-banner-content, .home-cover-content { min-height: clamp(680px, 46.8vw, 820px); }
   .home-banner-slide.is-active { visibility: visible; opacity: 1; }
   .home-banner-content > div { max-width: 36rem; }
+  .home-banner-veil--texto { --text-edge: calc(max(0px, (100% - 1400px) / 2) + 1rem + 36rem); }
 }
 @media (prefers-reduced-motion: reduce) {
   .home-banner-slide { transition: none; }
@@ -58,9 +78,7 @@
 /* Conserva completo el sujeto en teléfonos anchos y tabletas. */
 .home-banner-image img { object-fit: contain; object-position: top center; }
 @media (min-width: 768px) {
-  /* --home-banner-shift sale de imageShiftX (homeBanners.ts). El borde que queda a la izquierda
-     cae bajo el velo más oscuro, al 92 %, y se ve igual que el resto del fondo. */
-  .home-banner-image img { object-position: center; transform: translateX(var(--home-banner-shift, 0)); }
+  .home-banner-image img { object-position: center; }
 }
 @media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
   .home-banner-image img { object-fit: cover; }
