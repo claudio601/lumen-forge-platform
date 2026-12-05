@@ -14,7 +14,9 @@ import dialux from '@/assets/banners/estudio-dialux-2000.webp';
 import dialux1280 from '@/assets/banners/estudio-dialux-1280.webp';
 import dialuxMobile from '@/assets/banners/estudio-dialux-movil.webp';
 
-export const BANNER_INTERVAL_MS = 8000;
+/** Cuánto se queda cada lámina al rotar (dueño, 05-12-2026): la portada 8 s, las demás 6 s. */
+export const COVER_INTERVAL_MS = 8000;
+export const BANNER_INTERVAL_MS = 6000;
 export const HOME_BANNERS_ROTATE = true;
 
 export interface HomeBanner {

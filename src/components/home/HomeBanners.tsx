@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode, type RefObject } from 'react';
 import './HomeBanners.css';
 import { Link } from 'react-router-dom';
-import { BANNER_INTERVAL_MS, HOME_BANNERS, HOME_BANNERS_ROTATE } from '@/config/homeBanners';
+import { BANNER_INTERVAL_MS, COVER_INTERVAL_MS, HOME_BANNERS, HOME_BANNERS_ROTATE } from '@/config/homeBanners';
 
 // La misma consulta se usa en las variantes CSS. Nunca decide la distribución en JS.
 const DESKTOP_QUERY = '(min-width: 1024px) and (hover: hover) and (pointer: fine)';
@@ -116,11 +116,16 @@ export default function HomeBanners({ heroImageRef, firstSlide, heading }: {
     return () => observer.disconnect();
   }, []);
 
+  // Un plazo por lámina: la portada (la primera) dura más que las demás. Pausar y reanudar, o
+  // cambiar de lámina, empieza el plazo completo de la lámina que queda a la vista.
   useEffect(() => {
     if (!rotating) return;
-    const timer = window.setInterval(() => setActive(i => (i + 1) % SLIDE_COUNT), BANNER_INTERVAL_MS);
-    return () => window.clearInterval(timer);
-  }, [rotating]);
+    const timer = window.setTimeout(
+      () => setActive(i => (i + 1) % SLIDE_COUNT),
+      active === 0 ? COVER_INTERVAL_MS : BANNER_INTERVAL_MS,
+    );
+    return () => window.clearTimeout(timer);
+  }, [rotating, active]);
 
   // Al pasar de escritorio a teléfono (ventana que se achica), el track muestra la lámina activa.
   useEffect(() => {

@@ -6,7 +6,7 @@ import { KNOWN_PHRASES } from '../../scripts/known-phrases';
 import { retiredIn } from '@/test/retired';
 import { isSyncBot } from '@/test/syncBot';
 import { prerenderedRoutes, STATIC_ROUTES, indexableGuideRoutes } from '@/lib/seo/routes';
-import { HOME_BANNERS, BANNER_INTERVAL_MS, HOME_BANNERS_ROTATE } from './homeBanners';
+import { HOME_BANNERS, BANNER_INTERVAL_MS, COVER_INTERVAL_MS, HOME_BANNERS_ROTATE } from './homeBanners';
 import { products, type Product } from '@/data/products';
 import { productDescriptions } from '@/data/catalog/descriptions.generated';
 import { editorialOverlay } from '@/data/catalog/overlay/editorial';
@@ -31,11 +31,13 @@ describe('Datos de los banners de portada', () => {
     expect(HOME_BANNERS.length).toBeGreaterThanOrEqual(3);
     expect(HOME_BANNERS.length + 1).toBeLessThanOrEqual(6); // Incluye la portada inicial (dueño, 04-12-2026: seis láminas).
     expect(new Set(HOME_BANNERS.map(b => b.id)).size).toBe(HOME_BANNERS.length);
-    expect(BANNER_INTERVAL_MS).toBe(8000);
+    expect(COVER_INTERVAL_MS).toBe(8000); // dueño, 05-12-2026: la portada 8 s, las demás 6 s.
+    expect(BANNER_INTERVAL_MS).toBe(6000);
     expect(HOME_BANNERS_ROTATE).toBe(true);
     for (const banner of HOME_BANNERS) {
       expect(words(banner.title)).toBeLessThanOrEqual(8);
-      expect(words(`${banner.title} ${banner.text} ${banner.cta.label}`), banner.id).toBeLessThanOrEqual(BANNER_INTERVAL_MS / 1000 * 3);
+      // Lectura en pantalla de unas 240 palabras por minuto (4 por segundo); el mouse encima la pausa.
+      expect(words(`${banner.title} ${banner.text} ${banner.cta.label}`), banner.id).toBeLessThanOrEqual(BANNER_INTERVAL_MS / 1000 * 4);
     }
   });
 

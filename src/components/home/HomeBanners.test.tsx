@@ -3,7 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { MemoryRouter } from 'react-router-dom';
 import { renderToString } from 'react-dom/server';
 import { readFileSync } from 'node:fs';
-import { BANNER_INTERVAL_MS, HOME_BANNERS } from '@/config/homeBanners';
+import { BANNER_INTERVAL_MS, COVER_INTERVAL_MS, HOME_BANNERS } from '@/config/homeBanners';
 import HeroSection from './HeroSection';
 
 const desktopQuery = '(min-width: 1024px) and (hover: hover) and (pointer: fine)';
@@ -31,7 +31,8 @@ const mount = () => render(<MemoryRouter><HeroSection /></MemoryRouter>);
 const carousel = () => screen.getByRole('region', { name: 'Destacados' });
 const next = () => screen.getByRole('button', { name: 'Banner siguiente' });
 const point = (i: number) => screen.getByRole('button', { name: `Ir al banner ${i} de 6` });
-const tick = (ms = BANNER_INTERVAL_MS) => act(() => vi.advanceTimersByTime(ms));
+// Sin argumento, el plazo de la portada: casi todas las pruebas parten en ella.
+const tick = (ms = COVER_INTERVAL_MS) => act(() => vi.advanceTimersByTime(ms));
 // HTML del servidor en un contenedor, para hidratarlo después (como la página prerenderizada).
 function staticHtml() {
   const ui = <MemoryRouter><HeroSection /></MemoryRouter>;
@@ -81,16 +82,44 @@ afterEach(() => {
 });
 
 describe('Banners de portada', () => {
-  it('avanza cada ocho segundos y vuelve a la primera lámina', () => {
+  it('deja la portada ocho segundos y las demás seis, y vuelve a la primera lámina', () => {
+    expect([COVER_INTERVAL_MS, BANNER_INTERVAL_MS]).toEqual([8000, 6000]); // dueño, 05-12-2026
     mount();
     current(1);
     expect(live()).toHaveAttribute('aria-live', 'off');
-    tick(7999);
+    tick(COVER_INTERVAL_MS - 1);
     current(1);
     tick(1);
     current(2);
-    tick(BANNER_INTERVAL_MS * HOME_BANNERS.length); // da la vuelta completa
+    tick(BANNER_INTERVAL_MS - 1);
+    current(2);
+    tick(1);
+    current(3);
+    // Las láminas 3 a 6, de a una: cada plazo se programa al mostrarse su lámina.
+    for (let slide = 3; slide <= HOME_BANNERS.length + 1; slide++) {
+      current(slide);
+      tick(BANNER_INTERVAL_MS);
+    }
     current(1);
+    tick(COVER_INTERVAL_MS - 1); // la portada vuelve a durar su plazo completo
+    current(1);
+    tick(1);
+    current(2);
+  });
+
+  it('al reanudar en una lámina de producto empieza su plazo completo de seis segundos', () => {
+    mount();
+    tick();
+    current(2);
+    tick(BANNER_INTERVAL_MS - 1000);
+    pointer('pointerover', carousel());
+    tick(16000);
+    current(2);
+    pointer('pointerout', carousel());
+    tick(BANNER_INTERVAL_MS - 1);
+    current(2);
+    tick(1);
+    current(3);
   });
 
   it('pausa temporalmente con el mouse y empieza un intervalo completo al salir', () => {
@@ -382,7 +411,8 @@ describe('Banners de portada', () => {
 
   it('achicar y volver a agrandar la ventana no detiene la rotación', () => {
     mount();
-    tick(BANNER_INTERVAL_MS * 2);
+    tick();
+    tick(BANNER_INTERVAL_MS);
     current(3);
     const track = live() as HTMLElement;
     Array.from(track.children).forEach((slide, i) => Object.defineProperty(slide, 'offsetLeft', { value: i * 300 }));
@@ -396,7 +426,7 @@ describe('Banners de portada', () => {
     setDesktop(false);
     current(3);
     setDesktop(true);
-    tick();
+    tick(BANNER_INTERVAL_MS);
     current(4);
     expect(screen.getByRole('button', { name: 'Pausar banners' })).toBeEnabled();
   });
