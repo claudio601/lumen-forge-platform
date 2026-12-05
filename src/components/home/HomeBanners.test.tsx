@@ -1,4 +1,4 @@
-import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { MemoryRouter } from 'react-router-dom';
 import { renderToString } from 'react-dom/server';
@@ -476,5 +476,33 @@ describe('Banners de portada', () => {
       tick(1);
     }
     for (const banner of HOME_BANNERS) expect(screen.getByAltText(banner.imageAlt)).toBeInTheDocument();
+  });
+
+  it('cada lámina repite el diseño de la portada: recuadro, título en dos tonos, dos botones y dos datos', () => {
+    mount();
+    // Las láminas no activas van ocultas (aria-hidden) en escritorio: se buscan con hidden.
+    const slides = carousel().querySelectorAll('[aria-roledescription="diapositiva"]');
+    HOME_BANNERS.forEach((banner, i) => {
+      const slide = slides[i + 1] as HTMLElement;
+      const inSlide = within(slide);
+      expect(inSlide.getByText(banner.eyebrow)).toBeInTheDocument();
+      const accent = inSlide.getByText(banner.titleAccent, { selector: 'span' });
+      expect(accent).toHaveClass('text-gradient-primary');
+      expect(accent.parentElement).toHaveTextContent(banner.title);
+      expect(inSlide.getByRole('link', { name: banner.cta.label, hidden: true })).toHaveAttribute('href', banner.cta.to);
+      expect(inSlide.getByRole('link', { name: 'Cotizar proyecto', hidden: true })).toHaveAttribute('href', '/cotizador');
+      expect(inSlide.getAllByRole('listitem', { hidden: true }).map(li => li.textContent)).toEqual(banner.highlights.map(h => h.text));
+      // El filtro de la portada: velo (solo desde tableta) y tinte, sin anunciarse.
+      expect(slide.querySelector('.home-banner-veil')).toHaveAttribute('aria-hidden', 'true');
+    });
+  });
+
+  it('corre la foto a la derecha solo en las láminas que lo piden (imageShiftX)', () => {
+    mount();
+    HOME_BANNERS.forEach(banner => {
+      const image = carousel().querySelector(`[data-banner-image="${banner.id}"]`) as HTMLElement;
+      expect(image.style.getPropertyValue('--home-banner-shift')).toBe(banner.imageShiftX ? `${banner.imageShiftX}%` : '');
+    });
+    expect(HOME_BANNERS.find(b => b.id === 'alumbrado-publico')?.imageShiftX).toBe(6);
   });
 });

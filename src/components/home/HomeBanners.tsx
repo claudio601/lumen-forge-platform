@@ -1,12 +1,15 @@
-import { useEffect, useRef, useState, type ReactNode, type RefObject } from 'react';
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode, type RefObject } from 'react';
 import './HomeBanners.css';
 import { Link } from 'react-router-dom';
-import { BANNER_INTERVAL_MS, COVER_INTERVAL_MS, HOME_BANNERS, HOME_BANNERS_ROTATE } from '@/config/homeBanners';
+import { ArrowRight, CheckCircle2, Clock, Cpu, FileText, Shield, Sun, type LucideIcon } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { BANNER_INTERVAL_MS, COVER_INTERVAL_MS, HOME_BANNERS, HOME_BANNERS_ROTATE, type BannerHighlightIcon } from '@/config/homeBanners';
 
 // La misma consulta se usa en las variantes CSS. Nunca decide la distribución en JS.
 const DESKTOP_QUERY = '(min-width: 1024px) and (hover: hover) and (pointer: fine)';
 const MOTION_QUERY = '(prefers-reduced-motion: reduce)';
 const SLIDE_COUNT = HOME_BANNERS.length + 1;
+const HIGHLIGHT_ICONS: Record<BannerHighlightIcon, LucideIcon> = { shield: Shield, cpu: Cpu, clock: Clock, file: FileText, check: CheckCircle2, sun: Sun };
 // En escritorio la foto cubre la lámina, de alto clamp(680px, 46.8vw, 820px) (HomeBanners.css): hasta
 // 1452 px de ancho se dibuja a 680 × 2000/936 = 1453 px, más ancha que la pantalla.
 const BANNER_SIZES = '(min-width: 1024px) and (max-width: 1452px) and (hover: hover) and (pointer: fine) 1453px, 100vw';
@@ -231,7 +234,7 @@ export default function HomeBanners({ heroImageRef, firstSlide, heading }: {
             className={`home-banner-slide ${i === active ? 'is-active' : ''}`}
           >
             {banner ? <>
-              <div data-banner-image={banner.id} className="home-banner-image absolute inset-0">
+              <div data-banner-image={banner.id} className="home-banner-image absolute inset-0" style={banner.imageShiftX ? { '--home-banner-shift': `${banner.imageShiftX}%` } as CSSProperties : undefined}>
                 {imagesReady && (
                   <picture>
                     <source media="(max-width: 767px)" srcSet={banner.imageMobile} width={520} height={936} />
@@ -239,11 +242,45 @@ export default function HomeBanners({ heroImageRef, firstSlide, heading }: {
                   </picture>
                 )}
               </div>
+              {/* El mismo filtro de la portada (HeroSection): velo oscuro a la izquierda, donde va el
+                  texto, y un tinte de la marca en diagonal. En el teléfono, solo el tinte: la foto va
+                  arriba y el texto abajo, sobre el azul. */}
+              <div aria-hidden="true" className="home-banner-veil absolute inset-0" style={{
+                background: 'linear-gradient(90deg, rgba(5,2,20,0.92) 0%, rgba(10,5,30,0.80) 40%, rgba(10,5,30,0.30) 70%, rgba(10,5,30,0.10) 100%)',
+              }} />
+              <div aria-hidden="true" className="absolute inset-0" style={{
+                background: 'linear-gradient(135deg, hsl(var(--primary) / 0.25) 0%, transparent 60%)',
+              }} />
               <div className="home-banner-content container relative flex h-full items-center">
                 <div className="max-w-xl">
-                  <p className="mb-5 text-3xl font-bold leading-tight text-white md:text-4xl lg:text-5xl">{banner.title}</p>
+                  <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/20 px-3 py-1.5 text-xs font-semibold text-primary-foreground/90">
+                    <span className="h-1.5 w-1.5 rounded-full bg-primary motion-safe:animate-pulse" aria-hidden="true" />
+                    {banner.eyebrow}
+                  </div>
+                  <p className="mb-5 text-3xl font-bold leading-tight text-white md:text-4xl lg:text-5xl">
+                    {banner.title.slice(0, banner.title.length - banner.titleAccent.length).trimEnd()}{' '}
+                    <span className="text-gradient-primary">{banner.titleAccent}</span>
+                  </p>
                   <p className="mb-8 text-base leading-relaxed text-gray-300 md:text-lg">{banner.text}</p>
-                  <Link to={banner.cta.to} className="inline-flex min-h-12 items-center justify-center rounded-md bg-primary px-8 text-base font-semibold text-white hover:bg-primary/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">{banner.cta.label}</Link>
+                  <div className="mb-6 flex flex-col gap-3 sm:flex-row">
+                    <Button asChild size="lg" className="h-12 gap-2 bg-primary px-8 text-base font-semibold text-primary-foreground hover:bg-primary/90">
+                      <Link to={banner.cta.to}>{banner.cta.label} <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
+                    </Button>
+                    <Button asChild size="lg" className="h-12 gap-2 border border-primary/40 bg-white/10 text-base font-semibold text-white backdrop-blur-md hover:bg-white/20">
+                      <Link to="/cotizador"><FileText className="h-4 w-4" aria-hidden="true" /> Cotizar proyecto</Link>
+                    </Button>
+                  </div>
+                  <ul className="flex flex-wrap gap-5">
+                    {banner.highlights.map(({ icon, text }) => {
+                      const Icon = HIGHLIGHT_ICONS[icon];
+                      return (
+                        <li key={text} className="flex items-center gap-1.5 text-sm text-gray-300">
+                          <Icon className="h-3.5 w-3.5 text-primary" aria-hidden="true" />
+                          {text}
+                        </li>
+                      );
+                    })}
+                  </ul>
                 </div>
               </div>
             </> : firstSlide}
