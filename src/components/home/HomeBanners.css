@@ -31,6 +31,8 @@
 @media (max-width: 767px) {
   /* La foto conserva el alto de diseño aunque la lámina crezca, para que el texto no la pise. */
   .home-banner-slide > .home-banner-image { bottom: auto; height: 720px; }
+  /* El velo horizontal oscurecería la mitad izquierda de la foto, que en el teléfono va arriba. */
+  .home-banner-veil { display: none; }
 }
 @media (min-width: 768px) {
   .home-banner-content { align-items: center; padding-top: 48px; padding-bottom: 48px; }

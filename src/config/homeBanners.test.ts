@@ -43,7 +43,7 @@ describe('Datos de los banners de portada', () => {
 
   it('pasa las reglas de contenido en cada texto, incluido el alt', () => {
     for (const banner of HOME_BANNERS) {
-      for (const text of [banner.title, banner.text, banner.cta.label, banner.imageAlt]) {
+      for (const text of [banner.eyebrow, banner.title, banner.text, banner.cta.label, ...banner.highlights.map(h => h.text), banner.imageAlt]) {
         expect(retiredIn(text), text).toEqual([]);
         expect(unapproved(text), text).toBeNull();
         expect(text).not.toMatch(/sin costo|sin cargo|liberado|D\.S\. N°1\/2022|DS1|certific|\$/i);
@@ -118,6 +118,7 @@ const factsOf = (product: Product) => flat([
   ...(['electricos', 'construccion', 'componentes'] as const).flatMap(group =>
     (productDescriptions[product.jumpseller_id]?.[group] ?? []).map(r => `${r.label} ${r.value}`)),
   JSON.stringify(editorialOverlay[product.jumpseller_id] ?? {}),
+  (productDescriptions[product.jumpseller_id]?.text ?? '').replace(/<[^>]+>/g, ' '),
 ].join(' | '));
 // Potencias, flujos, temperaturas de color, IP, IK y zonas Ex del texto de la lámina.
 const FIGURE = /\b(?:\d{1,3}(?:\.\d{3})+|\d+)\s?(?:W|lm|K)\b|\bIP\d\d\b|\bIK\d\d\b|\bZona \d\b/gi;
@@ -141,6 +142,47 @@ it.skipIf(isSyncBot)('cada cifra de una lámina de producto está en los datos d
     if (range) {
       const watts = sources.map(p => p.watts);
       expect([Math.min(...watts), Math.max(...watts)], banner.id).toEqual([Number(range[1]), Number(range[2])]);
+    }
+  }
+});
+
+it('cada lámina sigue el diseño de la portada: recuadro, título en dos tonos y dos datos cortos', () => {
+  for (const banner of HOME_BANNERS) {
+    expect(words(banner.eyebrow), banner.id).toBeLessThanOrEqual(6);
+    expect(banner.titleAccent.trim(), banner.id).not.toBe('');
+    expect(banner.title.endsWith(` ${banner.titleAccent}`), banner.id).toBe(true); // final del título, sin cortar palabras
+    expect(banner.highlights).toHaveLength(2);
+    for (const { text } of banner.highlights) expect(words(text), `${banner.id}: ${text}`).toBeLessThanOrEqual(6);
+  }
+});
+
+it('conserva palabra por palabra los recuadros y datos propuestos para el diseño de la portada', () => {
+  expect(HOME_BANNERS.map(({ eyebrow, titleAccent, highlights }) => [eyebrow, titleAccent, ...highlights.map(h => h.text)])).toEqual([
+    ['Alumbrado solar · Sin red eléctrica', 'calles y condominios', 'IP66 e IK10', 'Garantía de 3 años'],
+    ['Alumbrado público · Línea BESTLED', 'calles y avenidas', 'Driver Mean Well', 'Garantía de 5 años'],
+    ['Industria · Áreas clasificadas', 'a prueba de explosión', 'Driver Mean Well', 'Garantía de 5 años'],
+    ['Recintos deportivos · Alta potencia', 'de estadio modular', 'Vida útil de 100.000 horas', 'Garantía de 5 años'],
+    ['Ingeniería de iluminación', 'DIALux', 'Informe PDF con renders 3D', 'Incluye una revisión'],
+  ]);
+});
+
+it.skipIf(isSyncBot)('los datos bajo los botones de una lámina de producto están en Jumpseller, en cada producto de origen', () => {
+  for (const banner of HOME_BANNERS.filter(b => b.id !== 'estudio-dialux')) {
+    const sources = sourcesOf(banner);
+    expect(sources.length, `${banner.id}: sin productos de origen`).toBeGreaterThan(0);
+    for (const product of sources) {
+      const facts = factsOf(product);
+      for (const { text } of banner.highlights) {
+        const where = `${banner.id} (${product.jumpseller_id}): ${text}`;
+        for (const figure of text.matchAll(FIGURE)) expect(facts, where).toContain(flat(figure[0]));
+        const warranty = text.match(/Garantía de (\d+) años/);
+        if (warranty) expect(facts, where).toMatch(new RegExp(`garant[ií]a\\W{1,4}(?:de )?${warranty[1]} años|${warranty[1]} años de garant[ií]a`));
+        if (/Mean Well/.test(text)) expect(facts, where).toMatch(/driver\W{1,4}mean well/);
+        const life = text.match(/Vida útil de ([\d.]+) horas/);
+        if (life) expect(facts, where).toMatch(new RegExp(`vida útil\\W{1,4}${life[1].replace('.', '\\.')} (?:hrs|horas)`));
+        // Ningún dato sin una regla que lo compruebe.
+        expect(/IP\d\d|IK\d\d|Garantía de|Mean Well|Vida útil de/.test(text), where).toBe(true);
+      }
     }
   }
 });

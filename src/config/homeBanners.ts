@@ -19,11 +19,20 @@ export const COVER_INTERVAL_MS = 8000;
 export const BANNER_INTERVAL_MS = 6000;
 export const HOME_BANNERS_ROTATE = true;
 
+/** Ícono de cada dato bajo los botones (HomeBanners.tsx los traduce a lucide). */
+export type BannerHighlightIcon = 'shield' | 'cpu' | 'clock' | 'file' | 'check' | 'sun';
+
 export interface HomeBanner {
   id: string;
+  /** Recuadro sobre el título, como «Catálogo técnico · Asesoría especializada» en la portada. */
+  eyebrow: string;
   title: string;
+  /** Final del título que va con el degradado de la marca, como en la portada. */
+  titleAccent: string;
   text: string;
   cta: { label: string; to: string };
+  /** Dos datos con ícono bajo los botones, como la garantía y el despacho en la portada. */
+  highlights: readonly [{ icon: BannerHighlightIcon; text: string }, { icon: BannerHighlightIcon; text: string }];
   image: string;
   image1280: string;
   imageMobile: string;
@@ -34,9 +43,12 @@ export interface HomeBanner {
 export const HOME_BANNERS: readonly HomeBanner[] = [
   {
     id: 'solar-residencial',
+    eyebrow: 'Alumbrado solar · Sin red eléctrica',
     title: 'Alumbrado solar para calles y condominios',
+    titleAccent: 'calles y condominios',
     text: 'Panel, batería y fotocelda en un solo equipo, sin zanjas ni tendido de cables.',
     cta: { label: 'Ver la luminaria', to: '/producto/alumbrado-publico-led-solar-flyhawk-40-80w' },
+    highlights: [{ icon: 'shield', text: 'IP66 e IK10' }, { icon: 'check', text: 'Garantía de 3 años' }],
     image: solar,
     image1280: solar1280,
     imageMobile: solarMobile,
@@ -45,9 +57,12 @@ export const HOME_BANNERS: readonly HomeBanner[] = [
   },
   {
     id: 'alumbrado-publico',
+    eyebrow: 'Alumbrado público · Línea BESTLED',
     title: 'Alumbrado público para calles y avenidas',
+    titleAccent: 'calles y avenidas',
     text: 'BESTLED de 40 a 250W, IP66 e IK08, con versiones de 2200K y 2700K.',
     cta: { label: 'Ver alumbrado público', to: '/catalogo/alumbrado-publico' },
+    highlights: [{ icon: 'cpu', text: 'Driver Mean Well' }, { icon: 'check', text: 'Garantía de 5 años' }],
     image: vial,
     image1280: vial1280,
     imageMobile: vialMobile,
@@ -55,9 +70,12 @@ export const HOME_BANNERS: readonly HomeBanner[] = [
   },
   {
     id: 'antiexplosiva',
+    eyebrow: 'Industria · Áreas clasificadas',
     title: 'Campana LED a prueba de explosión',
+    titleAccent: 'a prueba de explosión',
     text: '300W, 44.992 lm, IP66 e IK10. Para áreas clasificadas como Zona 2 (gas).',
     cta: { label: 'Ver la campana', to: '/producto/campana-led-ufo-a-prueba-de-explosion-300w' },
+    highlights: [{ icon: 'cpu', text: 'Driver Mean Well' }, { icon: 'check', text: 'Garantía de 5 años' }],
     image: apex,
     image1280: apex1280,
     imageMobile: apexMobile,
@@ -66,9 +84,12 @@ export const HOME_BANNERS: readonly HomeBanner[] = [
   },
   {
     id: 'proyectores-estadio',
+    eyebrow: 'Recintos deportivos · Alta potencia',
     title: 'Proyector LED de estadio modular',
+    titleAccent: 'de estadio modular',
     text: '34.000 lm con 200W, IP66 e IK10. Para estadios y gimnasios.',
     cta: { label: 'Ver el proyector', to: '/producto/proyector-led-de-estadio-modular-200w-ip66-ik10' },
+    highlights: [{ icon: 'clock', text: 'Vida útil de 100.000 horas' }, { icon: 'check', text: 'Garantía de 5 años' }],
     image: estadio,
     image1280: estadio1280,
     imageMobile: estadioMobile,
@@ -77,9 +98,12 @@ export const HOME_BANNERS: readonly HomeBanner[] = [
   },
   {
     id: 'estudio-dialux',
+    eyebrow: 'Ingeniería de iluminación',
     title: 'Estudio Lumínico DIALux',
+    titleAccent: 'DIALux',
     text: 'Informe técnico con verificación normativa. Entrega en 48 horas desde los antecedentes completos y el pago acreditado.',
     cta: { label: 'Conocer servicio', to: '/estudio-luminico' },
+    highlights: [{ icon: 'file', text: 'Informe PDF con renders 3D' }, { icon: 'check', text: 'Incluye una revisión' }],
     image: dialux,
     image1280: dialux1280,
     imageMobile: dialuxMobile,
