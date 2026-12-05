@@ -81,4 +81,7 @@
   /* Desde 1752 px de ancho la lámina deja de crecer en alto (820 px) y la foto se recorta en alto:
      anclada arriba, el recorte cae en el piso y no en el producto (en 2560 px, unos 380 px). */
   .home-banner-image img { object-fit: cover; object-position: center top; }
+  /* La ilustración DIALux no tiene piso: anclada arriba, desde unos 2.400 px se cortaría el pie de
+     la planta (y en 3.440 px, la última fila de luminarias). Centrada se recorta parejo. */
+  .home-banner-image--ilustracion img { object-position: center; }
 }

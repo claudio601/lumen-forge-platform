@@ -33,14 +33,17 @@ export interface HomeBanner {
   cta: { label: string; to: string };
   /** Dos datos con ícono bajo los botones, como la garantía y el despacho en la portada. */
   highlights: readonly [{ icon: BannerHighlightIcon; text: string }, { icon: BannerHighlightIcon; text: string }];
-  /** Escritorio (2000 y 1280 px): la escena completa detrás del texto, sin un bloque azul pintado en
-   *  la foto, y el producto encendido a la derecha. El velo de HomeBanners.css la oscurece bajo el
-   *  texto y termina antes del producto (estilo aprobado por el dueño, 05-12-2026). Las genera
-   *  generar_fotos.py, fuera del repo. */
+  /** Escritorio (2000 y 1280 px), en las láminas de producto: la escena completa detrás del texto,
+   *  sin un bloque azul pintado en la foto, y el producto encendido a la derecha. El velo de
+   *  HomeBanners.css la oscurece bajo el texto y termina antes del producto (estilo aprobado por el
+   *  dueño, 05-12-2026). Las genera generar_fotos.py, fuera del repo. */
   image: string;
   image1280: string;
   imageMobile: string;
   imageAlt: string;
+  /** Ilustración (DIALux), no foto: sin piso que recortar, en escritorio ancho va centrada en alto
+   *  y no anclada arriba como las fotos de producto (HomeBanners.css). */
+  illustration?: true;
   jumpseller_id?: number;
 }
 
@@ -112,5 +115,6 @@ export const HOME_BANNERS: readonly HomeBanner[] = [
     image1280: dialux1280,
     imageMobile: dialuxMobile,
     imageAlt: 'Planta ilustrativa con curvas de igual iluminación y puntos de luminarias',
+    illustration: true,
   },
 ];

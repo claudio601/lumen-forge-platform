@@ -234,7 +234,7 @@ export default function HomeBanners({ heroImageRef, firstSlide, heading }: {
             className={`home-banner-slide ${i === active ? 'is-active' : ''}`}
           >
             {banner ? <>
-              <div data-banner-image={banner.id} className="home-banner-image absolute inset-0">
+              <div data-banner-image={banner.id} className={`home-banner-image${banner.illustration ? ' home-banner-image--ilustracion' : ''} absolute inset-0`}>
                 {imagesReady && (
                   <picture>
                     <source media="(max-width: 767px)" srcSet={banner.imageMobile} width={520} height={936} />

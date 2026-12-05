@@ -506,4 +506,11 @@ describe('Banners de portada', () => {
       expect(veil.getAttribute('style')).toBeNull();
     });
   });
+
+  it('solo la ilustración DIALux queda centrada en alto; las fotos de producto van ancladas arriba', () => {
+    mount();
+    const centered = [...carousel().querySelectorAll('.home-banner-image--ilustracion')].map(el => el.getAttribute('data-banner-image'));
+    expect(centered).toEqual(['estudio-dialux']);
+    expect(HOME_BANNERS.filter(b => b.illustration).map(b => b.id)).toEqual(['estudio-dialux']);
+  });
 });
