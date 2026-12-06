@@ -18,10 +18,9 @@ const HIGHLIGHT_ICONS: Record<BannerHighlightIcon, LucideIcon> = { shield: Shiel
 // portada (HERO_SIZES, en HeroSection).
 // Hasta 1365 px va en em y rem, como el CSS: en sizes se miden con la letra del navegador, así que con
 // la letra agrandada pide lo que se dibuja (49,625em = 794 px, 64,125rem = 1026 px y 27rem = 432 px con
-// 16 px). Con la letra del navegador bajo 12,75 px, antes de 1365 px el alto deja de seguir a 35vw +
+// 16 px). Con la letra del navegador bajo 12,74 px, antes de 1365 px el alto deja de seguir a 35vw +
 // 12,625rem (llega al tope de 42,5rem) y la foto termina dibujándose al ancho de la pantalla, que desde
-// 107,15em (donde se igualan) supera 74,8vw + 27rem: desde ahí pide 100vw. Con 16 px serían 1714 px:
-// nunca se aplica.
+// 107,14em supera 74,8vw + 27rem: desde 107,15em pide 100vw. Con 16 px serían 1714 px: nunca se aplica.
 export const COVER_SIZES = '(max-width: 49.625em) 64.125rem, (min-width: 107.15em) and (max-width: 1365px) 100vw, (max-width: 1365px) calc(74.8vw + 27rem), (max-width: 1452px) 1453px, 100vw';
 // Respaldo de letra agrandada en tableta angosta (HomeBanners.css). Con 16 px nunca se aplica (de 768 px
 // a 767 px). Ahí la foto de una lámina va entera, al ancho de la lámina.

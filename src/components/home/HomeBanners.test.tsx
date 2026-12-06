@@ -70,14 +70,18 @@ const slideHeight = (width: number) =>
   Math.max(Math.min(680, Math.max(480, 0.35 * width + 202)), Math.min(0.468 * width, 820));
 /**
  * Ancho en px que el atributo sizes pide a un ancho de pantalla, con la letra del navegador en `font`
- * px (en sizes, em y rem son esa letra). Solo los formatos que usamos.
+ * px (en sizes, em y rem son esa letra) y `dpr` px de pantalla por punto. Solo los formatos que usamos.
  */
-function sizesAt(sizes: string, width: number, font = 16) {
+function sizesAt(sizes: string, width: number, font = 16, dpr = 1) {
   const px = (value: string, unit: string) => Number(value) * (unit === 'px' ? 1 : font);
   for (const entry of sizes.split(/,\s*(?![^(]*\))/)) {
-    const match = entry.match(/^((?:\((?:min|max)-width: [\d.]+(?:px|em)\)(?: and )?)*) ?(.+)$/)!;
-    const fits = [...match[1].matchAll(/\((min|max)-width: ([\d.]+)(px|em)\)/g)]
-      .every(([, side, value, unit]) => side === 'min' ? width >= px(value, unit) : width <= px(value, unit));
+    const match = entry.match(/^((?:\((?:min|max)-(?:width|resolution): [\d.]+(?:px|em|dppx)\)(?: and )?)*) ?(.+)$/)!;
+    const fits = [...match[1].matchAll(/\((min|max)-(width|resolution): ([\d.]+)(px|em|dppx)\)/g)]
+      .every(([, side, feature, value, unit]) => {
+        const actual = feature === 'resolution' ? dpr : width;
+        const limit = unit === 'dppx' ? Number(value) : px(value, unit);
+        return side === 'min' ? actual >= limit : actual <= limit;
+      });
     if (!fits) continue;
     const value = match[2];
     const calc = value.match(/^calc\(([\d.]+)vw \+ ([\d.]+)(px|rem)\)$/);
@@ -518,15 +522,20 @@ describe('Banners de portada', () => {
     expect(hero).toHaveClass('object-cover');
     expect(hero.closest('.home-banner-image')).toBeNull();
     const sizes = hero.getAttribute('sizes')!;
-    // De 64em a 1135 px pide 1281 px aunque con la letra del navegador se dibuje a menos: con la letra
-    // mínima de Chrome el texto estira la lámina y la foto se dibuja a más de 1280 px (HeroSection).
-    const guarded = (width: number, font: number) => width >= 64 * font && width <= 1135;
+    // De 1024 a 1135 px (y desde 64em) pide 1281 px aunque se dibuje a menos: con la letra mínima de
+    // Chrome el texto estira la lámina y la foto se dibuja a más de 1280 px (HeroSection).
+    const guarded = (width: number, font: number) => width >= 1024 && width >= 64 * font && width <= 1135;
     for (let width = 768; width <= 1800; width += 1) {
       const drawn = Math.max(width, slideHeight(width) * 2000 / 936);
       const asked = sizesAt(sizes, width);
       expect(asked, `${width} px`).toBeGreaterThanOrEqual(drawn - 0.5);
       if (guarded(width, 16)) expect(asked, `${width} px`).toBe(1281);
       else expect(asked, `${width} px`).toBeLessThanOrEqual(drawn + 2);
+      // Con más de 1 px por punto, de 768 a 1135 px pide 1281 (la de 2000, como antes): con la letra
+      // mínima, la foto estirada ya pasa de 1280 px de pantalla. Fuera de ese tramo, lo mismo que con 1.
+      const dense = sizesAt(sizes, width, 16, 1.1);
+      if (width <= 1135) expect(dense, `${width} px con 1,1 px por punto`).toBe(1281);
+      else expect(dense, `${width} px con 1,1 px por punto`).toBe(asked);
     }
     // En tableta (768 a 1023 px) pide menos de 1280: una pantalla de 1 px por punto baja la de 1280.
     expect(sizesAt(sizes, 768)).toBeLessThan(1280);
@@ -536,12 +545,13 @@ describe('Banners de portada', () => {
     for (const font of [9, 12, 20, 24, 32]) {
       const scale = font / 16;
       for (let width = 768; width <= 1365; width += 1) {
-        const height = width <= 47.9375 * font ? 720 : slideHeight(width / scale) * scale;
+        const fallback = width <= 47.9375 * font;
+        const height = fallback ? 720 : slideHeight(width / scale) * scale;
         const drawn = Math.max(width, height * 2000 / 936);
         const asked = sizesAt(sizes, width, font);
         const label = `${width} px con letra de ${font} px`;
         expect(asked, label).toBeGreaterThanOrEqual(drawn - 0.5);
-        if (guarded(width, font)) expect(asked, label).toBe(1281);
+        if (!fallback && guarded(width, font)) expect(asked, label).toBe(1281);
         else expect(asked, label).toBeLessThanOrEqual(font < 16 ? drawn * 1.05 : drawn + 2);
       }
     }
