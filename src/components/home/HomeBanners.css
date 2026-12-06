@@ -58,8 +58,8 @@
    (más abajo).
    Van en rem y em, sin px: con la letra del navegador agrandada (Chrome «Grande», 20 px) la lámina
    se ve igual que con 16 px en un ancho proporcionalmente menor (en 1000 px, como la de 800 px, pero
-   1,25 veces más grande). Así el producto nunca queda bajo el texto. Con 16 px, 1rem = 16px y 64em =
-   1024px. Solo 768px queda en px: es el corte con el teléfono, el mismo de la foto vertical (<source>
+   1,25 veces más grande). Así, de 768 a 1365 px, el producto no queda bajo el texto. Con 16 px, 1rem =
+   16px y 64em = 1024px. Solo 768px queda en px: es el corte con el teléfono, el mismo de la foto vertical (<source>
    de HomeBanners.tsx). */
 @media (min-width: 768px) {
   /* Alto: baja en forma continua de 680 px en 1366 (lo aprobado) a 480 px en 768 (560 en 1024), para
@@ -69,14 +69,17 @@
     min-height: clamp(min(42.5rem, max(30rem, 35vw + 12.625rem)), 46.8vw, 51.25rem);
   }
   .home-banner-content { align-items: center; padding-top: 1.5rem; padding-bottom: 1.5rem; }
-  .home-banner-content > div { max-width: max(22rem, 42%); }
+  /* El mínimo de 22rem no pasa del 48 % (el de la tableta anterior): con un font-size en el html (una
+     extensión) el rem crece sin que cambie el corte en em, y la columna taparía el producto. Con la
+     letra del navegador el 48 % siempre es mayor que 22rem desde 48em: no cambia nada. */
+  .home-banner-content > div { max-width: max(min(22rem, 48%), 42%); }
   /* El título crece con el ancho como antes (md:text-4xl y lg:text-5xl de Tailwind), pero con el
      corte de 64em de este archivo: el lg: de Tailwind va en px y con la letra agrandada daba el
      título grande en la distribución de tableta, la lámina crecía y la foto con ella hasta quedar
      bajo el texto. Con 16 px es lo mismo que antes. */
   .home-banners .home-banner-title { font-size: 2.25rem; line-height: 2.5rem; }
   .home-banner-veil {
-    --text-edge: calc(1rem + max(22rem, 0.42 * (100% - 2rem)));
+    --text-edge: calc(1rem + max(min(22rem, 0.48 * (100% - 2rem)), 0.42 * (100% - 2rem)));
     --lead: 6.25rem;
     --tail: min(21.25rem, (100% - var(--text-edge)) * 0.44);
   }
@@ -89,6 +92,19 @@
      ver el fondo. Los porcentajes se resuelven contra la foto que se dibuja (la de 2000 o la de
      1280). 100vw es el ancho de la lámina: con barra de desplazamiento clásica, 1-2 px de error. */
   .home-banner-image { --edge: max(1rem, 3vw); }
+  /* La foto conserva el alto de diseño aunque la lámina crezca (como en el teléfono): si el texto
+     crece sin que cambie el corte en em (el tamaño de letra mínimo de Chrome, o un font-size en el
+     html puesto por una extensión), la foto en cover no se agranda hasta quedar bajo el texto; lo que
+     sobra abajo queda en el azul de la lámina. Es el menor de dos altos: en rem (el de la lámina) y en
+     em con font-size: medium (la letra del navegador, la misma de los cortes en em). Con la letra del
+     navegador, agrandada o no, los dos son el alto mínimo de la lámina: no cambia nada. */
+  .home-banner-slide > .home-banner-image {
+    font-size: medium;
+    bottom: auto;
+    height: min(
+      clamp(min(42.5rem, max(30rem, 35vw + 12.625rem)), 46.8vw, 51.25rem),
+      clamp(min(42.5em, max(30em, 35vw + 12.625em)), 46.8vw, 51.25em));
+  }
   .home-banner-image img {
     object-fit: cover;
     object-position: clamp(100%, calc(var(--product-right, 0.5) * 100% + (1 - var(--product-right, 0.5)) * 100vw - var(--edge)), 0%) top;
@@ -105,8 +121,9 @@
 }
 /* Sin rango con max-width en px: con un ancho fraccionario (pantalla al 125 %, 1023,2 px) un hueco
    entre 1023px y 1024px dejaba la lámina sin velo. Aquí el bloque de 768 da los valores de tableta y
-   este los reemplaza. */
-@media (min-width: 64em) {
+   este los reemplaza. El piso de 768px es para la letra chica: con 9 px, 64em son 576 px y sin él estas
+   reglas caían sobre las del teléfono. */
+@media (min-width: 768px) and (min-width: 64em) {
   .home-banner-content { padding-top: 3rem; padding-bottom: 3rem; }
   .home-banner-content > div { max-width: min(36rem, 44%); }
   .home-banners .home-banner-title { font-size: 3rem; line-height: 1; }
@@ -125,6 +142,7 @@
     --lead: 100px;
     --tail: 340px;
   }
+  .home-banner-slide > .home-banner-image { bottom: 0; height: auto; }
   .home-banner-image img { object-fit: contain; object-position: center; }
 }
 /* Mecánica del carrusel en escritorio (la misma consulta que DESKTOP_QUERY en HomeBanners.tsx):
@@ -153,6 +171,7 @@
   .home-banner-veil { --text-edge: calc(max(0px, (100% - 1400px) / 2) + 1rem + 36rem); --lead: 100px; --tail: 340px; }
   /* Desde 1752 px de ancho la lámina deja de crecer en alto (820 px) y la foto se recorta en alto:
      anclada arriba, el recorte cae en el piso y no en el producto (en 2560 px, unos 380 px). */
+  .home-banner-slide > .home-banner-image { bottom: 0; height: auto; }
   .home-banner-image img { object-fit: cover; object-position: center top; }
   /* La ilustración DIALux no tiene piso: anclada arriba, desde unos 2.400 px se cortaría el pie de
      la planta (y en 3.440 px, la última fila de luminarias). Centrada se recorta parejo. */

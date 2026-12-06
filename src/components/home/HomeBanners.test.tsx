@@ -68,16 +68,23 @@ const setDesktopQuery = (matches: boolean) => act(() => {
 const SLIDE_HEIGHT_CSS = 'clamp(min(42.5rem, max(30rem, 35vw + 12.625rem)), 46.8vw, 51.25rem)';
 const slideHeight = (width: number) =>
   Math.max(Math.min(680, Math.max(480, 0.35 * width + 202)), Math.min(0.468 * width, 820));
-/** Ancho en px que el atributo sizes pide a un ancho de pantalla (solo los formatos que usamos). */
-function sizesAt(sizes: string, width: number) {
+/**
+ * Ancho en px que el atributo sizes pide a un ancho de pantalla, con la letra del navegador en `font`
+ * px (en sizes, em y rem son esa letra). Solo los formatos que usamos.
+ */
+function sizesAt(sizes: string, width: number, font = 16) {
+  const px = (value: string, unit: string) => Number(value) * (unit === 'px' ? 1 : font);
   for (const entry of sizes.split(/,\s*(?![^(]*\))/)) {
-    const match = entry.match(/^(?:\(max-width: (\d+)px\) )?(.+)$/)!;
-    if (match[1] && width > Number(match[1])) continue;
+    const match = entry.match(/^((?:\((?:min|max)-width: [\d.]+(?:px|em)\)(?: and )?)*) ?(.+)$/)!;
+    const fits = [...match[1].matchAll(/\((min|max)-width: ([\d.]+)(px|em)\)/g)]
+      .every(([, side, value, unit]) => side === 'min' ? width >= px(value, unit) : width <= px(value, unit));
+    if (!fits) continue;
     const value = match[2];
-    const calc = value.match(/^calc\(([\d.]+)vw \+ (\d+)px\)$/);
-    if (calc) return Number(calc[1]) * width / 100 + Number(calc[2]);
+    const calc = value.match(/^calc\(([\d.]+)vw \+ ([\d.]+)(px|rem)\)$/);
+    if (calc) return Number(calc[1]) * width / 100 + px(calc[2], calc[3]);
     if (value === '100vw') return width;
-    return Number(value.match(/^(\d+)px$/)![1]);
+    const length = value.match(/^([\d.]+)(px|rem)$/)!;
+    return px(length[1], length[2]);
   }
   throw new Error(`sizes sin valor para ${width} px`);
 }
@@ -477,6 +484,21 @@ describe('Banners de portada', () => {
         expect(sizesAt(sizes, width), `${banner.id} en ${width} px`).toBeGreaterThanOrEqual(drawn - 0.5);
         expect(sizesAt(sizes, width), `${banner.id} en ${width} px`).toBeLessThanOrEqual(drawn + 2);
       }
+      // Con la letra del navegador agrandada, de 768 a 1365 px la lámina es la de 16 px en un ancho
+      // proporcionalmente menor (medidas en rem y em), salvo el respaldo de tableta angosta, que dibuja
+      // la foto entera al ancho de la lámina. Con letra chica (12 px) el modelo de sizes es aproximado.
+      for (const font of [12, 20, 24, 32]) {
+        const scale = font / 16;
+        for (let width = 768; width <= 1365; width += 1) {
+          const fallback = width <= 47.9375 * font;
+          const cover = Math.max(width, slideHeight(width / scale) * scale * 2000 / 936);
+          const drawn = banner.illustration || fallback ? width : cover;
+          const asked = sizesAt(sizes, width, font);
+          const label = `${banner.id} en ${width} px con letra de ${font} px`;
+          expect(asked, label).toBeGreaterThanOrEqual(font < 16 ? drawn * 0.98 : drawn - 0.5);
+          expect(asked, label).toBeLessThanOrEqual(font < 16 ? drawn * 1.05 : drawn + 2);
+        }
+      }
     }
   });
 
@@ -486,11 +508,11 @@ describe('Banners de portada', () => {
     for (const rule of [
       '--edge: max(1rem, 3vw)',
       'object-position: clamp(100%, calc(var(--product-right, 0.5) * 100% + (1 - var(--product-right, 0.5)) * 100vw - var(--edge)), 0%) top',
-      '--text-edge: calc(1rem + max(22rem, 0.42 * (100% - 2rem)))',
+      '--text-edge: calc(1rem + max(min(22rem, 0.48 * (100% - 2rem)), 0.42 * (100% - 2rem)))',
       '--text-edge: calc(max(0px, (100% - 1400px) / 2) + 1rem + min(36rem, 0.44 * (min(100%, 1400px) - 2rem)))',
     ]) expect(css).toContain(rule);
     for (let width = 768; width <= 1365; width += 1) {
-      const textEdge = width < 1024 ? 16 + Math.max(352, 0.42 * (width - 32)) : 16 + Math.min(576, 0.44 * (width - 32));
+      const textEdge = width < 1024 ? 16 + Math.max(Math.min(352, 0.48 * (width - 32)), 0.42 * (width - 32)) : 16 + Math.min(576, 0.44 * (width - 32));
       for (const banner of HOME_BANNERS) {
         const { left, right } = banner.product;
         expect(left, banner.id).toBeGreaterThanOrEqual(0);
@@ -527,12 +549,27 @@ describe('Banners de portada', () => {
 
   it('de 768 a 1365 px las medidas van en rem y em, para que la letra agrandada no rompa el encuadre', () => {
     const css = readFileSync('src/components/home/HomeBanners.css', 'utf8');
-    for (const header of ['@media (min-width: 768px) {', '@media (min-width: 64em) {']) {
+    for (const header of ['@media (min-width: 768px) {', '@media (min-width: 768px) and (min-width: 64em) {']) {
       // Solo el contenedor de Tailwind (1400 px como máximo) va en px.
       const lengths = cssBlock(css, header).replace(/\/\*[\s\S]*?\*\//g, '').match(/\b\d+(\.\d+)?px\b/g) ?? [];
       expect(lengths.filter(px => px !== '0px' && px !== '1400px'), header).toEqual([]);
     }
     expect(css).not.toMatch(/max-width: 1023px/); // un ancho fraccionario (1023,2 px) caía en el hueco
+    // Con la letra en 9 px, 64em son 576 px: sin el piso de 768px caería sobre el teléfono.
+    expect(css).not.toMatch(/@media \(min-width: 64em\)/);
+  });
+
+  it('desde 768 px la foto conserva el alto de diseño aunque el texto haga crecer la lámina', () => {
+    const css = readFileSync('src/components/home/HomeBanners.css', 'utf8');
+    const rule = (header: string) => cssBlock(css, header).match(/\.home-banner-slide > \.home-banner-image \{([^}]*)\}/)?.[1].replace(/\s+/g, ' ').trim();
+    // El menor entre el alto mínimo de la lámina (rem) y el mismo alto con la letra del navegador
+    // (em con font-size: medium): con la letra del navegador son iguales.
+    expect(rule('@media (min-width: 768px) {')).toBe(
+      `font-size: medium; bottom: auto; height: min( ${SLIDE_HEIGHT_CSS}, ${SLIDE_HEIGHT_CSS.replace(/rem/g, 'em')});`);
+    expect(css).toContain(`min-height: ${SLIDE_HEIGHT_CSS};`);
+    // El respaldo de letra agrandada y el escritorio ancho quedan como antes: la foto en toda la lámina.
+    expect(rule('@media (min-width: 768px) and (max-width: 47.9375em) {')).toBe('bottom: 0; height: auto;');
+    expect(rule('@media (min-width: 1366px) {')).toBe('bottom: 0; height: auto;');
   });
 
   it('el título de cada lámina cambia de tamaño con los cortes en em, no con los de Tailwind en px', () => {
@@ -545,7 +582,7 @@ describe('Banners de portada', () => {
     // Lo mismo que daban md:text-4xl y lg:text-5xl con 16 px.
     const size = (header: string) => cssBlock(css, header).match(/\.home-banner-title \{ ([^}]*) \}/)?.[1];
     expect(size('@media (min-width: 768px) {')).toBe('font-size: 2.25rem; line-height: 2.5rem;');
-    expect(size('@media (min-width: 64em) {')).toBe('font-size: 3rem; line-height: 1;');
+    expect(size('@media (min-width: 768px) and (min-width: 64em) {')).toBe('font-size: 3rem; line-height: 1;');
     expect(size('@media (min-width: 1366px) {')).toBe('font-size: 3rem; line-height: 1;');
   });
 

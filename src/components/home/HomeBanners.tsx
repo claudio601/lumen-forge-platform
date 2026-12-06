@@ -14,7 +14,11 @@ const HIGHLIGHT_ICONS: Record<BannerHighlightIcon, LucideIcon> = { shield: Shiel
 // 820px) con letra de 16 px (HomeBanners.css), y se dibuja a ese alto × 2000/936: 1026 px hasta 794 px
 // de ancho (480 de alto), 74,8vw + 432 px hasta 1365 y 1453 px (680 de alto) hasta 1452. Después, al
 // ancho de la pantalla. En el teléfono manda la foto vertical (<source>).
-const BANNER_SIZES = '(max-width: 794px) 1026px, (max-width: 1365px) calc(74.8vw + 432px), (max-width: 1452px) 1453px, 100vw';
+// Hasta 1365 px va en em y rem, como el CSS: en sizes se miden con la letra del navegador, así que con
+// la letra agrandada pide lo que se dibuja (49,625em = 794 px, 64,125rem = 1026 px y 27rem = 432 px con
+// 16 px). La primera entrada es el respaldo de letra agrandada en tableta angosta: la foto entera, al
+// ancho de la lámina. Con 16 px nunca se aplica (de 768 px a 767 px).
+const BANNER_SIZES = '(min-width: 768px) and (max-width: 47.9375em) 100vw, (max-width: 49.625em) 64.125rem, (max-width: 1365px) calc(74.8vw + 27rem), (max-width: 1452px) 1453px, 100vw';
 // La ilustración DIALux va entera (contain) hasta 1365 px: se dibuja al ancho de la lámina. Desde 1366,
 // como las fotos.
 const ILLUSTRATION_SIZES = '(max-width: 1365px) 100vw, (max-width: 1452px) 1453px, 100vw';
