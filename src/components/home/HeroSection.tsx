@@ -71,7 +71,7 @@ const HeroSection = () => {
               Catálogo técnico completo, despacho a todo Chile y asesoría especializada para tu proyecto de iluminación.
             </p>
 
-            <div className="flex flex-col sm:flex-row gap-3 mb-6">
+            <div className="home-banner-actions flex flex-col sm:flex-row gap-3 mb-6">
               <Button asChild size="lg" className="gap-2 text-base px-8 h-12 bg-primary hover:bg-primary/90 text-primary-foreground font-semibold">
                 <Link to="/catalogo">
                   Explorar catálogo <ArrowRight className="h-4 w-4" />

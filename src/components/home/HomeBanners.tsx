@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ReactNode, type RefObject } from 'react';
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode, type RefObject } from 'react';
 import './HomeBanners.css';
 import { Link } from 'react-router-dom';
 import { ArrowRight, CheckCircle2, Clock, Cpu, FileText, Shield, Sun, type LucideIcon } from 'lucide-react';
@@ -10,9 +10,11 @@ const DESKTOP_QUERY = '(min-width: 1024px) and (hover: hover) and (pointer: fine
 const MOTION_QUERY = '(prefers-reduced-motion: reduce)';
 const SLIDE_COUNT = HOME_BANNERS.length + 1;
 const HIGHLIGHT_ICONS: Record<BannerHighlightIcon, LucideIcon> = { shield: Shield, cpu: Cpu, clock: Clock, file: FileText, check: CheckCircle2, sun: Sun };
-// En escritorio la foto cubre la lámina, de alto clamp(680px, 46.8vw, 820px) (HomeBanners.css): hasta
-// 1452 px de ancho se dibuja a 680 × 2000/936 = 1453 px, más ancha que la pantalla.
-const BANNER_SIZES = '(min-width: 1024px) and (max-width: 1452px) and (hover: hover) and (pointer: fine) 1453px, 100vw';
+// Desde 768 px la foto cubre la lámina, de alto clamp(min(680px, max(480px, 35vw + 202px)), 46.8vw,
+// 820px) (HomeBanners.css), y se dibuja a ese alto × 2000/936: 1026 px hasta 794 px de ancho (480 de
+// alto), 74,8vw + 432 px hasta 1365 y 1453 px (680 de alto) hasta 1452. Después, al ancho de la
+// pantalla. En el teléfono manda la foto vertical (<source>).
+const BANNER_SIZES = '(max-width: 794px) 1026px, (max-width: 1365px) calc(74.8vw + 432px), (max-width: 1452px) 1453px, 100vw';
 // Blanco, no el morado de la marca: sobre el fondo oscuro el morado no llega a 3:1.
 const controlClass = 'inline-flex min-h-8 min-w-8 items-center justify-center rounded-full border border-white/30 text-white hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white';
 
@@ -234,7 +236,12 @@ export default function HomeBanners({ heroImageRef, firstSlide, heading }: {
             className={`home-banner-slide ${i === active ? 'is-active' : ''}`}
           >
             {banner ? <>
-              <div data-banner-image={banner.id} className={`home-banner-image${banner.illustration ? ' home-banner-image--ilustracion' : ''} absolute inset-0`}>
+              <div
+                data-banner-image={banner.id}
+                className={`home-banner-image${banner.illustration ? ' home-banner-image--ilustracion' : ''} absolute inset-0`}
+                // Va en el HTML prerenderizado: el encuadre lo decide CSS antes de hidratar.
+                style={{ '--product-right': banner.product.right } as CSSProperties}
+              >
                 {imagesReady && (
                   <picture>
                     <source media="(max-width: 767px)" srcSet={banner.imageMobile} width={520} height={936} />
@@ -260,7 +267,7 @@ export default function HomeBanners({ heroImageRef, firstSlide, heading }: {
                     <span className="text-gradient-primary">{banner.titleAccent}</span>
                   </p>
                   <p className="mb-8 text-base leading-relaxed text-gray-300 md:text-lg">{banner.text}</p>
-                  <div className="mb-6 flex flex-col gap-3 sm:flex-row">
+                  <div className="home-banner-actions mb-6 flex flex-col gap-3 sm:flex-row">
                     <Button asChild size="lg" className="h-12 gap-2 bg-primary px-8 text-base font-semibold text-primary-foreground hover:bg-primary/90">
                       <Link to={banner.cta.to}>{banner.cta.label} <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
                     </Button>

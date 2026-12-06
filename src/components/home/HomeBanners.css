@@ -28,21 +28,22 @@
 .home-banner-content { align-items: flex-start; padding-top: min(87vw, 350px); padding-bottom: 32px; min-height: 720px; }
 /* La portada conserva su foto y composición; los nuevos sujetos van arriba en móvil. */
 .home-cover-content { max-width: 36rem; min-height: 720px; }
+/* Teléfono: el sujeto completo arriba (foto vertical de 520×936). */
+.home-banner-image img { object-fit: contain; object-position: top center; }
 /* El degradado largo de la portada (HeroSection), pero medido desde el borde derecho del bloque de
-   texto y terminado 340 px después, para que el producto se vea con su luz (dueño, 05-12-2026).
-   Necesita una foto con la escena completa: sobre un bloque azul pintado en la foto se notaría el
-   corte.
-   --text-edge es ese borde: el margen del contenedor (Tailwind: 1400 px como máximo y 1 rem de
-   relleno) más el ancho del bloque (48 % del contenedor en tableta, 36 rem en escritorio). Va en
-   rem: con el texto agrandado el velo crece con él. */
+   texto, para que el producto se vea con su luz (dueño, 05-12-2026). Necesita una foto con la escena
+   completa: sobre un bloque azul pintado en la foto se notaría el corte.
+   --text-edge es ese borde (cada rango de ancho lo fija abajo). La cola mide 340 px desde 1366 px
+   (lo aprobado); más angosto, el 44 % del espacio a la derecha del texto, para terminar antes del
+   producto. Las paradas guardan las proporciones aprobadas: 60, 200 y 340 px de 340. */
 .home-banner-veil {
-  --text-edge: calc(max(0px, (100% - 1400px) / 2) + 1rem + 0.48 * (min(100%, 1400px) - 2rem));
+  --tail: min(340px, (100% - var(--text-edge)) * 0.44);
   background: linear-gradient(90deg,
     rgba(5,2,20,0.92) 0,
     rgba(10,5,30,0.80) calc(var(--text-edge) - 100px),
-    rgba(10,5,30,0.40) calc(var(--text-edge) + 60px),
-    rgba(10,5,30,0.12) calc(var(--text-edge) + 200px),
-    rgba(10,5,30,0) calc(var(--text-edge) + 340px));
+    rgba(10,5,30,0.40) calc(var(--text-edge) + var(--tail) * 60 / 340),
+    rgba(10,5,30,0.12) calc(var(--text-edge) + var(--tail) * 200 / 340),
+    rgba(10,5,30,0) calc(var(--text-edge) + var(--tail)));
 }
 @media (max-width: 767px) {
   /* La foto conserva el alto de diseño aunque la lámina crezca, para que el texto no la pise. */
@@ -50,38 +51,73 @@
   /* El velo horizontal oscurecería la mitad izquierda de la foto, que en el teléfono va arriba. */
   .home-banner-veil { display: none; }
 }
+/* Desde 768 px las reglas de alto, texto y foto dependen solo del ancho: una tableta y un
+   escritorio del mismo ancho se ven igual. El tipo de puntero solo decide la mecánica del
+   carrusel (más abajo). */
 @media (min-width: 768px) {
+  /* Alto: 680 a 820 px desde 1366 (lo aprobado); más angosto baja en forma continua hasta 480 px en
+     768 (560 en 1024), para que la foto cubra la lámina y el producto quepa entero a la derecha
+     del texto. Es mínimo, no fijo: con el texto agrandado la lámina crece. */
+  .home-banner-slide, .home-banner-content, .home-cover-content {
+    min-height: clamp(min(680px, max(480px, 35vw + 202px)), 46.8vw, 820px);
+  }
   .home-banner-content { align-items: center; padding-top: 48px; padding-bottom: 48px; }
-  .home-banner-content > div { max-width: 48%; }
+  /* La fila de botones puede pasar el ancho del bloque de texto, pero no el de la pantalla: con el
+     texto agrandado (200 %) los botones bajan de línea en vez de salirse. */
+  .home-banner-actions { width: max-content; max-width: calc(100vw - 2rem); flex-wrap: wrap; }
+  /* La foto cubre la lámina, como la portada. --product-right (dato de cada lámina en
+     homeBanners.ts) es el borde derecho del producto en la foto, como fracción de su ancho: el
+     encuadre lo deja a --edge del borde derecho de la lámina, y el clamp (100 % a 0 %) nunca deja
+     ver el fondo. Los porcentajes se resuelven contra la foto que se dibuja (la de 2000 o la de
+     1280). 100vw es el ancho de la lámina: con barra de desplazamiento clásica, 1-2 px de error. */
+  .home-banner-image { --edge: max(16px, 3vw); }
+  .home-banner-image img {
+    object-fit: cover;
+    object-position: clamp(100%, calc(var(--product-right, 0.5) * 100% + (1 - var(--product-right, 0.5)) * 100vw - var(--edge)), 0%) top;
+  }
+  /* La ilustración DIALux (fondo parejo) va entera y centrada en alto, con el borde de arriba y el de
+     abajo difuminados para que no se note dónde termina. A este ancho se dibuja a 100vw × 46,8vw
+     (proporción 2000×936). */
+  .home-banner-image--ilustracion img {
+    object-fit: contain;
+    object-position: center;
+    -webkit-mask-image: linear-gradient(to bottom, transparent calc(50% - 23.4vw), #000 calc(50% - 23.4vw + 48px), #000 calc(50% + 23.4vw - 48px), transparent calc(50% + 23.4vw));
+    mask-image: linear-gradient(to bottom, transparent calc(50% - 23.4vw), #000 calc(50% - 23.4vw + 48px), #000 calc(50% + 23.4vw - 48px), transparent calc(50% + 23.4vw));
+  }
 }
+@media (min-width: 768px) and (max-width: 1023px) {
+  .home-banner-content { padding-top: 24px; padding-bottom: 24px; }
+  .home-banner-content > div { max-width: max(22rem, 42%); }
+  .home-banner-veil { --text-edge: calc(1rem + max(22rem, 0.42 * (100% - 2rem))); }
+}
+@media (min-width: 1024px) {
+  .home-banner-content > div { max-width: min(36rem, 44%); }
+  .home-banner-veil { --text-edge: calc(max(0px, (100% - 1400px) / 2) + 1rem + min(36rem, 0.44 * (min(100%, 1400px) - 2rem))); }
+}
+/* Mecánica del carrusel en escritorio (la misma consulta que DESKTOP_QUERY en HomeBanners.tsx):
+   las láminas se superponen y cambian con un fundido. En tableta se deslizan. */
 @media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
   .home-banner-track { display: grid; overflow: visible; }
   .home-banner-slide {
     grid-area: 1 / 1;
     width: 100%;
-    min-height: clamp(680px, 46.8vw, 820px);
     visibility: hidden;
     opacity: 0;
     transition: opacity .5s, visibility .5s;
   }
-  .home-banner-content, .home-cover-content { min-height: clamp(680px, 46.8vw, 820px); }
   .home-banner-slide.is-active { visibility: visible; opacity: 1; }
-  .home-banner-content > div { max-width: 36rem; }
-  .home-banner-veil { --text-edge: calc(max(0px, (100% - 1400px) / 2) + 1rem + 36rem); }
 }
 @media (prefers-reduced-motion: reduce) {
   .home-banner-slide { transition: none; }
 }
-/* Conserva completo el sujeto en teléfonos anchos y tabletas. */
-.home-banner-image img { object-fit: contain; object-position: top center; }
-@media (min-width: 768px) {
-  .home-banner-image img { object-position: center; }
-}
-@media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
+/* Escritorio ancho: lo aprobado por el dueño (05-12-2026), sin cambios. */
+@media (min-width: 1366px) {
+  .home-banner-content > div { max-width: 36rem; }
+  .home-banner-veil { --text-edge: calc(max(0px, (100% - 1400px) / 2) + 1rem + 36rem); --tail: 340px; }
   /* Desde 1752 px de ancho la lámina deja de crecer en alto (820 px) y la foto se recorta en alto:
      anclada arriba, el recorte cae en el piso y no en el producto (en 2560 px, unos 380 px). */
-  .home-banner-image img { object-fit: cover; object-position: center top; }
+  .home-banner-image img { object-position: center top; }
   /* La ilustración DIALux no tiene piso: anclada arriba, desde unos 2.400 px se cortaría el pie de
      la planta (y en 3.440 px, la última fila de luminarias). Centrada se recorta parejo. */
-  .home-banner-image--ilustracion img { object-position: center; }
+  .home-banner-image--ilustracion img { object-fit: cover; object-position: center; -webkit-mask-image: none; mask-image: none; }
 }

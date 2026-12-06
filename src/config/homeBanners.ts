@@ -41,8 +41,14 @@ export interface HomeBanner {
   image1280: string;
   imageMobile: string;
   imageAlt: string;
+  /** Tramo horizontal del producto en la foto de escritorio, como fracción de su ancho (0 a 1),
+   *  medido sobre la foto de 2000 px de borde a borde de lo que se ve del producto (cabezal, panel,
+   *  poste, campana o plano). Entre 768 y 1365 px de ancho la foto cubre la lámina y el encuadre deja
+   *  `right` cerca del borde derecho de la lámina (HomeBanners.css, --product-right); `left` lo usa la
+   *  prueba que comprueba que el producto nunca queda bajo el bloque de texto. */
+  product: { left: number; right: number };
   /** Ilustración (DIALux), no foto: sin piso que recortar, en escritorio ancho va centrada en alto
-   *  y no anclada arriba como las fotos de producto (HomeBanners.css). */
+   *  y no anclada arriba como las fotos de producto; entre 768 y 1365 px va entera (HomeBanners.css). */
   illustration?: true;
   jumpseller_id?: number;
 }
@@ -60,6 +66,7 @@ export const HOME_BANNERS: readonly HomeBanner[] = [
     image1280: solar1280,
     imageMobile: solarMobile,
     imageAlt: 'Luminaria LED solar blanca con panel solar sobre el poste, encendida con luz cálida en una calle residencial al atardecer, con la cordillera nevada al fondo',
+    product: { left: 0.68, right: 0.94 },
     jumpseller_id: 11521285,
   },
   {
@@ -74,6 +81,7 @@ export const HOME_BANNERS: readonly HomeBanner[] = [
     image1280: vial1280,
     imageMobile: vialMobile,
     imageAlt: 'Luminaria LED de alumbrado público gris encendida sobre un poste, en una calle con neblina de noche',
+    product: { left: 0.50, right: 0.86 },
   },
   {
     id: 'antiexplosiva',
@@ -87,6 +95,7 @@ export const HOME_BANNERS: readonly HomeBanner[] = [
     image1280: apex1280,
     imageMobile: apexMobile,
     imageAlt: 'Campana LED UFO amarilla a prueba de explosión, encendida y colgada de una cadena bajo una viga de acero en una planta industrial',
+    product: { left: 0.59, right: 0.87 },
     jumpseller_id: 37404730,
   },
   {
@@ -101,6 +110,7 @@ export const HOME_BANNERS: readonly HomeBanner[] = [
     image1280: estadio1280,
     imageMobile: estadioMobile,
     imageAlt: 'Proyector LED de dos módulos con visera, montado en un poste, encendido bajo un cielo de atardecer',
+    product: { left: 0.53, right: 0.86 },
     jumpseller_id: 24663380,
   },
   {
@@ -115,6 +125,7 @@ export const HOME_BANNERS: readonly HomeBanner[] = [
     image1280: dialux1280,
     imageMobile: dialuxMobile,
     imageAlt: 'Planta ilustrativa con curvas de igual iluminación y puntos de luminarias',
+    product: { left: 0.53, right: 0.94 },
     illustration: true,
   },
 ];

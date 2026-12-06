@@ -63,6 +63,24 @@ const setDesktopQuery = (matches: boolean) => act(() => {
   query.listeners.forEach(fn => fn());
 });
 
+// Alto mínimo de la lámina desde 768 px (HomeBanners.css) y su valor en px a un ancho dado.
+const SLIDE_HEIGHT_CSS = 'clamp(min(680px, max(480px, 35vw + 202px)), 46.8vw, 820px)';
+const slideHeight = (width: number) =>
+  Math.max(Math.min(680, Math.max(480, 0.35 * width + 202)), Math.min(0.468 * width, 820));
+/** Ancho en px que el atributo sizes pide a un ancho de pantalla (solo los formatos que usamos). */
+function sizesAt(sizes: string, width: number) {
+  for (const entry of sizes.split(/,\s*(?![^(]*\))/)) {
+    const match = entry.match(/^(?:\(max-width: (\d+)px\) )?(.+)$/)!;
+    if (match[1] && width > Number(match[1])) continue;
+    const value = match[2];
+    const calc = value.match(/^calc\(([\d.]+)vw \+ (\d+)px\)$/);
+    if (calc) return Number(calc[1]) * width / 100 + Number(calc[2]);
+    if (value === '100vw') return width;
+    return Number(value.match(/^(\d+)px$/)![1]);
+  }
+  throw new Error(`sizes sin valor para ${width} px`);
+}
+
 beforeEach(() => {
   vi.useFakeTimers();
   media();
@@ -431,16 +449,59 @@ describe('Banners de portada', () => {
     expect(screen.getByRole('button', { name: 'Pausar banners' })).toBeEnabled();
   });
 
-  it('en escritorio chico pide la foto al ancho con que se dibuja, no al de la pantalla', () => {
+  it('desde tableta pide la foto al ancho con que se dibuja, no al de la pantalla', () => {
     vi.spyOn(HTMLImageElement.prototype, 'complete', 'get').mockReturnValue(true);
     mount();
-    // Alto mínimo de la lámina en escritorio (HomeBanners.css) × 2000/936 de la foto que la cubre.
     const css = readFileSync('src/components/home/HomeBanners.css', 'utf8');
-    const minHeight = Number(css.match(/\.home-banner-slide \{[^}]*min-height: clamp\((\d+)px/)![1]);
-    const drawn = Math.ceil(minHeight * 2000 / 936);
-    expect(drawn).toBe(1453);
-    const img = screen.getByAltText(HOME_BANNERS[0].imageAlt);
-    expect(img.getAttribute('sizes')).toBe(`(min-width: 1024px) and (max-width: ${drawn - 1}px) and (hover: hover) and (pointer: fine) ${drawn}px, 100vw`);
+    expect(css).toContain(`min-height: ${SLIDE_HEIGHT_CSS};`); // el modelo de abajo copia esta fórmula
+    const sizes = screen.getByAltText(HOME_BANNERS[0].imageAlt).getAttribute('sizes')!;
+    for (let width = 768; width <= 1800; width += 1) {
+      // Ni más chica que la foto dibujada (se vería borrosa) ni más de 2 px más grande.
+      const drawn = Math.max(width, slideHeight(width) * 2000 / 936);
+      expect(sizesAt(sizes, width), `${width} px`).toBeGreaterThanOrEqual(drawn - 0.5);
+      expect(sizesAt(sizes, width), `${width} px`).toBeLessThanOrEqual(drawn + 2);
+    }
+  });
+
+  it('entre 768 y 1365 px cada producto queda entero y a la derecha del bloque de texto', () => {
+    const css = readFileSync('src/components/home/HomeBanners.css', 'utf8');
+    // El modelo copia estas reglas de HomeBanners.css: si cambian, hay que cambiar el modelo.
+    for (const rule of [
+      '--edge: max(16px, 3vw)',
+      'object-position: clamp(100%, calc(var(--product-right, 0.5) * 100% + (1 - var(--product-right, 0.5)) * 100vw - var(--edge)), 0%) top',
+      '--text-edge: calc(1rem + max(22rem, 0.42 * (100% - 2rem)))',
+      '--text-edge: calc(max(0px, (100% - 1400px) / 2) + 1rem + min(36rem, 0.44 * (min(100%, 1400px) - 2rem)))',
+    ]) expect(css).toContain(rule);
+    for (let width = 768; width <= 1365; width += 1) {
+      const textEdge = width < 1024 ? 16 + Math.max(352, 0.42 * (width - 32)) : 16 + Math.min(576, 0.44 * (width - 32));
+      for (const banner of HOME_BANNERS) {
+        const { left, right } = banner.product;
+        expect(left, banner.id).toBeGreaterThanOrEqual(0);
+        expect(right, banner.id).toBeGreaterThan(left);
+        expect(right, banner.id).toBeLessThanOrEqual(1);
+        let start: number, end: number;
+        if (banner.illustration) {
+          // Entera (contain): a este ancho se dibuja al ancho de la lámina.
+          [start, end] = [left * width, right * width];
+        } else {
+          const drawn = slideHeight(width) * 2000 / 936;
+          const edge = Math.max(16, 0.03 * width);
+          const offset = Math.min(0, Math.max(width - drawn, width - edge - right * drawn));
+          [start, end] = [offset + left * drawn, offset + right * drawn];
+        }
+        expect(start, `${banner.id} en ${width} px: empieza bajo el texto`).toBeGreaterThanOrEqual(textEdge);
+        expect(end, `${banner.id} en ${width} px: se corta a la derecha`).toBeLessThanOrEqual(width);
+      }
+    }
+  });
+
+  it('el encuadre de cada foto va en el HTML del servidor, antes de hidratar', () => {
+    const { container } = staticHtml();
+    for (const banner of HOME_BANNERS) {
+      const image = container.querySelector(`[data-banner-image="${banner.id}"]`) as HTMLElement;
+      expect(image.style.getPropertyValue('--product-right')).toBe(String(banner.product.right));
+    }
+    container.remove();
   });
 
   it('las ocultas tienen aria-hidden y un atributo inert real, que retira sus enlaces del Tab', () => {
