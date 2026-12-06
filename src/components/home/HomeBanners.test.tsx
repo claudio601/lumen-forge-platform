@@ -486,8 +486,8 @@ describe('Banners de portada', () => {
       }
       // Con la letra del navegador agrandada, de 768 a 1365 px la lámina es la de 16 px en un ancho
       // proporcionalmente menor (medidas en rem y em), salvo el respaldo de tableta angosta, que dibuja
-      // la foto entera al ancho de la lámina. Con letra chica (12 px) el modelo de sizes es aproximado.
-      for (const font of [12, 20, 24, 32]) {
+      // la foto entera al ancho de la lámina. Con letra de 9 y 12 px sizes puede pedir hasta un 5 % de más.
+      for (const font of [9, 12, 20, 24, 32]) {
         const scale = font / 16;
         for (let width = 768; width <= 1365; width += 1) {
           const fallback = width <= 47.9375 * font;
@@ -495,9 +495,54 @@ describe('Banners de portada', () => {
           const drawn = banner.illustration || fallback ? width : cover;
           const asked = sizesAt(sizes, width, font);
           const label = `${banner.id} en ${width} px con letra de ${font} px`;
-          expect(asked, label).toBeGreaterThanOrEqual(font < 16 ? drawn * 0.98 : drawn - 0.5);
+          expect(asked, label).toBeGreaterThanOrEqual(drawn - 0.5);
           expect(asked, label).toBeLessThanOrEqual(font < 16 ? drawn * 1.05 : drawn + 2);
         }
+      }
+    }
+  });
+
+  it('la foto de la portada también pide el ancho con que se dibuja desde tableta', () => {
+    const css = readFileSync('src/components/home/HomeBanners.css', 'utf8');
+    const flat = (text: string) => text.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\s+/g, ' ').trim();
+    // La lámina de la portada (.home-cover-content) tiene los altos del modelo de abajo: el de tableta,
+    // el del respaldo de letra agrandada (720 px) y el de escritorio ancho.
+    const heights = (value: string) => `.home-banner-slide, .home-banner-content, .home-cover-content { min-height: ${value}; }`;
+    expect(flat(cssBlock(css, '@media (min-width: 768px) {'))).toContain(heights(SLIDE_HEIGHT_CSS));
+    expect(flat(cssBlock(css, '@media (min-width: 768px) and (max-width: 47.9375em) {'))).toContain(heights('720px'));
+    expect(flat(cssBlock(css, '@media (min-width: 1366px) {'))).toContain(heights('clamp(680px, 46.8vw, 820px)'));
+    const { container } = mount();
+    const hero = container.querySelector('img[fetchpriority="high"]')!;
+    // Cubre la lámina en todos los anchos y sin tope de alto: las reglas de contain y de --alto-foto son
+    // de las fotos de las demás láminas.
+    expect(hero).toHaveClass('object-cover');
+    expect(hero.closest('.home-banner-image')).toBeNull();
+    const sizes = hero.getAttribute('sizes')!;
+    // De 64em a 1135 px pide 1281 px aunque con la letra del navegador se dibuje a menos: con la letra
+    // mínima de Chrome el texto estira la lámina y la foto se dibuja a más de 1280 px (HeroSection).
+    const guarded = (width: number, font: number) => width >= 64 * font && width <= 1135;
+    for (let width = 768; width <= 1800; width += 1) {
+      const drawn = Math.max(width, slideHeight(width) * 2000 / 936);
+      const asked = sizesAt(sizes, width);
+      expect(asked, `${width} px`).toBeGreaterThanOrEqual(drawn - 0.5);
+      if (guarded(width, 16)) expect(asked, `${width} px`).toBe(1281);
+      else expect(asked, `${width} px`).toBeLessThanOrEqual(drawn + 2);
+    }
+    // En tableta (768 a 1023 px) pide menos de 1280: una pantalla de 1 px por punto baja la de 1280.
+    expect(sizesAt(sizes, 768)).toBeLessThan(1280);
+    expect(sizesAt(sizes, 1023)).toBeLessThan(1280);
+    // Con otra letra: el modelo de las láminas, salvo en el respaldo, donde la portada sigue cubierta con
+    // 720 px de alto (si el texto la estira, se dibuja más ancha y pide igual la de 2000).
+    for (const font of [9, 12, 20, 24, 32]) {
+      const scale = font / 16;
+      for (let width = 768; width <= 1365; width += 1) {
+        const height = width <= 47.9375 * font ? 720 : slideHeight(width / scale) * scale;
+        const drawn = Math.max(width, height * 2000 / 936);
+        const asked = sizesAt(sizes, width, font);
+        const label = `${width} px con letra de ${font} px`;
+        expect(asked, label).toBeGreaterThanOrEqual(drawn - 0.5);
+        if (guarded(width, font)) expect(asked, label).toBe(1281);
+        else expect(asked, label).toBeLessThanOrEqual(font < 16 ? drawn * 1.05 : drawn + 2);
       }
     }
   });

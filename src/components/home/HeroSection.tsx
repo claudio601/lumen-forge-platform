@@ -1,5 +1,5 @@
 import { useRef } from 'react';
-import HomeBanners from './HomeBanners';
+import HomeBanners, { COVER_SIZES, NARROW_TABLET_MEDIA } from './HomeBanners';
 import { Link } from 'react-router-dom';
 import { ArrowRight, FileText, Zap, Shield, Info } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -17,8 +17,19 @@ import hero2000 from '@/assets/hero/hero-2000.webp';
 // resolución completa (520x936, 12 KB) y no una versión achicada, que se vería borrosa.
 export const HERO_MOBILE_MEDIA = '(max-width: 767.98px)';
 export const HERO_SRCSET = `${hero1280} 1280w, ${hero2000} 2000w`;
-// El alto reservado del hero exige unos 1.550 px de foto horizontal en tabletas y escritorio chico.
-export const HERO_SIZES = '(max-width: 1279px) 1550px, 100vw';
+// Desde 768 px la foto cubre la lámina, del mismo alto que las demás (COVER_SIZES): con letra de 16 px se
+// dibuja a 1026 px de ancho en 768, 1197 en 1024 y 1453 de 1366 a 1452. Así una pantalla de 1 px por
+// punto baja la de 1280 en tableta (768 a 1023 px) y la de 2000 donde hace falta.
+// A diferencia de las láminas, la foto de la portada no tiene tope de alto: si el texto estira la lámina,
+// se dibuja más ancha. Con la letra mínima de Chrome (20 o 24 px), de 1024 a 1133 px la lámina sube a
+// 653-686 px y la foto se dibuja a unos 1395-1466 px. Por eso de 64em a 1135 px pide 1281 px: baja
+// siempre la de 2000, como antes. Desde 1135 px COVER_SIZES ya pide más de 1280. De 768 a 1023 px la
+// letra mínima no la estira tanto (la foto queda bajo 1280 px). Solo un font-size de 20 px en el html,
+// puesto por una extensión, la amplía ahí hasta un 14 %: sizes no lo puede saber y es raro.
+// En el respaldo de tableta angosta (letra agrandada) la foto sigue cubriendo la lámina, que mide al menos
+// 720 px de alto: se dibuja a 720 × 2000/936 = 1539 px de ancho (más, si el texto la estira; sobre 1280 px
+// el navegador igual elige la de 2000).
+export const HERO_SIZES = `${NARROW_TABLET_MEDIA} 1539px, (min-width: 64em) and (max-width: 1135px) 1281px, ${COVER_SIZES}`;
 // El h1 de la página: la segunda parte va con el degradado de la marca.
 const HERO_TITLE = ['Iluminación LED profesional para', 'proyectos, empresas y hogar'] as const;
 
