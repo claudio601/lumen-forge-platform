@@ -125,6 +125,8 @@ export const SITE_EVENTS = [
   'guia_cta_click',
   // Búsqueda en /buscar, desde el encabezado o en la página (auditoría UX, §7.2 y KPI 9)
   'search',
+  // Portada (plan de banners, §6): clic en un botón de una lámina o en el aviso DS1
+  'portada_cta_click',
 ] as const;
 export type SiteEvent = (typeof SITE_EVENTS)[number];
 
@@ -684,6 +686,24 @@ export type GuideCtaPlace = 'guia_texto' | 'guia_recuadro';
  */
 export function trackGuideCta(place: GuideCtaPlace, linkUrl: string, pagePath: string): void {
   sendEvent('guia_cta_click', { link_url: linkUrl, link_type: place, page_path: pagePath });
+}
+
+/**
+ * Dónde está un botón de la portada (plan de banners, §6): `hero` en la lámina de la portada y en
+ * el aviso DS1 bajo el carrusel; `banner_<id>` en las demás láminas, con el id de
+ * src/config/homeBanners.ts (no la posición: si se reordenan o se cambia una, sus clics no se
+ * mezclan con los de otra). Son valores propios de link_type, distintos de los de contacto
+ * (whatsapp, email, phone) y de las guías.
+ */
+export type HomeCtaPlace = 'hero' | `banner_${string}`;
+
+/**
+ * Clic en un botón de la portada: un portada_cta_click con el destino (link_url) y el lugar
+ * (link_type). El botón se distingue por el destino: «Cotizar proyecto» siempre lleva a
+ * /cotizador. Como todo evento, solo con la medición de visitas aceptada (sendEvent).
+ */
+export function trackHomeCta(place: HomeCtaPlace, linkUrl: string): void {
+  sendEvent('portada_cta_click', { link_url: linkUrl, link_type: place, page_path: '/' });
 }
 
 /**

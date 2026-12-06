@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, FileText, Zap, Shield, Info } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { DS1_NOTICE } from '@/config/navigation';
+import { trackHomeCta } from '@/lib/analytics';
 import heroMovil from '@/assets/hero/hero-movil.webp';
 import hero1280 from '@/assets/hero/hero-1280.webp';
 import hero2000 from '@/assets/hero/hero-2000.webp';
@@ -73,12 +74,12 @@ const HeroSection = () => {
 
             <div className="home-banner-actions flex flex-col sm:flex-row gap-3 mb-6">
               <Button asChild size="lg" className="gap-2 text-base px-8 h-12 bg-primary hover:bg-primary/90 text-primary-foreground font-semibold">
-                <Link to="/catalogo">
+                <Link to="/catalogo" onClick={() => trackHomeCta('hero', '/catalogo')}>
                   Explorar catálogo <ArrowRight className="h-4 w-4" />
                 </Link>
               </Button>
               <Button asChild size="lg" className="gap-2 text-base h-12 text-white font-semibold border border-primary/40 bg-white/10 hover:bg-white/20 backdrop-blur-md">
-                <Link to="/cotizador">
+                <Link to="/cotizador" onClick={() => trackHomeCta('hero', '/cotizador')}>
                   <FileText className="h-4 w-4" /> Cotizar proyecto
                 </Link>
               </Button>
@@ -103,6 +104,7 @@ const HeroSection = () => {
       <div className="container">
         <Link
           to={DS1_NOTICE.to}
+          onClick={() => trackHomeCta('hero', DS1_NOTICE.to)}
           className="group flex items-start gap-2 rounded-lg border border-white/15 bg-white/5 px-3 py-2.5 text-sm text-gray-200 backdrop-blur-sm transition-colors hover:border-primary/50 hover:bg-white/10"
         >
           <Info className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden="true" />

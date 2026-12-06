@@ -3,6 +3,7 @@ import './HomeBanners.css';
 import { Link } from 'react-router-dom';
 import { ArrowRight, CheckCircle2, Clock, Cpu, FileText, Shield, Sun, type LucideIcon } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { trackHomeCta } from '@/lib/analytics';
 import { BANNER_INTERVAL_MS, COVER_INTERVAL_MS, HOME_BANNERS, HOME_BANNERS_ROTATE, type BannerHighlightIcon } from '@/config/homeBanners';
 
 // La misma consulta se usa en las variantes CSS. Nunca decide la distribución en JS.
@@ -276,10 +277,10 @@ export default function HomeBanners({ heroImageRef, firstSlide, heading }: {
                   <p className="mb-8 text-base leading-relaxed text-gray-300 md:text-lg">{banner.text}</p>
                   <div className="home-banner-actions mb-6 flex flex-col gap-3 sm:flex-row">
                     <Button asChild size="lg" className="h-12 gap-2 bg-primary px-8 text-base font-semibold text-primary-foreground hover:bg-primary/90">
-                      <Link to={banner.cta.to}>{banner.cta.label} <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
+                      <Link to={banner.cta.to} onClick={() => trackHomeCta(`banner_${banner.id}`, banner.cta.to)}>{banner.cta.label} <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
                     </Button>
                     <Button asChild size="lg" className="h-12 gap-2 border border-primary/40 bg-white/10 text-base font-semibold text-white backdrop-blur-md hover:bg-white/20">
-                      <Link to="/cotizador"><FileText className="h-4 w-4" aria-hidden="true" /> Cotizar proyecto</Link>
+                      <Link to="/cotizador" onClick={() => trackHomeCta(`banner_${banner.id}`, '/cotizador')}><FileText className="h-4 w-4" aria-hidden="true" /> Cotizar proyecto</Link>
                     </Button>
                   </div>
                   <ul className="flex flex-wrap gap-5">

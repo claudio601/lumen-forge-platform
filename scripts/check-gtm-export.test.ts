@@ -58,7 +58,7 @@ describe('check-gtm-export: el contenedor de la tabla 6.4 pasa', () => {
     expect(v.approved).toBe(true);
     // La plantilla de Meta viene modificada (su permiso de scripts): recuerda comparar el código
     expect(v.notes.join(' ')).toMatch(/Comparar su código con el de la v2\.0\.9: solo debe cambiar ese permiso/);
-    expect(v.notes.join(' ')).not.toMatch(/guia_cta_click|search|results_count/);
+    expect(v.notes.join(' ')).not.toMatch(/guia_cta_click|search|results_count|portada_cta_click/);
   });
 
   it('las listas del script son las del sitio: eventos de GA4 (T09) y parámetros (tabla 3.5)', async () => {
@@ -73,7 +73,7 @@ describe('check-gtm-export: el contenedor de la tabla 6.4 pasa', () => {
     expect(PENDING_EVENT_PARAMS).toEqual([]);
   });
 
-  it.each(['guia_cta_click', 'search'])('T09 sin %s no pasa, y el informe nombra el evento que falta', event => {
+  it.each(['guia_cta_click', 'search', 'portada_cta_click'])('T09 sin %s no pasa, y el informe nombra el evento que falta', event => {
     const e = clone();
     const p = param(triggerNamed(e, 'T09').customEventFilter![0], 'arg1');
     expect(p.value).toContain(`|${event}`);
@@ -88,17 +88,17 @@ describe('check-gtm-export: el contenedor de la tabla 6.4 pasa', () => {
     expect(v.notes.join(' ')).not.toContain(event);
   });
 
-  it('GA03 sin results_count no pasa, y el informe nombra el parámetro que falta', () => {
+  it.each(['results_count', 'link_url', 'link_type'])('GA03 sin %s no pasa, y el informe nombra el parámetro que falta', key => {
     const e = clone();
     const table = param(tagNamed(e, 'GA03'), 'eventSettingsTable');
-    expect(table.list!.some(row => row.map!.some(p => p.key === 'parameter' && p.value === 'results_count'))).toBe(true);
-    table.list = table.list!.filter(row => !row.map!.some(p => p.key === 'parameter' && p.value === 'results_count'));
+    expect(table.list!.some(row => row.map!.some(p => p.key === 'parameter' && p.value === key))).toBe(true);
+    table.list = table.list!.filter(row => !row.map!.some(p => p.key === 'parameter' && p.value === key));
     const v = reviewExport(e);
     expect(v.approved).toBe(false);
     expect(v.tags.find(t => t.name.startsWith('GA03'))!.issues).toEqual([
-      'faltan parámetros de evento del sitio (tabla 3.5): results_count',
+      `faltan parámetros de evento del sitio (tabla 3.5): ${key}`,
     ]);
-    expect(v.notes.join(' ')).not.toContain('results_count');
+    expect(v.notes.join(' ')).not.toContain(key);
   });
 
   it('un parámetro que no es del sitio sigue bloqueando', () => {
