@@ -27,7 +27,8 @@
 //      eventos del sitio, y el informe nombra el que falta o sobra; un evento nuevo que el
 //      contenedor publicado aún no tiene (PENDING_SITE_EVENTS) puede faltar: nota. Lo mismo con
 //      un parámetro nuevo que GA03 aún no envía (PENDING_EVENT_PARAMS). Ambas listas están vacías:
-//      el contenedor propio, publicado desde el 8-11-2026, ya incluye guia_cta_click, search y results_count.
+//      el contenedor propio, publicado desde el 8-11-2026, ya incluye guia_cta_click, search y results_count,
+//      y desde el 06-12-2026, portada_cta_click.
 //      GA03 tiene que enviar results_count (REQUIRED_EVENT_PARAMS); el resto de la tabla 3.5 es solo techo.
 //   5. Ajustes: send_page_view: false, Signals y personalización apagados y cookies de 395 días
 //      en GA4; la etiqueta de Google de Ads con sus cookies por defecto (_gcl_…, 90 días);
@@ -118,13 +119,14 @@ export const SITE_EVENTS: readonly string[] = [
   'instalacion_cta_final_click',
   'guia_cta_click',
   'search',
+  'portada_cta_click',
 ];
 
 /**
  * Eventos nuevos del sitio que el contenedor publicado todavía no tiene. Si T09 no los incluye,
  * es una nota: llegan a la capa de datos pero no a GA4. Al sumarlos al contenedor publicado,
  * se sacan de esta lista y su ausencia vuelve a bloquear. Hoy está vacía: el contenedor propio
- * (desde el 8-11-2026) ya incluye guia_cta_click y search.
+ * ya incluye guia_cta_click y search (desde el 8-11-2026) y portada_cta_click (desde el 06-12-2026).
  */
 export const PENDING_SITE_EVENTS: readonly string[] = [];
 

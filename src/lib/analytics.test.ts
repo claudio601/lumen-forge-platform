@@ -45,11 +45,11 @@ const EVENT_KEYS = [...TABLE_3_5, ...NEW_PARAMS];
 const STATE = ['site_platform', 'elights_env', 'meta_consent'];
 /**
  * Regex del activador T09 del contenedor propio publicado desde el 8-11-2026. Incluye
- * guia_cta_click (las guías) y search (la búsqueda, auditoría UX KPI 9): check-gtm-export
- * exige ambos eventos en una exportación nueva.
+ * guia_cta_click (las guías), search (la búsqueda, auditoría UX KPI 9) y, desde el 06-12-2026,
+ * portada_cta_click (los botones de la portada): check-gtm-export los exige en una exportación nueva.
  */
 const T09 =
-  /^(generate_lead|whatsapp_click|contact_email_click|contact_phone_click|add_to_quote|request_cart_add|request_cart_view|request_cart_remove|request_form_start|request_form_submit_error|cotizacion_form_submit_error|cotizador_submit_error|estudio_luminico_form_submit|estudio_luminico_form_submit_error|instalacion_form_view|instalacion_form_submit_attempt|instalacion_form_submit_failure|estudio_luminico_cta_hero_click|instalacion_cta_hero_click|instalacion_cta_final_click|guia_cta_click|search)$/;
+  /^(generate_lead|whatsapp_click|contact_email_click|contact_phone_click|add_to_quote|request_cart_add|request_cart_view|request_cart_remove|request_form_start|request_form_submit_error|cotizacion_form_submit_error|cotizador_submit_error|estudio_luminico_form_submit|estudio_luminico_form_submit_error|instalacion_form_view|instalacion_form_submit_attempt|instalacion_form_submit_failure|estudio_luminico_cta_hero_click|instalacion_cta_hero_click|instalacion_cta_final_click|guia_cta_click|search|portada_cta_click)$/;
 
 interface Env {
   gtm?: string | null;
@@ -399,6 +399,36 @@ describe('eventos y parámetros (tablas 3.4 y 3.5)', () => {
     ]);
     // Valores propios de link_type: no se mezclan con los de contacto (tabla de Meta Contact)
     for (const e of eventsNamed('guia_cta_click')) expect(['whatsapp', 'email', 'phone']).not.toContain(e.link_type);
+  });
+
+  it('portada_cta_click (plan de banners, §6): el destino, el lugar y la portada', async () => {
+    window.history.replaceState({}, '', '/?gclid=Cj0KC');
+    const m = await load();
+    decide(m, VISITS);
+    m.a.trackHomeCta('hero', '/catalogo');
+    m.a.trackHomeCta('banner_estudio-dialux', '/cotizador');
+    const clicks = eventsNamed('portada_cta_click');
+    expect(clicks.map(e => [e.link_url, e.link_type, e.page_path])).toEqual([
+      ['/catalogo', 'hero', '/'],
+      ['/cotizador', 'banner_estudio-dialux', '/'],
+    ]);
+    for (const e of clicks) {
+      expect(Object.keys(e).sort()).toEqual(['event', ...EVENT_KEYS].sort());
+      // Sin anuncios aceptados, el gclid no sale (cleanLocation)
+      expect(e.page_location).toBe(window.location.origin + '/');
+      // Valores propios de link_type: no se mezclan con los de contacto (tabla de Meta Contact)
+      expect(['whatsapp', 'email', 'phone']).not.toContain(e.link_type);
+    }
+    expect(T09.test('portada_cta_click')).toBe(true);
+  });
+
+  it('portada_cta_click: sin decisión o con Rechazar, nada', async () => {
+    const m = await load();
+    m.a.trackHomeCta('hero', '/cotizador');
+    expectNothingLoaded();
+    decide(m, REJECT);
+    m.a.trackHomeCta('banner_antiexplosiva', '/cotizador');
+    expectNothingLoaded();
   });
 
   it('search (auditoría UX, KPI 9): cuántos resultados y la página, sin el texto buscado', async () => {

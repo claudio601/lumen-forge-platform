@@ -388,4 +388,11 @@ Especificación: `~/proyectos/elights-merchant-2026-11/spec-feed-merchant.md` (u
 
 ---
 
+## 19. Portada: medición de los botones
+
+- `portada_cta_click` (plan de banners, §6, `~/proyectos/elights-banners-2026-12/spec-banners-portada.md`): cada clic en un botón de una lámina o en el aviso DS1, con `link_url` (el destino) y `link_type`: `hero` en la lámina de la portada y en el aviso DS1, `banner_<id>` en las demás (el id de `src/config/homeBanners.ts`, no la posición). «Cotizar proyecto» se reconoce por el destino (`/cotizador`). `trackHomeCta` en `src/lib/analytics.ts`; `src/components/home/PortadaCta.test.tsx` exige que todo enlace de la portada se mida.
+- Llega a GA4 por el activador T09 del contenedor propio (GTM-TXMFXN2D), que lo incluye desde el 06-12-2026. Un evento nuevo del sitio va también en `SITE_EVENTS` de `scripts/check-gtm-export.ts`, en la regex T09 de `analytics.test.ts` y en la exportación sintética (`scripts/fixtures/gtm-export/contenedor-sitio-v1.json`), y se publica en GTM el día de la fusión.
+
+---
+
 > Actualizar este archivo después de cada corrección significativa o decisión de arquitectura.
