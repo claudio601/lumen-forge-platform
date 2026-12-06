@@ -251,7 +251,7 @@ export default function HomeBanners({ heroImageRef, firstSlide, heading }: {
               >
                 {imagesReady && (
                   <picture>
-                    <source media="(max-width: 767px)" srcSet={banner.imageMobile} width={520} height={936} />
+                    <source media="(max-width: 767.98px)" srcSet={banner.imageMobile} width={520} height={936} />
                     <img src={banner.image} srcSet={`${banner.image1280} 1280w, ${banner.image} 2000w`} sizes={banner.illustration ? ILLUSTRATION_SIZES : BANNER_SIZES} alt={banner.imageAlt} width={2000} height={936} className="absolute inset-0 h-full w-full object-cover" />
                   </picture>
                 )}
@@ -265,7 +265,7 @@ export default function HomeBanners({ heroImageRef, firstSlide, heading }: {
               }} />
               <div className="home-banner-content container relative flex h-full items-center">
                 <div className="max-w-xl">
-                  <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/20 px-3 py-1.5 text-xs font-semibold text-primary-foreground/90">
+                  <div className="home-banner-eyebrow mb-6 inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/20 px-3 py-1.5 text-xs font-semibold text-primary-foreground/90">
                     <span className="h-1.5 w-1.5 rounded-full bg-primary motion-safe:animate-pulse" aria-hidden="true" />
                     {banner.eyebrow}
                   </div>

@@ -37,6 +37,10 @@
    (100 px) y --tail la cola después del borde: 340 px desde 1366 px (lo aprobado); más angosto, el
    44 % del espacio a la derecha del texto, para terminar antes del producto. Las paradas guardan las
    proporciones aprobadas: 60, 200 y 340 px de 340. */
+/* El recuadro superior (text-xs) trae un interlineado fijo de 1rem: con la letra mínima de Chrome la
+   letra crece y sus dos líneas se montaban. Sin unidad sigue a la letra que se dibuja (la mínima de
+   Chrome no cambia los em); con 0,75rem da 16 px, como antes. */
+.home-banners .home-banner-eyebrow { line-height: 1.33334; }
 .home-banner-veil {
   --lead: 100px;
   --tail: 340px;
@@ -47,7 +51,9 @@
     rgba(10,5,30,0.12) calc(var(--text-edge) + var(--tail) * 200 / 340),
     rgba(10,5,30,0) calc(var(--text-edge) + var(--tail)));
 }
-@media (max-width: 767px) {
+/* 767.98px y no 767px: con un ancho fraccionario (767,2 px con la pantalla al 125 %) no queda un hueco
+   entre el teléfono y la tableta. Lo mismo en el <source> de las fotos (HomeBanners.tsx y HeroSection). */
+@media (max-width: 767.98px) {
   /* La foto conserva el alto de diseño aunque la lámina crezca, para que el texto no la pise. */
   .home-banner-slide > .home-banner-image { bottom: auto; height: 720px; }
   /* El velo horizontal oscurecería la mitad izquierda de la foto, que en el teléfono va arriba. */
@@ -83,27 +89,41 @@
     --lead: 6.25rem;
     --tail: min(21.25rem, (100% - var(--text-edge)) * 0.44);
   }
-  /* La fila de botones puede pasar el ancho del bloque de texto, pero no el de la pantalla: con el
-     texto agrandado (200 %) los botones bajan de línea en vez de salirse. */
-  .home-banner-actions { width: max-content; max-width: calc(100vw - 2rem); flex-wrap: wrap; }
+  /* La fila de botones puede pasar el ancho del bloque de texto (lo aprobado: hasta 494 px con 16 px),
+     pero no 32rem ni el de la pantalla: si la letra crece sin que crezca el rem (letra mínima de Chrome),
+     los botones bajan de línea en vez de quedar sobre la parte encendida del producto. */
+  .home-banner-actions { width: max-content; max-width: min(calc(100vw - 2rem), 32rem); flex-wrap: wrap; }
   /* La foto cubre la lámina, como la portada. --product-right (dato de cada lámina en
      homeBanners.ts) es el borde derecho del producto en la foto, como fracción de su ancho: el
      encuadre lo deja a --edge del borde derecho de la lámina, y el clamp (100 % a 0 %) nunca deja
      ver el fondo. Los porcentajes se resuelven contra la foto que se dibuja (la de 2000 o la de
      1280). 100vw es el ancho de la lámina: con barra de desplazamiento clásica, 1-2 px de error. */
   .home-banner-image { --edge: max(1rem, 3vw); }
-  /* La foto conserva el alto de diseño aunque la lámina crezca (como en el teléfono): si el texto
-     crece sin que cambie el corte en em (el tamaño de letra mínimo de Chrome, o un font-size en el
-     html puesto por una extensión), la foto en cover no se agranda hasta quedar bajo el texto; lo que
-     sobra abajo queda en el azul de la lámina. Es el menor de dos altos: en rem (el de la lámina) y en
-     em con font-size: medium (la letra del navegador, la misma de los cortes en em). Con la letra del
-     navegador, agrandada o no, los dos son el alto mínimo de la lámina: no cambia nada. */
+  /* La foto conserva el alto de diseño aunque la lámina crezca: si el texto crece sin que cambie el
+     corte en em (la letra mínima de Chrome, un font-size en el html puesto por una extensión, o la
+     portada que estira el carrusel), la foto en cover no se agranda hasta quedar bajo el texto. Es el
+     menor de dos altos: en rem (el de la lámina) y en em con font-size: medium (la letra del navegador,
+     la misma de los cortes en em). Con la letra del navegador, agrandada o no, los dos altos son el
+     alto mínimo de la lámina: no cambia nada. */
   .home-banner-slide > .home-banner-image {
     font-size: medium;
-    bottom: auto;
-    height: min(
+    --alto-foto: min(
       clamp(min(42.5rem, max(30rem, 35vw + 12.625rem)), 46.8vw, 51.25rem),
       clamp(min(42.5em, max(30em, 35vw + 12.625em)), 46.8vw, 51.25em));
+    /* Lo que sobra bajo la foto (menos 0,125rem, por el redondeo del alto de la lámina), hasta 3rem. */
+    --fundido: min(3rem, max(0px, 100% - var(--alto-foto) - 0.125rem));
+  }
+  .home-banner-slide > .home-banner-image img { max-height: var(--alto-foto); }
+  /* Si sobra, el borde de abajo de la foto se funde con el azul de la lámina. Si no, mide 0 y no dibuja
+     nada (una máscara cambiaba el remuestreo de la foto). */
+  .home-banner-slide > .home-banner-image::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: calc(var(--alto-foto) - var(--fundido));
+    height: var(--fundido);
+    background: linear-gradient(to bottom, rgb(11 13 32 / 0), #0b0d20);
   }
   .home-banner-image img {
     object-fit: cover;
@@ -142,8 +162,14 @@
     --lead: 100px;
     --tail: 340px;
   }
-  .home-banner-slide > .home-banner-image { bottom: 0; height: auto; }
+  .home-banner-slide > .home-banner-image img { max-height: none; }
+  .home-banner-slide > .home-banner-image::after { content: none; }
   .home-banner-image img { object-fit: contain; object-position: center; }
+}
+/* En el respaldo, el título como en main: 3rem desde 1024 px (el lg: de Tailwind). Con 2,25rem la línea
+   de la portada llegaba más a la derecha, sobre la luminaria. Con 16 px nunca se aplica. */
+@media (min-width: 1024px) and (max-width: 47.9375em) {
+  .home-banners .home-banner-title { font-size: 3rem; line-height: 1; }
 }
 /* Mecánica del carrusel en escritorio (la misma consulta que DESKTOP_QUERY en HomeBanners.tsx):
    las láminas se superponen y cambian con un fundido. En tableta se deslizan. */
@@ -171,7 +197,8 @@
   .home-banner-veil { --text-edge: calc(max(0px, (100% - 1400px) / 2) + 1rem + 36rem); --lead: 100px; --tail: 340px; }
   /* Desde 1752 px de ancho la lámina deja de crecer en alto (820 px) y la foto se recorta en alto:
      anclada arriba, el recorte cae en el piso y no en el producto (en 2560 px, unos 380 px). */
-  .home-banner-slide > .home-banner-image { bottom: 0; height: auto; }
+  .home-banner-slide > .home-banner-image img { max-height: none; }
+  .home-banner-slide > .home-banner-image::after { content: none; }
   .home-banner-image img { object-fit: cover; object-position: center top; }
   /* La ilustración DIALux no tiene piso: anclada arriba, desde unos 2.400 px se cortaría el pie de
      la planta (y en 3.440 px, la última fila de luminarias). Centrada se recorta parejo. */
