@@ -88,17 +88,17 @@ describe('check-gtm-export: el contenedor de la tabla 6.4 pasa', () => {
     expect(v.notes.join(' ')).not.toContain(event);
   });
 
-  it('GA03 sin results_count no pasa, y el informe nombra el parámetro que falta', () => {
+  it.each(['results_count', 'link_url', 'link_type'])('GA03 sin %s no pasa, y el informe nombra el parámetro que falta', key => {
     const e = clone();
     const table = param(tagNamed(e, 'GA03'), 'eventSettingsTable');
-    expect(table.list!.some(row => row.map!.some(p => p.key === 'parameter' && p.value === 'results_count'))).toBe(true);
-    table.list = table.list!.filter(row => !row.map!.some(p => p.key === 'parameter' && p.value === 'results_count'));
+    expect(table.list!.some(row => row.map!.some(p => p.key === 'parameter' && p.value === key))).toBe(true);
+    table.list = table.list!.filter(row => !row.map!.some(p => p.key === 'parameter' && p.value === key));
     const v = reviewExport(e);
     expect(v.approved).toBe(false);
     expect(v.tags.find(t => t.name.startsWith('GA03'))!.issues).toEqual([
-      'faltan parámetros de evento del sitio (tabla 3.5): results_count',
+      `faltan parámetros de evento del sitio (tabla 3.5): ${key}`,
     ]);
-    expect(v.notes.join(' ')).not.toContain('results_count');
+    expect(v.notes.join(' ')).not.toContain(key);
   });
 
   it('un parámetro que no es del sitio sigue bloqueando', () => {

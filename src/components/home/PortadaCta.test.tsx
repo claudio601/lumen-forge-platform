@@ -1,7 +1,7 @@
 // Botones de la portada (plan de banners, §6): cada clic se mide como portada_cta_click, con el
 // destino y el lugar: `hero` en la lámina de la portada y en el aviso DS1, `banner_<id>` en las
-// demás láminas. Todos los enlaces de la sección se miden: uno nuevo sin medir hace fallar la
-// prueba. trackHomeCta respeta el consentimiento (lo prueba src/lib/analytics.test.ts).
+// demás láminas. Todos los enlaces de las láminas y del aviso DS1 se miden: uno nuevo sin medir
+// hace fallar la prueba. Las secciones de más abajo de la portada no usan este evento. trackHomeCta respeta el consentimiento (lo prueba src/lib/analytics.test.ts).
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen, within } from '@testing-library/react';

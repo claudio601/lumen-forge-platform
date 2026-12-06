@@ -29,7 +29,8 @@
 //      un parámetro nuevo que GA03 aún no envía (PENDING_EVENT_PARAMS). Ambas listas están vacías:
 //      el contenedor propio, publicado desde el 8-11-2026, ya incluye guia_cta_click, search y results_count,
 //      y desde el 06-12-2026, portada_cta_click.
-//      GA03 tiene que enviar results_count (REQUIRED_EVENT_PARAMS); el resto de la tabla 3.5 es solo techo.
+//      GA03 tiene que enviar results_count, link_url y link_type (REQUIRED_EVENT_PARAMS); el resto de la
+//      tabla 3.5 es solo techo.
 //   5. Ajustes: send_page_view: false, Signals y personalización apagados y cookies de 395 días
 //      en GA4; la etiqueta de Google de Ads con sus cookies por defecto (_gcl_…, 90 días);
 //      conversiones sin valor, sin ID de transacción ni conversiones mejoradas; vinculador sin
@@ -148,10 +149,11 @@ export const PENDING_EVENT_PARAMS: readonly string[] = [];
 
 /**
  * Parámetros que GA03 tiene que enviar (piso; el resto de la tabla 3.5 es solo techo). results_count:
- * sin él, la búsqueda llega a GA4 sin saber si dio resultados (KPI 9). Uno que vuelva a quedar
- * pendiente (PENDING_EVENT_PARAMS) pasa a nota.
+ * sin él, la búsqueda llega a GA4 sin saber si dio resultados (KPI 9). link_url y link_type: sin
+ * ellos, guia_cta_click y portada_cta_click llegan sin destino ni lugar, y los clics de contacto
+ * sin su tipo. Uno que vuelva a quedar pendiente (PENDING_EVENT_PARAMS) pasa a nota.
  */
-export const REQUIRED_EVENT_PARAMS: readonly string[] = ['results_count'];
+export const REQUIRED_EVENT_PARAMS: readonly string[] = ['results_count', 'link_url', 'link_type'];
 
 /** content_name: la lista cerrada de 8 valores (decisión 1a del dueño; Política de privacidad 1.5). */
 export const CONTENT_NAME_VALUES: readonly string[] = [
