@@ -14,7 +14,7 @@ import hero2000 from '@/assets/hero/hero-2000.webp';
 // La foto se recorta para cubrir la sección (object-cover), así que se dibuja más ancha que la
 // pantalla: en el teléfono, unas 4 veces. Por eso el teléfono recibe el centro de la foto a su
 // resolución completa (520x936, 12 KB) y no una versión achicada, que se vería borrosa.
-export const HERO_MOBILE_MEDIA = '(max-width: 767px)';
+export const HERO_MOBILE_MEDIA = '(max-width: 767.98px)';
 export const HERO_SRCSET = `${hero1280} 1280w, ${hero2000} 2000w`;
 // El alto reservado del hero exige unos 1.550 px de foto horizontal en tabletas y escritorio chico.
 export const HERO_SIZES = '(max-width: 1279px) 1550px, 100vw';
@@ -55,12 +55,12 @@ const HeroSection = () => {
           {/* Sin animación de entrada: en el HTML generado en el servidor el título quedaría
               invisible hasta que cargue el JavaScript (por eso ya no usa framer-motion). */}
           <div className="max-w-xl z-10">
-            <div className="inline-flex items-center gap-2 bg-primary/20 border border-primary/30 text-primary-foreground/90 text-xs font-semibold px-3 py-1.5 rounded-full mb-6">
+            <div className="home-banner-eyebrow inline-flex items-center gap-2 bg-primary/20 border border-primary/30 text-primary-foreground/90 text-xs font-semibold px-3 py-1.5 rounded-full mb-6">
               <span className="h-1.5 w-1.5 bg-primary rounded-full motion-safe:animate-pulse" />
               Catálogo técnico · Asesoría especializada
             </div>
 
-            <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold leading-tight mb-5 text-white">
+            <h1 className="home-banner-title text-3xl font-bold leading-tight mb-5 text-white">
               {HERO_TITLE[0]}{' '}
               <span className="text-gradient-primary">
                 {HERO_TITLE[1]}
@@ -71,7 +71,7 @@ const HeroSection = () => {
               Catálogo técnico completo, despacho a todo Chile y asesoría especializada para tu proyecto de iluminación.
             </p>
 
-            <div className="flex flex-col sm:flex-row gap-3 mb-6">
+            <div className="home-banner-actions flex flex-col sm:flex-row gap-3 mb-6">
               <Button asChild size="lg" className="gap-2 text-base px-8 h-12 bg-primary hover:bg-primary/90 text-primary-foreground font-semibold">
                 <Link to="/catalogo">
                   Explorar catálogo <ArrowRight className="h-4 w-4" />
