@@ -14,12 +14,18 @@ const HIGHLIGHT_ICONS: Record<BannerHighlightIcon, LucideIcon> = { shield: Shiel
 // Desde 768 px la foto cubre la lámina, de alto clamp(min(680px, max(480px, 35vw + 202px)), 46.8vw,
 // 820px) con letra de 16 px (HomeBanners.css), y se dibuja a ese alto × 2000/936: 1026 px hasta 794 px
 // de ancho (480 de alto), 74,8vw + 432 px hasta 1365 y 1453 px (680 de alto) hasta 1452. Después, al
-// ancho de la pantalla. En el teléfono manda la foto vertical (<source>).
+// ancho de la pantalla. En el teléfono manda la foto vertical (<source>). Lo usan las láminas y la
+// portada (HERO_SIZES, en HeroSection).
 // Hasta 1365 px va en em y rem, como el CSS: en sizes se miden con la letra del navegador, así que con
 // la letra agrandada pide lo que se dibuja (49,625em = 794 px, 64,125rem = 1026 px y 27rem = 432 px con
-// 16 px). La primera entrada es el respaldo de letra agrandada en tableta angosta: la foto entera, al
-// ancho de la lámina. Con 16 px nunca se aplica (de 768 px a 767 px).
-const BANNER_SIZES = '(min-width: 768px) and (max-width: 47.9375em) 100vw, (max-width: 49.625em) 64.125rem, (max-width: 1365px) calc(74.8vw + 27rem), (max-width: 1452px) 1453px, 100vw';
+// 16 px). Con la letra del navegador bajo 12,74 px, antes de 1365 px el alto deja de seguir a 35vw +
+// 12,625rem (llega al tope de 42,5rem) y la foto termina dibujándose al ancho de la pantalla, que desde
+// 107,14em supera 74,8vw + 27rem: desde 107,15em pide 100vw. Con 16 px serían 1714 px: nunca se aplica.
+export const COVER_SIZES = '(max-width: 49.625em) 64.125rem, (min-width: 107.15em) and (max-width: 1365px) 100vw, (max-width: 1365px) calc(74.8vw + 27rem), (max-width: 1452px) 1453px, 100vw';
+// Respaldo de letra agrandada en tableta angosta (HomeBanners.css). Con 16 px nunca se aplica (de 768 px
+// a 767 px). Ahí la foto de una lámina va entera, al ancho de la lámina.
+export const NARROW_TABLET_MEDIA = '(min-width: 768px) and (max-width: 47.9375em)';
+const BANNER_SIZES = `${NARROW_TABLET_MEDIA} 100vw, ${COVER_SIZES}`;
 // La ilustración DIALux va entera (contain) hasta 1365 px: se dibuja al ancho de la lámina. Desde 1366,
 // como las fotos.
 const ILLUSTRATION_SIZES = '(max-width: 1365px) 100vw, (max-width: 1452px) 1453px, 100vw';

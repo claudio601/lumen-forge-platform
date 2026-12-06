@@ -1,5 +1,5 @@
 import { useRef } from 'react';
-import HomeBanners from './HomeBanners';
+import HomeBanners, { COVER_SIZES, NARROW_TABLET_MEDIA } from './HomeBanners';
 import { Link } from 'react-router-dom';
 import { ArrowRight, FileText, Zap, Shield, Info } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -17,8 +17,24 @@ import hero2000 from '@/assets/hero/hero-2000.webp';
 // resolución completa (520x936, 12 KB) y no una versión achicada, que se vería borrosa.
 export const HERO_MOBILE_MEDIA = '(max-width: 767.98px)';
 export const HERO_SRCSET = `${hero1280} 1280w, ${hero2000} 2000w`;
-// El alto reservado del hero exige unos 1.550 px de foto horizontal en tabletas y escritorio chico.
-export const HERO_SIZES = '(max-width: 1279px) 1550px, 100vw';
+// Desde 768 px la foto cubre la lámina, del mismo alto que las demás (COVER_SIZES): con letra de 16 px se
+// dibuja a 1026 px de ancho en 768, 1197 en 1024 y 1453 de 1366 a 1452. Una pantalla de 1 px por punto
+// baja la de 1280 en tableta (768 a 1023 px), y la de 2000 donde hace falta.
+// A diferencia de las láminas, la foto de la portada no tiene tope de alto: si el texto estira la lámina,
+// se dibuja más ancha, y sizes no lo puede saber. Por eso, en dos casos, de 768 a 1135 px pide 1281 px
+// (baja siempre la de 2000, como antes):
+// - de 1024 a 1135 px: con la letra mínima de Chrome (20 o 24 px) la lámina sube a 653-686 px y la foto
+//   se dibuja a unos 1395-1466 px. Desde 1135 px COVER_SIZES ya pide más de 1280. Solo desde 64em: con
+//   la letra del navegador agrandada, en ese tramo COVER_SIZES ya pide lo que se dibuja (más de 1281).
+// - con más de 1 px por punto (zoom de 110 o 120 %): de 768 a 1023 px la letra mínima estira la foto
+//   hasta unos 1278 px, que con esa densidad ya piden más de 1280.
+// Quedan combinaciones raras que sizes no puede ver y que amplían la foto hasta un 14 % (medido en Chrome):
+// un font-size de 20 px en el html puesto por una extensión, la letra mínima con zoom bajo 100 % o con una
+// letra del navegador personalizada de 14 o 15 px.
+// En el respaldo de tableta angosta (letra agrandada) la foto sigue cubriendo la lámina, que mide al menos
+// 720 px de alto: se dibuja a 720 × 2000/936 ≈ 1538,5 px de ancho y pide 1539 (más, si el texto la
+// estira: sobre 1280 px el navegador igual elige la de 2000).
+export const HERO_SIZES = `${NARROW_TABLET_MEDIA} 1539px, (min-width: 768px) and (max-width: 1135px) and (min-resolution: 1.01dppx) 1281px, (min-width: 1024px) and (min-width: 64em) and (max-width: 1135px) 1281px, ${COVER_SIZES}`;
 // El h1 de la página: la segunda parte va con el degradado de la marca.
 const HERO_TITLE = ['Iluminación LED profesional para', 'proyectos, empresas y hogar'] as const;
 
