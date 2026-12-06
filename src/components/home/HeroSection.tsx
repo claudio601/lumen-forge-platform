@@ -60,7 +60,7 @@ const HeroSection = () => {
               Catálogo técnico · Asesoría especializada
             </div>
 
-            <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold leading-tight mb-5 text-white">
+            <h1 className="home-banner-title text-3xl font-bold leading-tight mb-5 text-white">
               {HERO_TITLE[0]}{' '}
               <span className="text-gradient-primary">
                 {HERO_TITLE[1]}

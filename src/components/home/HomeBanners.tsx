@@ -11,10 +11,13 @@ const MOTION_QUERY = '(prefers-reduced-motion: reduce)';
 const SLIDE_COUNT = HOME_BANNERS.length + 1;
 const HIGHLIGHT_ICONS: Record<BannerHighlightIcon, LucideIcon> = { shield: Shield, cpu: Cpu, clock: Clock, file: FileText, check: CheckCircle2, sun: Sun };
 // Desde 768 px la foto cubre la lámina, de alto clamp(min(680px, max(480px, 35vw + 202px)), 46.8vw,
-// 820px) (HomeBanners.css), y se dibuja a ese alto × 2000/936: 1026 px hasta 794 px de ancho (480 de
-// alto), 74,8vw + 432 px hasta 1365 y 1453 px (680 de alto) hasta 1452. Después, al ancho de la
-// pantalla. En el teléfono manda la foto vertical (<source>).
+// 820px) con letra de 16 px (HomeBanners.css), y se dibuja a ese alto × 2000/936: 1026 px hasta 794 px
+// de ancho (480 de alto), 74,8vw + 432 px hasta 1365 y 1453 px (680 de alto) hasta 1452. Después, al
+// ancho de la pantalla. En el teléfono manda la foto vertical (<source>).
 const BANNER_SIZES = '(max-width: 794px) 1026px, (max-width: 1365px) calc(74.8vw + 432px), (max-width: 1452px) 1453px, 100vw';
+// La ilustración DIALux va entera (contain) hasta 1365 px: se dibuja al ancho de la lámina. Desde 1366,
+// como las fotos.
+const ILLUSTRATION_SIZES = '(max-width: 1365px) 100vw, (max-width: 1452px) 1453px, 100vw';
 // Blanco, no el morado de la marca: sobre el fondo oscuro el morado no llega a 3:1.
 const controlClass = 'inline-flex min-h-8 min-w-8 items-center justify-center rounded-full border border-white/30 text-white hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white';
 
@@ -245,7 +248,7 @@ export default function HomeBanners({ heroImageRef, firstSlide, heading }: {
                 {imagesReady && (
                   <picture>
                     <source media="(max-width: 767px)" srcSet={banner.imageMobile} width={520} height={936} />
-                    <img src={banner.image} srcSet={`${banner.image1280} 1280w, ${banner.image} 2000w`} sizes={BANNER_SIZES} alt={banner.imageAlt} width={2000} height={936} className="absolute inset-0 h-full w-full object-cover" />
+                    <img src={banner.image} srcSet={`${banner.image1280} 1280w, ${banner.image} 2000w`} sizes={banner.illustration ? ILLUSTRATION_SIZES : BANNER_SIZES} alt={banner.imageAlt} width={2000} height={936} className="absolute inset-0 h-full w-full object-cover" />
                   </picture>
                 )}
               </div>
@@ -262,7 +265,7 @@ export default function HomeBanners({ heroImageRef, firstSlide, heading }: {
                     <span className="h-1.5 w-1.5 rounded-full bg-primary motion-safe:animate-pulse" aria-hidden="true" />
                     {banner.eyebrow}
                   </div>
-                  <p className="mb-5 text-3xl font-bold leading-tight text-white md:text-4xl lg:text-5xl">
+                  <p className="home-banner-title mb-5 text-3xl font-bold leading-tight text-white">
                     {banner.title.slice(0, banner.title.length - banner.titleAccent.length).trimEnd()}{' '}
                     <span className="text-gradient-primary">{banner.titleAccent}</span>
                   </p>

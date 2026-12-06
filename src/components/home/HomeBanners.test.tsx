@@ -64,7 +64,8 @@ const setDesktopQuery = (matches: boolean) => act(() => {
 });
 
 // Alto mínimo de la lámina desde 768 px (HomeBanners.css) y su valor en px a un ancho dado.
-const SLIDE_HEIGHT_CSS = 'clamp(min(680px, max(480px, 35vw + 202px)), 46.8vw, 820px)';
+// En rem (HomeBanners.css): con la letra de 16 px son 680, 480, 202 y 820 px.
+const SLIDE_HEIGHT_CSS = 'clamp(min(42.5rem, max(30rem, 35vw + 12.625rem)), 46.8vw, 51.25rem)';
 const slideHeight = (width: number) =>
   Math.max(Math.min(680, Math.max(480, 0.35 * width + 202)), Math.min(0.468 * width, 820));
 /** Ancho en px que el atributo sizes pide a un ancho de pantalla (solo los formatos que usamos). */
@@ -79,6 +80,18 @@ function sizesAt(sizes: string, width: number) {
     return Number(value.match(/^(\d+)px$/)![1]);
   }
   throw new Error(`sizes sin valor para ${width} px`);
+}
+
+/** Contenido de un bloque @media de HomeBanners.css (hasta su llave de cierre). */
+function cssBlock(css: string, header: string) {
+  const start = css.indexOf(header);
+  expect(start, header).toBeGreaterThanOrEqual(0);
+  let depth = 0;
+  for (let i = start; i < css.length; i++) {
+    if (css[i] === '{') depth++;
+    if (css[i] === '}' && --depth === 0) return css.slice(start + header.length, i);
+  }
+  throw new Error(`bloque sin cerrar: ${header}`);
 }
 
 beforeEach(() => {
@@ -454,12 +467,16 @@ describe('Banners de portada', () => {
     mount();
     const css = readFileSync('src/components/home/HomeBanners.css', 'utf8');
     expect(css).toContain(`min-height: ${SLIDE_HEIGHT_CSS};`); // el modelo de abajo copia esta fórmula
-    const sizes = screen.getByAltText(HOME_BANNERS[0].imageAlt).getAttribute('sizes')!;
-    for (let width = 768; width <= 1800; width += 1) {
-      // Ni más chica que la foto dibujada (se vería borrosa) ni más de 2 px más grande.
-      const drawn = Math.max(width, slideHeight(width) * 2000 / 936);
-      expect(sizesAt(sizes, width), `${width} px`).toBeGreaterThanOrEqual(drawn - 0.5);
-      expect(sizesAt(sizes, width), `${width} px`).toBeLessThanOrEqual(drawn + 2);
+    for (const banner of HOME_BANNERS) {
+      const sizes = screen.getByAltText(banner.imageAlt).getAttribute('sizes')!;
+      for (let width = 768; width <= 1800; width += 1) {
+        // Ni más chica que la foto dibujada (se vería borrosa) ni más de 2 px más grande. La
+        // ilustración va entera (al ancho de la lámina) hasta 1365 px.
+        const cover = Math.max(width, slideHeight(width) * 2000 / 936);
+        const drawn = banner.illustration && width <= 1365 ? width : cover;
+        expect(sizesAt(sizes, width), `${banner.id} en ${width} px`).toBeGreaterThanOrEqual(drawn - 0.5);
+        expect(sizesAt(sizes, width), `${banner.id} en ${width} px`).toBeLessThanOrEqual(drawn + 2);
+      }
     }
   });
 
@@ -467,7 +484,7 @@ describe('Banners de portada', () => {
     const css = readFileSync('src/components/home/HomeBanners.css', 'utf8');
     // El modelo copia estas reglas de HomeBanners.css: si cambian, hay que cambiar el modelo.
     for (const rule of [
-      '--edge: max(16px, 3vw)',
+      '--edge: max(1rem, 3vw)',
       'object-position: clamp(100%, calc(var(--product-right, 0.5) * 100% + (1 - var(--product-right, 0.5)) * 100vw - var(--edge)), 0%) top',
       '--text-edge: calc(1rem + max(22rem, 0.42 * (100% - 2rem)))',
       '--text-edge: calc(max(0px, (100% - 1400px) / 2) + 1rem + min(36rem, 0.44 * (min(100%, 1400px) - 2rem)))',
@@ -493,6 +510,43 @@ describe('Banners de portada', () => {
         expect(end, `${banner.id} en ${width} px: se corta a la derecha`).toBeLessThanOrEqual(width);
       }
     }
+  });
+
+  it('con la letra agrandada en una tableta angosta, el texto (48 %) nunca pisa la foto entera', () => {
+    const css = readFileSync('src/components/home/HomeBanners.css', 'utf8');
+    const fallback = cssBlock(css, '@media (min-width: 768px) and (max-width: 47.9375em) {');
+    expect(fallback).toContain('.home-banner-content > div { max-width: 48%; }');
+    expect(fallback).toContain('.home-banner-image img { object-fit: contain; object-position: center; }');
+    // La foto entera se dibuja al ancho de la lámina (es más ancha que alta): el texto termina en el
+    // 48 % del contenedor y cada producto empieza después.
+    for (let width = 768; width <= 1365; width += 1) {
+      const textEdge = 16 + 0.48 * (width - 32);
+      for (const banner of HOME_BANNERS) expect(banner.product.left * width, `${banner.id} en ${width} px`).toBeGreaterThanOrEqual(textEdge);
+    }
+  });
+
+  it('de 768 a 1365 px las medidas van en rem y em, para que la letra agrandada no rompa el encuadre', () => {
+    const css = readFileSync('src/components/home/HomeBanners.css', 'utf8');
+    for (const header of ['@media (min-width: 768px) {', '@media (min-width: 64em) {']) {
+      // Solo el contenedor de Tailwind (1400 px como máximo) va en px.
+      const lengths = cssBlock(css, header).replace(/\/\*[\s\S]*?\*\//g, '').match(/\b\d+(\.\d+)?px\b/g) ?? [];
+      expect(lengths.filter(px => px !== '0px' && px !== '1400px'), header).toEqual([]);
+    }
+    expect(css).not.toMatch(/max-width: 1023px/); // un ancho fraccionario (1023,2 px) caía en el hueco
+  });
+
+  it('el título de cada lámina cambia de tamaño con los cortes en em, no con los de Tailwind en px', () => {
+    const css = readFileSync('src/components/home/HomeBanners.css', 'utf8');
+    const { container } = staticHtml();
+    const titles = [...container.querySelectorAll('.home-banner-title')];
+    expect(titles).toHaveLength(HOME_BANNERS.length + 1); // la portada y cada lámina
+    for (const title of titles) expect(title.className).not.toMatch(/\b(sm|md|lg|xl):/);
+    container.remove();
+    // Lo mismo que daban md:text-4xl y lg:text-5xl con 16 px.
+    const size = (header: string) => cssBlock(css, header).match(/\.home-banner-title \{ ([^}]*) \}/)?.[1];
+    expect(size('@media (min-width: 768px) {')).toBe('font-size: 2.25rem; line-height: 2.5rem;');
+    expect(size('@media (min-width: 64em) {')).toBe('font-size: 3rem; line-height: 1;');
+    expect(size('@media (min-width: 1366px) {')).toBe('font-size: 3rem; line-height: 1;');
   });
 
   it('el encuadre de cada foto va en el HTML del servidor, antes de hidratar', () => {
