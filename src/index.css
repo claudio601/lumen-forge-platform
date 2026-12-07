@@ -2,6 +2,15 @@
 @tailwind components;
 @tailwind utilities;
 
+@layer components {
+  /* Ancho máximo del contenido: 1400 px (tailwind.config.ts) o, con la letra del navegador agrandada,
+     87,5rem (1750 px con 20 px). Crece con la letra, como con el zoom, y nunca baja de 1400 px. Así el
+     encabezado y el contenido siguen alineados con el texto de la portada, que en escritorio ancho
+     también crece con la letra (HomeBanners.css). Queda después del container de Tailwind y antes de
+     las utilidades: un max-w-3xl en el mismo elemento sigue mandando. */
+  .container { max-width: max(1400px, 87.5rem); }
+}
+
 @layer base {
   :root {
     --background: 0 0% 100%;

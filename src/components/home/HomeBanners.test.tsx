@@ -63,11 +63,20 @@ const setDesktopQuery = (matches: boolean) => act(() => {
   query.listeners.forEach(fn => fn());
 });
 
-// Alto mínimo de la lámina desde 768 px (HomeBanners.css) y su valor en px a un ancho dado.
-// En rem (HomeBanners.css): con la letra de 16 px son 680, 480, 202 y 820 px.
+// Alto mínimo de la lámina desde 768 px (HomeBanners.css) y su valor en px a un ancho y con una letra
+// del navegador dados. En rem (HomeBanners.css): con la letra de 16 px son 680, 480, 202 y 820 px. En el
+// escritorio ancho (desde 1366 px y 85,375em), la mayor entre la medida en px y la de rem.
 const SLIDE_HEIGHT_CSS = 'clamp(min(42.5rem, max(30rem, 35vw + 12.625rem)), 46.8vw, 51.25rem)';
-const slideHeight = (width: number) =>
-  Math.max(Math.min(680, Math.max(480, 0.35 * width + 202)), Math.min(0.468 * width, 820));
+const WIDE_HEIGHT_CSS = 'clamp(max(680px, 42.5rem), 46.8vw, max(820px, 51.25rem))';
+const WIDE_MEDIA = '@media (min-width: 1366px) and (min-width: 85.375em) {';
+const clamp = (min: number, value: number, max: number) => Math.max(min, Math.min(value, max));
+const isWide = (width: number, font = 16) => width >= 1366 && width >= 85.375 * font;
+const slideHeight = (width: number, font = 16) => isWide(width, font)
+  ? clamp(Math.max(680, 42.5 * font), 0.468 * width, Math.max(820, 51.25 * font))
+  : clamp(Math.min(42.5 * font, Math.max(30 * font, 0.35 * width + 12.625 * font)), 0.468 * width, 51.25 * font);
+/** Ancho máximo del container (index.css) con la letra del navegador en `font` px. */
+const containerMax = (font = 16) => Math.max(1400, 87.5 * font);
+const WIDTHS_TO = 2560;
 /**
  * Ancho en px que el atributo sizes pide a un ancho de pantalla, con la letra del navegador en `font`
  * px (en sizes, em y rem son esa letra) y `dpr` px de pantalla por punto. Solo los formatos que usamos.
@@ -91,6 +100,16 @@ function sizesAt(sizes: string, width: number, font = 16, dpr = 1) {
     return px(length[1], length[2]);
   }
   throw new Error(`sizes sin valor para ${width} px`);
+}
+
+/** Junta las fallas de un bucle largo y las informa al final (las primeras 50). Un expect por caso hacía
+ *  que las pruebas de muchos anchos y letras pasaran de 15 s; el mensaje se arma solo si falla. */
+function failures() {
+  const list: string[] = [];
+  return {
+    check(ok: boolean, message: () => string) { if (!ok && list.length < 50) list.push(message()); },
+    done() { expect(list).toEqual([]); },
+  };
 }
 
 /** Contenido de un bloque @media de HomeBanners.css (hasta su llave de cierre). */
@@ -477,33 +496,30 @@ describe('Banners de portada', () => {
     vi.spyOn(HTMLImageElement.prototype, 'complete', 'get').mockReturnValue(true);
     mount();
     const css = readFileSync('src/components/home/HomeBanners.css', 'utf8');
-    expect(css).toContain(`min-height: ${SLIDE_HEIGHT_CSS};`); // el modelo de abajo copia esta fórmula
+    // El modelo de abajo copia estas fórmulas.
+    expect(css).toContain(`min-height: ${SLIDE_HEIGHT_CSS};`);
+    expect(css).toContain(`min-height: ${WIDE_HEIGHT_CSS};`);
+    const bad = failures();
     for (const banner of HOME_BANNERS) {
       const sizes = screen.getByAltText(banner.imageAlt).getAttribute('sizes')!;
-      for (let width = 768; width <= 1800; width += 1) {
-        // Ni más chica que la foto dibujada (se vería borrosa) ni más de 2 px más grande. La
-        // ilustración va entera (al ancho de la lámina) hasta 1365 px.
-        const cover = Math.max(width, slideHeight(width) * 2000 / 936);
-        const drawn = banner.illustration && width <= 1365 ? width : cover;
-        expect(sizesAt(sizes, width), `${banner.id} en ${width} px`).toBeGreaterThanOrEqual(drawn - 0.5);
-        expect(sizesAt(sizes, width), `${banner.id} en ${width} px`).toBeLessThanOrEqual(drawn + 2);
-      }
-      // Con la letra del navegador agrandada, de 768 a 1365 px la lámina es la de 16 px en un ancho
-      // proporcionalmente menor (medidas en rem y em), salvo el respaldo de tableta angosta, que dibuja
-      // la foto entera al ancho de la lámina. Con letra de 9 y 12 px sizes puede pedir hasta un 5 % de más.
-      for (const font of [9, 12, 20, 24, 32]) {
-        const scale = font / 16;
-        for (let width = 768; width <= 1365; width += 1) {
+      // Ni más chica que la foto dibujada (se vería borrosa) ni más de 2 px más grande. La ilustración va
+      // entera (al ancho de la lámina) antes del escritorio ancho. Con la letra del navegador agrandada la
+      // lámina es la de 16 px en un ancho proporcionalmente menor (medidas en rem y em), salvo el respaldo
+      // de tableta angosta, que dibuja la foto entera al ancho de la lámina. Con letra de 9 y 12 px sizes
+      // puede pedir hasta un 5 % de más (como antes).
+      for (const font of [9, 12, 16, 18, 20, 24, 32]) {
+        for (let width = 768; width <= WIDTHS_TO; width += 1) {
           const fallback = width <= 47.9375 * font;
-          const cover = Math.max(width, slideHeight(width / scale) * scale * 2000 / 936);
-          const drawn = banner.illustration || fallback ? width : cover;
+          const cover = Math.max(width, slideHeight(width, font) * 2000 / 936);
+          const drawn = fallback || (banner.illustration && !isWide(width, font)) ? width : cover;
           const asked = sizesAt(sizes, width, font);
-          const label = `${banner.id} en ${width} px con letra de ${font} px`;
-          expect(asked, label).toBeGreaterThanOrEqual(drawn - 0.5);
-          expect(asked, label).toBeLessThanOrEqual(font < 16 ? drawn * 1.05 : drawn + 2);
+          const label = () => `${banner.id} en ${width} px con letra de ${font} px: pide ${asked}, se dibuja a ${drawn}`;
+          bad.check(asked >= drawn - 0.5, label);
+          bad.check(asked <= (font < 16 ? drawn * 1.05 : drawn + 2), label);
         }
       }
     }
+    bad.done();
   });
 
   it('la foto de la portada también pide el ancho con que se dibuja desde tableta', () => {
@@ -514,7 +530,7 @@ describe('Banners de portada', () => {
     const heights = (value: string) => `.home-banner-slide, .home-banner-content, .home-cover-content { min-height: ${value}; }`;
     expect(flat(cssBlock(css, '@media (min-width: 768px) {'))).toContain(heights(SLIDE_HEIGHT_CSS));
     expect(flat(cssBlock(css, '@media (min-width: 768px) and (max-width: 47.9375em) {'))).toContain(heights('720px'));
-    expect(flat(cssBlock(css, '@media (min-width: 1366px) {'))).toContain(heights('clamp(680px, 46.8vw, 820px)'));
+    expect(flat(cssBlock(css, WIDE_MEDIA))).toContain(heights(WIDE_HEIGHT_CSS));
     const { container } = mount();
     const hero = container.querySelector('img[fetchpriority="high"]')!;
     // Cubre la lámina en todos los anchos y sin tope de alto: las reglas de contain y de --alto-foto son
@@ -525,68 +541,103 @@ describe('Banners de portada', () => {
     // De 1024 a 1135 px (y desde 64em) pide 1281 px aunque se dibuje a menos: con la letra mínima de
     // Chrome el texto estira la lámina y la foto se dibuja a más de 1280 px (HeroSection).
     const guarded = (width: number, font: number) => width >= 1024 && width >= 64 * font && width <= 1135;
-    for (let width = 768; width <= 1800; width += 1) {
+    const bad = failures();
+    for (let width = 768; width <= WIDTHS_TO; width += 1) {
       const drawn = Math.max(width, slideHeight(width) * 2000 / 936);
       const asked = sizesAt(sizes, width);
-      expect(asked, `${width} px`).toBeGreaterThanOrEqual(drawn - 0.5);
-      if (guarded(width, 16)) expect(asked, `${width} px`).toBe(1281);
-      else expect(asked, `${width} px`).toBeLessThanOrEqual(drawn + 2);
+      const label = () => `${width} px: pide ${asked}, se dibuja a ${drawn}`;
+      bad.check(asked >= drawn - 0.5, label);
+      bad.check(guarded(width, 16) ? asked === 1281 : asked <= drawn + 2, label);
       // Con más de 1 px por punto, de 768 a 1135 px pide 1281 (la de 2000, como antes): con la letra
       // mínima, la foto estirada ya pasa de 1280 px de pantalla. Fuera de ese tramo, lo mismo que con 1.
       const dense = sizesAt(sizes, width, 16, 1.1);
-      if (width <= 1135) expect(dense, `${width} px con 1,1 px por punto`).toBe(1281);
-      else expect(dense, `${width} px con 1,1 px por punto`).toBe(asked);
+      bad.check(width <= 1135 ? dense === 1281 : dense === asked, () => `${width} px con 1,1 px por punto: pide ${dense}`);
     }
     // En tableta (768 a 1023 px) pide menos de 1280: una pantalla de 1 px por punto baja la de 1280.
     expect(sizesAt(sizes, 768)).toBeLessThan(1280);
     expect(sizesAt(sizes, 1023)).toBeLessThan(1280);
     // Con otra letra: el modelo de las láminas, salvo en el respaldo, donde la portada sigue cubierta con
     // 720 px de alto (si el texto la estira, se dibuja más ancha y pide igual la de 2000).
-    for (const font of [9, 12, 20, 24, 32]) {
-      const scale = font / 16;
-      for (let width = 768; width <= 1365; width += 1) {
+    for (const font of [9, 12, 18, 20, 24, 32]) {
+      for (let width = 768; width <= WIDTHS_TO; width += 1) {
         const fallback = width <= 47.9375 * font;
-        const height = fallback ? 720 : slideHeight(width / scale) * scale;
+        const height = fallback ? 720 : slideHeight(width, font);
         const drawn = Math.max(width, height * 2000 / 936);
         const asked = sizesAt(sizes, width, font);
-        const label = `${width} px con letra de ${font} px`;
-        expect(asked, label).toBeGreaterThanOrEqual(drawn - 0.5);
-        if (!fallback && guarded(width, font)) expect(asked, label).toBe(1281);
-        else expect(asked, label).toBeLessThanOrEqual(font < 16 ? drawn * 1.05 : drawn + 2);
+        const label = () => `${width} px con letra de ${font} px: pide ${asked}, se dibuja a ${drawn}`;
+        bad.check(asked >= drawn - 0.5, label);
+        bad.check(!fallback && guarded(width, font) ? asked === 1281 : asked <= (font < 16 ? drawn * 1.05 : drawn + 2), label);
       }
     }
+    bad.done();
   });
 
-  it('entre 768 y 1365 px cada producto queda entero y a la derecha del bloque de texto', () => {
+  it('desde 768 px cada producto queda entero y a la derecha del bloque de texto, también con otra letra', () => {
     const css = readFileSync('src/components/home/HomeBanners.css', 'utf8');
     // El modelo copia estas reglas de HomeBanners.css: si cambian, hay que cambiar el modelo.
     for (const rule of [
       '--edge: max(1rem, 3vw)',
       'object-position: clamp(100%, calc(var(--product-right, 0.5) * 100% + (1 - var(--product-right, 0.5)) * 100vw - var(--edge)), 0%) top',
       '--text-edge: calc(1rem + max(min(22rem, 0.48 * (100% - 2rem)), 0.42 * (100% - 2rem)))',
-      '--text-edge: calc(max(0px, (100% - 1400px) / 2) + 1rem + min(36rem, 0.44 * (min(100%, 1400px) - 2rem)))',
+      '--text-edge: calc(max(0px, (100% - max(1400px, 87.5rem)) / 2) + 1rem + min(36rem, 0.44 * (min(100%, max(1400px, 87.5rem)) - 2rem)))',
+      '--text-edge: calc(max(0px, (100% - max(1400px, 87.5rem)) / 2) + 1rem + 36rem)',
+      '.home-banner-image img { object-fit: cover; object-position: center top; }',
     ]) expect(css).toContain(rule);
-    for (let width = 768; width <= 1365; width += 1) {
-      const textEdge = width < 1024 ? 16 + Math.max(Math.min(352, 0.48 * (width - 32)), 0.42 * (width - 32)) : 16 + Math.min(576, 0.44 * (width - 32));
-      for (const banner of HOME_BANNERS) {
-        const { left, right } = banner.product;
-        expect(left, banner.id).toBeGreaterThanOrEqual(0);
-        expect(right, banner.id).toBeGreaterThan(left);
-        expect(right, banner.id).toBeLessThanOrEqual(1);
-        let start: number, end: number;
-        if (banner.illustration) {
-          // Entera (contain): a este ancho se dibuja al ancho de la lámina.
-          [start, end] = [left * width, right * width];
-        } else {
-          const drawn = slideHeight(width) * 2000 / 936;
-          const edge = Math.max(16, 0.03 * width);
-          const offset = Math.min(0, Math.max(width - drawn, width - edge - right * drawn));
-          [start, end] = [offset + left * drawn, offset + right * drawn];
+    // El velo copia el ancho real de la columna de texto de cada bloque: si la columna se ensancha sin
+    // cambiar el velo, el modelo de abajo ya no diría dónde termina el texto.
+    for (const [header, column] of [
+      ['@media (min-width: 768px) {', 'max(min(22rem, 48%), 42%)'],
+      ['@media (min-width: 768px) and (min-width: 64em) {', 'min(36rem, 44%)'],
+      [WIDE_MEDIA, '36rem'],
+    ]) expect(cssBlock(css, header), header).toContain(`.home-banner-content > div { max-width: ${column}; }`);
+    // La portada (HeroSection) no está en este modelo: su luminaria es diagonal y su recuadro sería
+    // aproximado. Con letra de 26 a 32 px, entre 1366 y ~1540 px su título roza la luminaria, igual
+    // que con 16 px en el ancho equivalente de tableta (lo aprobado el 05-12-2026).
+    // Con la letra del navegador agrandada el escritorio ancho empezaba en 1366 px, con el texto en rem y la
+    // lámina en px: con 20 px el título de alumbrado público ya pisaba la luminaria. El respaldo de tableta
+    // angosta (w ≤ 47,9375em) tiene su propia prueba.
+    for (const banner of HOME_BANNERS) {
+      const { left, right } = banner.product;
+      expect(left, banner.id).toBeGreaterThanOrEqual(0);
+      expect(right, banner.id).toBeGreaterThan(left);
+      expect(right, banner.id).toBeLessThanOrEqual(1);
+    }
+    const bad = failures();
+    for (const font of [9, 12, 16, 18, 20, 24, 32]) {
+      const C = containerMax(font);
+      for (let width = 768; width <= WIDTHS_TO; width += 1) {
+        if (width <= 47.9375 * font) continue;
+        const inside = Math.min(width, C) - 2 * font; // el contenido del container
+        const margin = Math.max(0, (width - C) / 2);
+        const wide = isWide(width, font);
+        const textEdge = wide ? margin + font + 36 * font
+          : width >= 64 * font ? margin + font + Math.min(36 * font, 0.44 * inside)
+          : font + Math.max(Math.min(22 * font, 0.48 * inside), 0.42 * inside);
+        const height = slideHeight(width, font);
+        for (const banner of HOME_BANNERS) {
+          const { left, right } = banner.product;
+          let start: number, end: number;
+          if (wide) {
+            // Cubre la lámina, centrada a lo ancho (la ilustración también).
+            const drawn = Math.max(width, height * 2000 / 936);
+            const offset = (width - drawn) / 2;
+            [start, end] = [offset + left * drawn, offset + right * drawn];
+          } else if (banner.illustration) {
+            // Entera (contain): se dibuja al ancho de la lámina.
+            [start, end] = [left * width, right * width];
+          } else {
+            const drawn = Math.max(width, height * 2000 / 936);
+            const edge = Math.max(font, 0.03 * width);
+            const offset = Math.min(0, Math.max(width - drawn, width - edge - right * drawn));
+            [start, end] = [offset + left * drawn, offset + right * drawn];
+          }
+          const label = `${banner.id} en ${width} px con letra de ${font} px`;
+          bad.check(start >= textEdge, () => `${label}: empieza bajo el texto (${start} < ${textEdge})`);
+          bad.check(end <= width, () => `${label}: se corta a la derecha (${end} > ${width})`);
         }
-        expect(start, `${banner.id} en ${width} px: empieza bajo el texto`).toBeGreaterThanOrEqual(textEdge);
-        expect(end, `${banner.id} en ${width} px: se corta a la derecha`).toBeLessThanOrEqual(width);
       }
     }
+    bad.done();
   });
 
   it('con la letra agrandada en una tableta angosta, el texto (48 %) nunca pisa la foto entera', () => {
@@ -602,16 +653,29 @@ describe('Banners de portada', () => {
     }
   });
 
-  it('de 768 a 1365 px las medidas van en rem y em, para que la letra agrandada no rompa el encuadre', () => {
+  it('desde 768 px las medidas van en rem y em, para que la letra agrandada no rompa el encuadre', () => {
     const css = readFileSync('src/components/home/HomeBanners.css', 'utf8');
-    for (const header of ['@media (min-width: 768px) {', '@media (min-width: 768px) and (min-width: 64em) {']) {
-      // Solo el contenedor de Tailwind (1400 px como máximo) va en px.
-      const lengths = cssBlock(css, header).replace(/\/\*[\s\S]*?\*\//g, '').match(/\b\d+(\.\d+)?px\b/g) ?? [];
-      expect(lengths.filter(px => px !== '0px' && px !== '1400px'), header).toEqual([]);
+    for (const header of ['@media (min-width: 768px) {', '@media (min-width: 768px) and (min-width: 64em) {', WIDE_MEDIA]) {
+      // Un largo en px solo va como el mayor entre él y el mismo en rem (con 16 px): con letra de 16 px o
+      // menos manda el px (lo aprobado) y con la letra agrandada, el rem. El ancho del container es uno.
+      const body = cssBlock(css, header).replace(/\/\*[\s\S]*?\*\//g, '');
+      const pairs = [...body.matchAll(/max\((\d+(?:\.\d+)?)px, (\d+(?:\.\d+)?)rem\)/g)];
+      for (const [pair, px, rem] of pairs) expect(Number(px), `${header} ${pair}`).toBe(16 * Number(rem));
+      const lengths = body.replace(/max\(\d+(?:\.\d+)?px, \d+(?:\.\d+)?rem\)/g, '').match(/\b\d+(\.\d+)?px\b/g) ?? [];
+      expect(lengths.filter(px => px !== '0px'), header).toEqual([]);
     }
     expect(css).not.toMatch(/max-width: 1023px/); // un ancho fraccionario (1023,2 px) caía en el hueco
     // Con la letra en 9 px, 64em son 576 px: sin el piso de 768px caería sobre el teléfono.
     expect(css).not.toMatch(/@media \(min-width: 64em\)/);
+  });
+
+  it('el ancho máximo del container crece con la letra agrandada y nunca baja de 1400 px', () => {
+    // Las fórmulas del velo (--text-edge) y el modelo de geometría lo copian: max(1400px, 87.5rem).
+    const index = readFileSync('src/index.css', 'utf8');
+    expect(cssBlock(index, '@layer components {').replace(/\/\*[\s\S]*?\*\//g, '').trim()).toBe('.container { max-width: max(1400px, 87.5rem); }');
+    expect(readFileSync('tailwind.config.ts', 'utf8')).toMatch(/container: \{[^}]*screens: \{\s*"2xl": "1400px",?\s*\}/);
+    expect(containerMax(16)).toBe(1400);
+    expect(containerMax(20)).toBe(1750);
   });
 
   it('desde 768 px la foto conserva el alto de diseño aunque el texto haga crecer la lámina', () => {
@@ -637,7 +701,7 @@ describe('Banners de portada', () => {
       '@media (max-width: 767.98px) {',
       '@media (min-width: 768px) {',
       '@media (min-width: 768px) and (max-width: 47.9375em) {',
-      '@media (min-width: 1366px) {',
+      WIDE_MEDIA,
     ]);
     for (const header of touching.slice(2)) {
       expect(flat(cssBlock(css, header)), header).toContain('.home-banner-slide > .home-banner-image img { max-height: none; } .home-banner-slide > .home-banner-image::after { content: none; }');
@@ -652,7 +716,7 @@ describe('Banners de portada', () => {
       '@media (min-width: 768px) and (min-width: 64em) {',
       '@media (min-width: 768px) and (max-width: 47.9375em) {',
       '@media (min-width: 1024px) and (max-width: 47.9375em) {',
-      '@media (min-width: 1366px) {',
+      WIDE_MEDIA,
     ].map(header => css.indexOf(header));
     expect(order.every(index => index >= 0)).toBe(true);
     expect([...order].sort((a, b) => a - b)).toEqual(order);
@@ -698,7 +762,7 @@ describe('Banners de portada', () => {
     const size = (header: string) => cssBlock(css, header).match(/\.home-banner-title \{ ([^}]*) \}/)?.[1];
     expect(size('@media (min-width: 768px) {')).toBe('font-size: 2.25rem; line-height: 2.5rem;');
     expect(size('@media (min-width: 768px) and (min-width: 64em) {')).toBe('font-size: 3rem; line-height: 1;');
-    expect(size('@media (min-width: 1366px) {')).toBe('font-size: 3rem; line-height: 1;');
+    expect(size(WIDE_MEDIA)).toBe('font-size: 3rem; line-height: 1;');
   });
 
   it('el encuadre de cada foto va en el HTML del servidor, antes de hidratar', () => {

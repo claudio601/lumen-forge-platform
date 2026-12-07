@@ -16,19 +16,24 @@ const HIGHLIGHT_ICONS: Record<BannerHighlightIcon, LucideIcon> = { shield: Shiel
 // de ancho (480 de alto), 74,8vw + 432 px hasta 1365 y 1453 px (680 de alto) hasta 1452. Después, al
 // ancho de la pantalla. En el teléfono manda la foto vertical (<source>). Lo usan las láminas y la
 // portada (HERO_SIZES, en HeroSection).
-// Hasta 1365 px va en em y rem, como el CSS: en sizes se miden con la letra del navegador, así que con
-// la letra agrandada pide lo que se dibuja (49,625em = 794 px, 64,125rem = 1026 px y 27rem = 432 px con
-// 16 px). Con la letra del navegador bajo 12,74 px, antes de 1365 px el alto deja de seguir a 35vw +
-// 12,625rem (llega al tope de 42,5rem) y la foto termina dibujándose al ancho de la pantalla, que desde
-// 107,14em supera 74,8vw + 27rem: desde 107,15em pide 100vw. Con 16 px serían 1714 px: nunca se aplica.
-export const COVER_SIZES = '(max-width: 49.625em) 64.125rem, (min-width: 107.15em) and (max-width: 1365px) 100vw, (max-width: 1365px) calc(74.8vw + 27rem), (max-width: 1452px) 1453px, 100vw';
+// Va en em y rem, como el CSS: en sizes se miden con la letra del navegador, así que con la letra
+// agrandada pide lo que se dibuja (49,625em = 794 px, 64,125rem = 1026 px y 27rem = 432 px con 16 px).
+// Con la letra agrandada, el escritorio ancho empieza en 85,375em y no en 1366 px (HomeBanners.css): hasta
+// 85,37em (el último ancho antes, como 1365 px antes de 1366) sigue 74,8vw + 27rem, y hasta 90,8125em la
+// foto mide 42,5rem de alto (90,8125rem de ancho). Con 16 px o menos esas dos entradas no cambian nada en
+// anchos enteros (1365 y 1453 px); con zoom (un ancho fraccionario), entre 1365 y 1366 px la ilustración
+// pide lo que se dibuja (100vw, antes 1453 px). Con la letra del navegador bajo
+// 12,74 px, antes de 1365 px el alto deja de seguir a 35vw + 12,625rem (llega al tope de 42,5rem) y la
+// foto termina dibujándose al ancho de la pantalla, que desde 107,14em supera 74,8vw + 27rem: desde
+// 107,15em pide 100vw. Con 16 px serían 1714 px: nunca se aplica.
+export const COVER_SIZES = '(max-width: 49.625em) 64.125rem, (min-width: 107.15em) and (max-width: 1365px) 100vw, (max-width: 1365px) calc(74.8vw + 27rem), (max-width: 85.37em) calc(74.8vw + 27rem), (max-width: 90.8125em) 90.8125rem, (max-width: 1452px) 1453px, 100vw';
 // Respaldo de letra agrandada en tableta angosta (HomeBanners.css). Con 16 px nunca se aplica (de 768 px
 // a 767 px). Ahí la foto de una lámina va entera, al ancho de la lámina.
 export const NARROW_TABLET_MEDIA = '(min-width: 768px) and (max-width: 47.9375em)';
 const BANNER_SIZES = `${NARROW_TABLET_MEDIA} 100vw, ${COVER_SIZES}`;
-// La ilustración DIALux va entera (contain) hasta 1365 px: se dibuja al ancho de la lámina. Desde 1366,
-// como las fotos.
-const ILLUSTRATION_SIZES = '(max-width: 1365px) 100vw, (max-width: 1452px) 1453px, 100vw';
+// La ilustración DIALux va entera (contain) hasta 1365 px (85,37em con la letra agrandada): se dibuja al
+// ancho de la lámina. Después, como las fotos.
+const ILLUSTRATION_SIZES = '(max-width: 1365px) 100vw, (max-width: 85.37em) 100vw, (max-width: 90.8125em) 90.8125rem, (max-width: 1452px) 1453px, 100vw';
 // Blanco, no el morado de la marca: sobre el fondo oscuro el morado no llega a 3:1.
 const controlClass = 'inline-flex min-h-8 min-w-8 items-center justify-center rounded-full border border-white/30 text-white hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white';
 
