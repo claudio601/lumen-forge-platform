@@ -10,7 +10,7 @@ import proyector100 from '@/data/catalog/content/2252962.json';
 import { products } from '@/data/products';
 import { productDatasheets } from '@/data/catalog/datasheets.generated';
 import { productDatasheetLinks } from '@/lib/datasheets';
-import { PANEL_MASTER_BOX } from '@/config/business';
+import { clp, FREE_SHIPPING_AREA, FREE_SHIPPING_THRESHOLD_CLP, PANEL_MASTER_BOX, PICKUP_PLACE } from '@/config/business';
 import { isSyncBot } from '@/test/syncBot';
 
 const BESTLED = 'alumbrado-publico-bestled-150w-ip66-ik08';
@@ -111,8 +111,48 @@ describe('ProductDetail: paneles de formato grande sin aviso de despacho a regio
     const text = document.body.textContent ?? '';
     expect(text).not.toContain('Despacho a regiones');
     expect(text).not.toMatch(/caja completa|Con menos unidades/);
-    // La fila del despacho sigue igual
+    const block = screen.getByRole('list', { name: 'Despacho y retiro' });
+    expect(block).toHaveTextContent('la cotización indica el envío y el tiempo de viaje');
+    expect(block.textContent).not.toMatch(/Despacho a regiones|caja completa|Con menos unidades/);
+    // El plazo se mantiene arriba
     expect(text).toContain('Despacho en hasta 2 días hábiles');
+  });
+});
+
+describe('ProductDetail: despacho y retiro después de las fichas técnicas', () => {
+  beforeEach(() => sessionStorage.clear());
+  const noPdf = products.find(p => productDatasheetLinks(p.datasheetUrl, productDatasheets[p.jumpseller_id]).length === 0)!;
+
+  it.each([BESTLED, noPdf.id])('%s: no separa los PDF de los CTA y va antes de WhatsApp', id => {
+    renderPdp(id);
+    const row = document.querySelector('[data-datasheets]')!;
+    const block = screen.getByRole('list', { name: 'Despacho y retiro' });
+    const hint = row.nextElementSibling;
+    if (id === noPdf.id) {
+      expect(hint).toHaveTextContent('Abre un correo');
+      expect(hint!.nextElementSibling).toBe(block);
+    } else {
+      expect(hint).toBe(block);
+    }
+    expect(block.nextElementSibling).toHaveTextContent('Escríbenos por WhatsApp');
+    expect(block.querySelectorAll('li')).toHaveLength(4);
+    expect(block.children[0]).toHaveTextContent(`Despacho sin costo en compras sobre ${clp(FREE_SHIPPING_THRESHOLD_CLP)} con IVA en la ${FREE_SHIPPING_AREA.name}`);
+    expect(block.children[1]).toHaveTextContent('Bajo ese monto, fuera de esa zona o a regiones: por pagar al transportista; la cotización indica el envío y el tiempo de viaje');
+    expect(block.children[2]).toHaveTextContent(`Retiro en ${PICKUP_PLACE}`);
+    expect(block.querySelectorAll('a')).toHaveLength(1);
+    expect(screen.getByRole('link', { name: 'Condiciones y comunas' })).toHaveAttribute('href', '/despacho');
+    // El plazo permanece antes del precio y los CTA, en su fila original.
+    const deadline = screen.getByRole('link', { name: 'Despacho en hasta 2 días hábiles' });
+    const cta = screen.getByRole('button', { name: 'Solicitar pedido' });
+    expect(deadline.compareDocumentPosition(cta) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  });
+
+  it('en modo empresa el umbral sigue diciendo con IVA', () => {
+    sessionStorage.setItem('elights_b2b', 'true');
+    renderPdp(BESTLED);
+    const cta = screen.getByRole('button', { name: 'Solicitar pedido' });
+    expect(cta.parentElement!.parentElement).toHaveTextContent('Precio neto (sin IVA)');
+    expect(screen.getByRole('list', { name: 'Despacho y retiro' }).children[0]).toHaveTextContent(`${clp(FREE_SHIPPING_THRESHOLD_CLP)} con IVA`);
   });
 });
 
@@ -128,7 +168,7 @@ describe('ProductDetail: modelo cotización, nunca stock', () => {
 
   it('el despacho prometido es "hasta 2 días hábiles"', () => {
     renderPdp(BESTLED);
-    expect(screen.getByText('Despacho en hasta 2 días hábiles')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Despacho en hasta 2 días hábiles' })).toHaveAttribute('href', '/despacho');
   });
 
   it('el JSON-LD del producto es válido y no declara disponibilidad', async () => {
@@ -152,7 +192,8 @@ describe('ProductDetail: modelo cotización, nunca stock', () => {
   });
 });
 
-const sectionOf = async (heading: string) => (await screen.findByRole('heading', { name: heading, level: 2 })).closest('section')!;
+// El contenido SEO se importa a pedido; el límite de 1 s falla con los workers ocupados.
+const sectionOf = async (heading: string) => (await screen.findByRole('heading', { name: heading, level: 2 }, { timeout: 5_000 })).closest('section')!;
 
 describe('ProductDetail: descripción y especificaciones en el formato BESTLED', () => {
   it('la tabla de Jumpseller se muestra en los grupos de las BESTLED, no como descripción', async () => {

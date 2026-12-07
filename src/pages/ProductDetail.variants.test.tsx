@@ -398,7 +398,7 @@ describe('tarjeta: un producto con variantes no se agrega a ciegas (C-01)', () =
     expect(container.textContent).toContain(`desde${clp(Math.min(...p.variants!.map(x => priceOf(p, x))))}`);
     const link = screen.getByRole('link', { name: `Elegir variante: ${p.name}` });
     expect(link.getAttribute('href')).toBe(`/producto/${p.id}`);
-    expect(link.className).toContain('h-8'); // 32 px
+    expect(link.className).toContain('h-10'); // 40 px
     expect(screen.queryByRole('button', { name: /^solicitar$/i })).toBeNull();
     expect(screen.queryByRole('button', { name: /cotizar/i })).toBeNull();
   });

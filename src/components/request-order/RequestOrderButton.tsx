@@ -3,6 +3,7 @@
 // CTA principal en tarjetas y PDP (modelo cotización → link de pago).
 
 import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { ClipboardList, CheckCircle2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { toast } from 'sonner';
@@ -25,6 +26,7 @@ const RequestOrderButton = ({
   ...rest
 }: RequestOrderButtonProps) => {
   const { addItem } = useRequestCart();
+  const navigate = useNavigate();
   const [added, setAdded] = useState(false);
 
   const handleClick = () => {
@@ -35,7 +37,7 @@ const RequestOrderButton = ({
       description: item.attributes?.colorLuz ? `${item.name} – ${item.attributes.colorLuz}` : item.name,
       action: {
         label: 'Ver solicitud',
-        onClick: () => (window.location.href = '/solicitar-pedido'),
+        onClick: () => navigate('/solicitar-pedido'),
       },
     });
     setTimeout(() => setAdded(false), 2000);
@@ -67,7 +69,7 @@ const RequestOrderButton = ({
   return (
     <Button
       size="sm"
-      className={['flex-1 gap-1 text-xs h-8 bg-primary hover:bg-primary/90 text-primary-foreground disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-primary', className].filter(Boolean).join(' ')}
+      className={['flex-1 gap-1 text-xs h-10 bg-primary hover:bg-primary/90 text-primary-foreground disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-primary', className].filter(Boolean).join(' ')}
       onClick={handleClick}
       {...rest}
     >
