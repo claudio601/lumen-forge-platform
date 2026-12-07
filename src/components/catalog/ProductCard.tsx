@@ -7,7 +7,7 @@
 // lo mismo el precio dice "desde".
 
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { FileText, SlidersHorizontal, Zap } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import type { Product } from '@/data/catalog/types';
@@ -16,7 +16,6 @@ import { requestSku } from '@/lib/variantSku';
 import { hasVariantChoice, variantFromPrice } from '@/lib/variants';
 import { fallbackToOriginal, jsImage, jsSrcSet } from '@/lib/jumpsellerImage';
 import { useApp } from '@/context/AppContext';
-import { useRequestCart } from '@/context/RequestCartContext';
 import { toast } from 'sonner';
 import RequestOrderButton from '@/components/request-order/RequestOrderButton';
 
@@ -27,6 +26,7 @@ interface Props {
 const ProductCard = ({ product }: Props) => {
     const { addToQuote, formatDisplayPrice, priceLabel, isB2B } = useApp();
     const [imgError, setImgError] = useState(false);
+    const navigate = useNavigate();
 
     // Foto en tamaño tarjeta desde el CDN de Jumpseller (la original puede pesar varios MB).
     const imageRef = product.imageRefs?.[0] ?? product.images?.[0];
@@ -110,7 +110,7 @@ const ProductCard = ({ product }: Props) => {
                         <div className="flex flex-wrap gap-2 pt-1">
                           {mustChoose ? (
                                   // La variante se elige en la ficha: aquí no se agrega nada sin ella
-                                  <Button asChild size="sm" className="flex-1 gap-1 text-xs h-8 bg-primary hover:bg-primary/90 text-primary-foreground">
+                                  <Button asChild size="sm" className="flex-1 gap-1 text-xs h-10 bg-primary hover:bg-primary/90 text-primary-foreground">
                                               {/* El nombre accesible empieza con el texto visible y dice de qué producto es */}
                                               <Link to={`/producto/${product.id}`} aria-label={`Elegir variante: ${product.name}`}>
                                                           <SlidersHorizontal className="h-3.5 w-3.5" aria-hidden="true" />
@@ -125,10 +125,12 @@ const ProductCard = ({ product }: Props) => {
                                               <Button
                                                             size="sm"
                                                             variant="outline"
-                                                            className="flex-1 gap-1 text-xs border-primary/30 text-primary hover:bg-accent h-8"
+                                                            className="flex-1 gap-1 text-xs border-primary/30 text-primary hover:bg-accent h-10"
                                                             onClick={() => {
                                                                             addToQuote(product);
-                                                                            toast.success('Agregado a cotización');
+                                                                            toast.success('Agregado a cotización', {
+                                                                              action: { label: 'Ver cotización', onClick: () => navigate('/cotizacion') },
+                                                                            });
                                                             }}
                                                           >
                                                           <FileText className="h-3.5 w-3.5" />

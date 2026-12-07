@@ -3,7 +3,7 @@
 // Modelo cotización → link de pago: CTA principal "Solicitar pedido".
 // Nunca se muestra stock (no hay control de bodega): "Consultar disponibilidad".
 
-import { useParams, useLocation, Link } from 'react-router-dom';
+import { useParams, useLocation, useNavigate, Link } from 'react-router-dom';
 import { products, categories, PROJECT_CATEGORIES, type Product } from '@/data/products';
 import { useProductContent } from '@/data/catalog/content';
 import type { ProductContent } from '@/data/catalog/types';
@@ -26,7 +26,7 @@ import {
 import { useEffect, useId, useState, type MouseEvent as ReactMouseEvent, type ReactNode } from 'react';
 import { toast } from 'sonner';
 import ProductCard from '@/components/catalog/ProductCard';
-import { contactEmail, docsRequestMailto, waProductUrl } from '@/config/business';
+import { clp, contactEmail, docsRequestMailto, FREE_SHIPPING_AREA, FREE_SHIPPING_THRESHOLD_CLP, PICKUP_PLACE, trustClaims, waProductUrl } from '@/config/business';
 import { absoluteUrl } from '@/config/site';
 import QuantityStepper from '@/components/forms/QuantityStepper';
 import DialuxStudyBox from '@/components/catalog/DialuxStudyBox';
@@ -137,6 +137,7 @@ function withContent(p: Product, c: ProductContent | undefined): Product {
 
 const ProductDetail = () => {
     const { id } = useParams();
+    const navigate = useNavigate();
     const found = products.find(p => p.id === id);
     const content = useProductContent(found?.jumpseller_id);
     const { addToQuote, formatDisplayPrice, displayPrice, priceLabel, isB2B } = useApp();
@@ -467,7 +468,7 @@ const ProductDetail = () => {
                                               >
                                                 Consultar disponibilidad
                                               </a>
-                                              <span className="text-xs text-muted-foreground">Despacho en hasta 2 días hábiles</span>
+                                              <Link to="/despacho" className="text-xs text-muted-foreground hover:underline">{trustClaims.dispatch.title}</Link>
                                               <span className="text-xs text-muted-foreground">{warrantyNote(specGroups)}</span>
                                   </div>
 
@@ -532,7 +533,10 @@ const ProductDetail = () => {
                                                               className={`flex-1 ${OUTLINE_CTA}`}
                                                               onClick={() => {
                                                                                 addToQuote(product, qty, undefined, quoteSelection);
-                                                                                toast.success('Agregado a cotización', chosenLabel ? { description: `${product.name} – ${chosenLabel}` } : undefined);
+                                                                                toast.success('Agregado a cotización', {
+                                                                                  description: chosenLabel ? `${product.name} – ${chosenLabel}` : undefined,
+                                                                                  action: { label: 'Ver cotización', onClick: () => navigate('/cotizacion') },
+                                                                                });
                                                               }}
                                                             >
                                                             <FileText className="h-4 w-4" />
@@ -578,6 +582,14 @@ const ProductDetail = () => {
                                                 Abre un correo a {contactEmail} con el producto y el SKU.
                                               </p>
                                   )}
+
+                          {/* Después de las fichas técnicas y su aviso: no desplaza los CTA principales. */}
+                                  <ul aria-label="Despacho y retiro" className="mb-3 space-y-2 rounded-lg border bg-surface p-3 text-xs text-muted-foreground" data-shipping-details="">
+                                              <li>Despacho sin costo en compras sobre {clp(FREE_SHIPPING_THRESHOLD_CLP)} con IVA en la {FREE_SHIPPING_AREA.name}</li>
+                                              <li>Bajo ese monto, fuera de esa zona o a regiones: por pagar al transportista; la cotización indica el envío y el tiempo de viaje</li>
+                                              <li>Retiro en {PICKUP_PLACE}</li>
+                                              <li><Link to="/despacho" className="text-primary underline underline-offset-2">Condiciones y comunas</Link></li>
+                                  </ul>
 
                           {/* Acciones secundarias */}
                                   <div className="flex flex-wrap gap-x-3 gap-y-1">

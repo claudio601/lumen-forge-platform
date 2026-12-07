@@ -387,10 +387,12 @@ describe('ficha: «Pedir documentos técnicos» (D-02, paso 1)', () => {
     expect(datasheet.hasAttribute('download')).toBe(false);
     expectProminent(datasheet);
     expect(datasheetRow(datasheet).previousElementSibling).toBe(ctaRow());
-    // WhatsApp, en la fila siguiente y con su estilo de siempre
+    // WhatsApp, después del detalle de despacho y con su estilo de siempre
     const wa = screen.getByRole('link', { name: /Escríbenos por WhatsApp/ });
     expect(wa.parentElement).not.toBe(datasheet.parentElement);
-    expect(datasheetRow(datasheet).nextElementSibling).toBe(wa.parentElement);
+    const shipping = screen.getByRole('list', { name: 'Despacho y retiro' });
+    expect(datasheetRow(datasheet).nextElementSibling).toBe(shipping);
+    expect(shipping.nextElementSibling).toBe(wa.parentElement);
     expect(wa.querySelector('button')).toBeNull();
     expect(screen.getByRole('region', { name: 'Documentos técnicos' })).toBeInTheDocument();
     // El acceso corto de arriba abre el mismo PDF, también en otra pestaña

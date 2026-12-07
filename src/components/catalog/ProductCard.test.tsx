@@ -31,7 +31,7 @@ describe('ProductCard: nunca muestra stock (modelo cotización)', () => {
 
   it('los CTA son "Solicitar" (pedido) y "Cotizar": no hay compra directa', () => {
     renderCard(base);
-    expect(screen.getByRole('button', { name: /^solicitar$/i })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /cotizar/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /^solicitar$/i })).toHaveClass('h-10');
+    expect(screen.getByRole('button', { name: /cotizar/i })).toHaveClass('h-10');
   });
 });

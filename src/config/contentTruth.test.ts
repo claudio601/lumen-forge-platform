@@ -249,7 +249,7 @@ describe('textos sin respaldo: el HTML de las páginas', () => {
       const { claims, issues } = freeShippingIssues(root);
       expect(issues).toEqual([]);
       // El detector no está vacío donde hay ofertas
-      if (path === '/despacho' || path === '/terminos-y-condiciones' || path === '/') expect(claims.length, path).toBeGreaterThan(0);
+      if (['/despacho', '/terminos-y-condiciones', '/', productPath(bestled.id), productPath(legalWarranty.id)].includes(path)) expect(claims.length, path).toBeGreaterThan(0);
     });
   }
 
