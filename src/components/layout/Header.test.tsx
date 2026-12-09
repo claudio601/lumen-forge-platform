@@ -15,6 +15,7 @@ import { categories } from '@/data/catalog/categories.config';
 import { ADVISORY_LINK } from '@/config/navigation';
 import { sendEvent } from '@/lib/analytics';
 import Header from './Header';
+import { responseTimePromise, serviceNotice } from '@/config/business';
 
 vi.mock('@/lib/analytics', () => ({ sendEvent: vi.fn(), trackSearch: vi.fn() }));
 
@@ -103,6 +104,9 @@ describe('encabezado: puertas «Cotización (n)» y «Pedido (n)» (F-04)', () =
 
 describe('encabezado compacto en el teléfono (A-02)', () => {
   it('la barra violeta va en 1 línea de 28 px y sale de la pantalla al bajar (sticky con top -28 px)', () => {
+    // Sin el aviso temporal (serviceNotice ya vencido): la barra de siempre
+    vi.useFakeTimers({ toFake: ['Date'] });
+    vi.setSystemTime(new Date(serviceNotice ? serviceNotice.until : '2026-01-01T00:00:00-03:00'));
     renderHeader();
     const header = screen.getByRole('banner');
     expect(header).toHaveClass('sticky', '-top-7', 'md:top-0');
@@ -112,6 +116,21 @@ describe('encabezado compacto en el teléfono (A-02)', () => {
     expect(short).toHaveClass('md:hidden', 'truncate');
     // En escritorio, la barra de siempre
     expect(within(bar).getByText(/^Atención empresas, instaladores y proyectos/)).toHaveClass('hidden', 'md:inline');
+    expect(bar).not.toHaveAttribute('data-service-notice');
+    vi.useRealTimers();
+  });
+
+  it.runIf(serviceNotice)('mientras dura el aviso temporal, la barra lo muestra: corto en el teléfono y completo desde md', () => {
+    vi.useFakeTimers({ toFake: ['Date'] });
+    vi.setSystemTime(new Date(Date.parse(serviceNotice!.until) - 60_000)); // un minuto antes de que venza
+    renderHeader();
+    const bar = screen.getByRole('banner').firstElementChild as HTMLElement;
+    expect(bar).toHaveAttribute('data-service-notice');
+    expect(bar).toHaveClass('h-7', 'md:h-auto');
+    expect(within(bar).getByText(serviceNotice!.short)).toHaveClass('md:hidden', 'truncate');
+    expect(within(bar).getByText(serviceNotice!.long)).toHaveClass('hidden', 'md:inline');
+    expect(within(bar).queryByText(/Despacho a todo Chile/)).not.toBeInTheDocument();
+    vi.useRealTimers();
   });
 
   it('el buscador del teléfono se pliega en la lupa, que lleva a /buscar', () => {
@@ -148,7 +167,7 @@ describe('menú del teléfono (B-02)', () => {
     expect(quote).toHaveAttribute('href', '/cotizacion');
     expect(quote).toHaveTextContent('Solicitar cotización formal con RUT');
     expect(within(menu).getByRole('link', { name: /^Pedido \(7\)/ })).toHaveAttribute('href', '/solicitar-pedido');
-    expect(within(menu).getByText('Te respondemos por correo el mismo día hábil.')).toBeInTheDocument();
+    expect(within(menu).getByText(responseTimePromise)).toBeInTheDocument();
     const b2b = within(menu).getByRole('button', { name: /Cambiar a B2B \(empresa\)/ });
     const advisory = within(menu).getByRole('link', { name: /^Asesoría técnica/ });
     expect(advisory).toHaveAttribute('href', ADVISORY_LINK.to);

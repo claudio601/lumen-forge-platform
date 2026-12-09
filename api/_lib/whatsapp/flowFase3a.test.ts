@@ -113,7 +113,7 @@ describe('punto 1: tildes y signos de apertura', () => {
 
 describe('punto 2: un solo cierre registrado (MSG4, después del resumen de la fase 3B)', () => {
   it('el texto es el aprobado el 11-11 y no quedan MSG4_B2B ni MSG4_INSTALL', () => {
-    expect(flow.MSG4).toBe('Tu solicitud quedó registrada. Claudio Quero te responderá por correo el mismo día hábil.');
+    expect(flow.MSG4).toBe('Tu solicitud quedó registrada. Claudio Quero te responderá por correo a más tardar el día hábil siguiente.');
     expect(Object.keys(flow)).not.toContain('MSG4_B2B');
     expect(Object.keys(flow)).not.toContain('MSG4_INSTALL');
   });
@@ -187,7 +187,7 @@ describe('punto 3: el despacho preguntado dos veces', () => {
   });
 
   it('el texto de MSG_WAIT_DELIVERY no cambia', () => {
-    expect(flow.MSG_WAIT_DELIVERY).toBe('En la cotización, que te enviaremos por correo el mismo día hábil, te indicamos cómo se despacha tu pedido.');
+    expect(flow.MSG_WAIT_DELIVERY).toBe('En la cotización, que te enviaremos por correo a más tardar el día hábil siguiente, te indicamos cómo se despacha tu pedido.');
   });
 });
 

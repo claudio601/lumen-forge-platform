@@ -575,7 +575,7 @@ describe('SmartQuotePage: plazo y confirmación', () => {
   });
   afterEach(() => { vi.unstubAllGlobals(); vi.restoreAllMocks(); });
 
-  it('junto al botón: "Te respondemos por correo el mismo día hábil" y el horario, también en el HTML del prerender', () => {
+  it('junto al botón: el plazo de respuesta y el horario, también en el HTML del prerender', () => {
     renderPage();
     const note = screen.getByText(responseTimePromise);
     expect(submitButton().compareDocumentPosition(note) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();

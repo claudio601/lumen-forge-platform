@@ -182,7 +182,7 @@ describe('/cotizacion: validación por campo (F-02)', () => {
 describe('/cotizacion: plazo y confirmación (F-03)', () => {
   const NO_OTHER_CHANNEL = /whatsapp|wa\.me|llam(?:ar|amos|aremos|ada)|tel[eé]fono|\+56/i;
 
-  it('junto al botón: "Te respondemos por correo el mismo día hábil" y el horario', async () => {
+  it('junto al botón: el plazo de respuesta y el horario', async () => {
     await renderPage();
     const note = screen.getByText(responseTimePromise);
     expect(button().compareDocumentPosition(note) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();

@@ -51,6 +51,7 @@ import {
   PICKUP_PLACE,
   REGION_CARRIERS,
   responseTimePromise,
+  serviceNotice,
   trustClaims,
   waInstaladores,
 } from './business';
@@ -217,7 +218,8 @@ describe('textos sin respaldo: el HTML de las páginas', () => {
     expect(text).toContain('Asesoría técnica por correo');
     expect(text).toContain('Garantía según producto');
     expect(text).toContain('Certificaciones por producto'); // no "Productos certificados" para todo el catálogo
-    expect(text).toContain('Cotización formal y despacho a todo Chile'); // barra superior
+    // Barra superior: la de siempre, o el aviso temporal mientras dure (serviceNotice; el HTML no depende de la fecha)
+    expect(text).toContain(serviceNotice ? serviceNotice.long : 'Cotización formal y despacho a todo Chile');
     expect(text).not.toMatch(/env[ií]o gratis/i);
     // Regiones con la lista de transportistas del dueño (2026-10-25)
     expect(text).toContain(`A regiones, por pagar, vía ${REGION_CARRIERS}.`);
@@ -823,7 +825,7 @@ describe('D.S. N°1/2022 en las páginas', () => {
       'Las líneas BESTLED, Flyhawk y Solar industrial All in One tienen certificado D.S. N°1 en sus versiones de 2200K y 2700K; la Pagoda LED solar UFO, en sus versiones ámbar de 1600K y cálida de 2700K.',
     );
     expect(text).not.toMatch(/estadio|island|slim|(?:3|4|5|6)\.?[05]00\s?K/i);
-    expect(text).toContain(responseTimePromise); // el mismo día hábil, por correo
+    expect(text).toContain(responseTimePromise); // el plazo de respuesta, por correo
     expect(text).not.toMatch(/stock|DS ?43|2029|WhatsApp|ll[aá]manos|al aire libre|todo alumbrado/i);
 
     const link = (label: string) => [...block.querySelectorAll('a')].find(a => a.textContent?.startsWith(label));

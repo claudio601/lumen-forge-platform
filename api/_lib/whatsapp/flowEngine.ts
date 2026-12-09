@@ -130,7 +130,7 @@ export const MSG3_B2C = 'Perfecto. Para registrar tu solicitud y derivarla a un 
 // tildes ("Un ejecutivo revisara...", uno para personas y otro para empresas) y solo la instalacion usaba este.
 // [SIN-VISITA] Especificacion 5: el bot nunca ofrece visitas (negocio 195: "coordinar la visita" a quien solo
 // compraba focos). webhook.ts lo cambia por MSG_DEAL_FAILED o MSG_DEAL_PENDING si Pipedrive no confirma el negocio.
-export const MSG4 = 'Tu solicitud qued\u00f3 registrada. Claudio Quero te responder\u00e1 por correo el mismo d\u00eda h\u00e1bil.';
+export const MSG4 = 'Tu solicitud qued\u00f3 registrada. Claudio Quero te responder\u00e1 por correo a m\u00e1s tardar el d\u00eda h\u00e1bil siguiente.';
 // [RESUMEN] Fase 3B (dueno, 16-11-2026, decision 2): la respuesta a un "no" solo, despues del resumen. Un segundo "no"
 // recibe MSG4.
 export const MSG_SUMMARY_FIX = '\u00bfQu\u00e9 dato corrijo? Escr\u00edbeme el correcto.';
@@ -213,19 +213,21 @@ export const MSG_OWN_EMAIL = 'Ese correo es de eLIGHTS. Para registrar tu solici
 export const MSG_EMAIL_SHORT = 'Para registrar tu solicitud necesito tu correo de contacto.';
 export const OWN_EMAIL_NOTE = 'Ese correo es de eLIGHTS: necesito tu propio correo, de tu empresa o personal.';
 // [PLAZO] Dueno (2026-11-11, decision 4 de la especificacion): el bot promete la respuesta "el mismo dia
-// habil", como la web. Solo con el negocio registrado y cuando el cliente pregunta que sigue o cuanto demora.
-export const MSG_WAIT = 'No tienes que hacer nada m\u00e1s. Te enviaremos la cotizaci\u00f3n por correo el mismo d\u00eda h\u00e1bil.';
+// habil", como la web. Temporal (dueno, 09-12-2026, atencion reducida del 9 al 11 de diciembre): "a mas tardar
+// el dia habil siguiente" en MSG4, MSG_WAIT, MSG_WAIT_DELIVERY y MSG_Q_*; se devuelve el lunes 14-12-2026, con
+// responseTimePromise (src/config/business.ts). Solo con el negocio registrado y cuando el cliente pregunta que sigue o cuanto demora.
+export const MSG_WAIT = 'No tienes que hacer nada m\u00e1s. Te enviaremos la cotizaci\u00f3n por correo a m\u00e1s tardar el d\u00eda h\u00e1bil siguiente.';
 // [PLAZO] Despacho o retiro despues del cierre: el bot no promete plazos ni costo de despacho (dueno, 01-12-2026):
 // fuera de la zona sin costo va por pagar o con retiro, y la cotizacion dice como se despacha.
-export const MSG_WAIT_DELIVERY = 'En la cotizaci\u00f3n, que te enviaremos por correo el mismo d\u00eda h\u00e1bil, te indicamos c\u00f3mo se despacha tu pedido.';
+export const MSG_WAIT_DELIVERY = 'En la cotizaci\u00f3n, que te enviaremos por correo a m\u00e1s tardar el d\u00eda h\u00e1bil siguiente, te indicamos c\u00f3mo se despacha tu pedido.';
 // [PREGUNTA] Textos aprobados por el dueno (2026-11-11, propuesta-dueno.md): pregunta por precio o stock, por ficha
 // tecnica o una duda tecnica, y por la ubicacion. El bot no contesta precios, stock ni asesoria tecnica.
-export const MSG_Q_PRICE = 'Claudio Quero revisar\u00e1 el precio y la disponibilidad y te responder\u00e1 por correo el mismo d\u00eda h\u00e1bil. \u00bfCu\u00e1l es tu correo?';
-export const MSG_Q_TECH = 'Claudio Quero revisar\u00e1 tu consulta y te responder\u00e1 por correo el mismo d\u00eda h\u00e1bil. \u00bfCu\u00e1l es tu correo?';
+export const MSG_Q_PRICE = 'Claudio Quero revisar\u00e1 el precio y la disponibilidad y te responder\u00e1 por correo a m\u00e1s tardar el d\u00eda h\u00e1bil siguiente. \u00bfCu\u00e1l es tu correo?';
+export const MSG_Q_TECH = 'Claudio Quero revisar\u00e1 tu consulta y te responder\u00e1 por correo a m\u00e1s tardar el d\u00eda h\u00e1bil siguiente. \u00bfCu\u00e1l es tu correo?';
 export const MSG_LOCATION = 'Somos una tienda online con bodega en Quinta Normal y despachamos a todo Chile.';
 // [PREGUNTA] Con el correo ya anotado, los mismos textos sin la pregunta final por el correo.
-export const MSG_Q_PRICE_HAS_EMAIL = 'Claudio Quero revisar\u00e1 el precio y la disponibilidad y te responder\u00e1 por correo el mismo d\u00eda h\u00e1bil.';
-export const MSG_Q_TECH_HAS_EMAIL = 'Claudio Quero revisar\u00e1 tu consulta y te responder\u00e1 por correo el mismo d\u00eda h\u00e1bil.';
+export const MSG_Q_PRICE_HAS_EMAIL = 'Claudio Quero revisar\u00e1 el precio y la disponibilidad y te responder\u00e1 por correo a m\u00e1s tardar el d\u00eda h\u00e1bil siguiente.';
+export const MSG_Q_TECH_HAS_EMAIL = 'Claudio Quero revisar\u00e1 tu consulta y te responder\u00e1 por correo a m\u00e1s tardar el d\u00eda h\u00e1bil siguiente.';
 // [YA-ESCRIBI] (aprobado por el dueno el 12-11) "Ok, yo le escribi a Claudio" sin su correo (caso de las estacas).
 export const MSG_ALREADY_WROTE = 'Perfecto. D\u00e9jame tu correo y lo uno a tu solicitud para que no se pierda.';
 // [PLAZO] Cualquier otro mensaje con el negocio registrado: un recordatorio corto, no el cierre largo otra vez.

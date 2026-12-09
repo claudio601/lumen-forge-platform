@@ -76,6 +76,7 @@ const APPROVALS = [
   '#173 (12-11), plan del 11-11 visto por el dueño, sin OK literal anotado',
   'plan del bot, PR #139 (31-10), fusionada con el OK del dueño',
   'legales, dueño 16-10 (#84)',
+  'dueño 09-12, chat: «a más tardar el día hábil siguiente», atención reducida del 9 al 11 de diciembre',
 ] as const;
 type Approval = (typeof APPROVALS)[number];
 interface Approved { text: string; source: Approval }
@@ -87,6 +88,9 @@ const OK_0112: Approval = 'dueño 01-12, chat';
 const PR_173: Approval = '#173 (12-11), plan del 11-11 visto por el dueño, sin OK literal anotado';
 // Fase 3B: el resumen antes del cierre (decisiones del dueño del 16-11-2026, codex-claude/2026-11-16-bot-fase3/).
 const RESUMEN: Approval = 'dueño 16-11';
+// 09-12-2026: el dueño aprobó en el chat «a más tardar el día hábil siguiente» en vez de «el mismo día hábil» mientras
+// atiende con horario reducido (9 al 11 de diciembre); se devuelve el 14-12 con la fuente anterior de cada texto.
+const PLAZO_0912: Approval = 'dueño 09-12, chat: «a más tardar el día hábil siguiente», atención reducida del 9 al 11 de diciembre';
 
 const MEDIA_ASK = 'Cuéntanos por escrito qué producto necesitas, para qué proyecto y qué cantidad aproximada.';
 const MEDIA_NOTICE = 'Por WhatsApp no podemos recibir imágenes ni archivos para tu solicitud. Por favor, envíalos por correo a ventas@elights.cl.';
@@ -105,7 +109,7 @@ const CONSTANTS: Record<string, Approved> = {
   MSG3: { text: 'Perfecto. Para registrar tu solicitud y derivarla a un ejecutivo de eLIGHTS, necesito:\n1) Tu nombre y empresa (si aplica)\n2) Tu correo de contacto', source: HEREDADO },
   MSG3_B2B: { text: 'Perfecto. Para registrar tu solicitud y derivarla a un ejecutivo de eLIGHTS, necesito:\n1) El RUT de la empresa\n2) Tu correo de contacto', source: HEREDADO },
   MSG3_B2C: { text: 'Perfecto. Para registrar tu solicitud y derivarla a un ejecutivo de eLIGHTS, necesito:\n1) Tu nombre\n2) Tu correo de contacto', source: HEREDADO },
-  MSG4: { text: 'Tu solicitud quedó registrada. Claudio Quero te responderá por correo el mismo día hábil.', source: 'dueño 11-11 tabla' },
+  MSG4: { text: 'Tu solicitud quedó registrada. Claudio Quero te responderá por correo a más tardar el día hábil siguiente.', source: PLAZO_0912 },
   // Decisión 2 del 16-11: la respuesta a un «no» solo después del resumen.
   MSG_SUMMARY_FIX: { text: '¿Qué dato corrijo? Escríbeme el correcto.', source: RESUMEN },
   MSG4_INSTALL_NO_EMAIL: {
@@ -137,19 +141,19 @@ const CONSTANTS: Record<string, Approved> = {
   },
   MSG_EMAIL_SHORT: { text: 'Para registrar tu solicitud necesito tu correo de contacto.', source: HEREDADO },
   OWN_EMAIL_NOTE: { text: 'Ese correo es de eLIGHTS: necesito tu propio correo, de tu empresa o personal.', source: PR_173 },
-  MSG_WAIT: { text: 'No tienes que hacer nada más. Te enviaremos la cotización por correo el mismo día hábil.', source: PR_173 },
-  MSG_WAIT_DELIVERY: { text: 'En la cotización, que te enviaremos por correo el mismo día hábil, te indicamos cómo se despacha tu pedido.', source: OK_0112 },
+  MSG_WAIT: { text: 'No tienes que hacer nada más. Te enviaremos la cotización por correo a más tardar el día hábil siguiente.', source: PLAZO_0912 },
+  MSG_WAIT_DELIVERY: { text: 'En la cotización, que te enviaremos por correo a más tardar el día hábil siguiente, te indicamos cómo se despacha tu pedido.', source: PLAZO_0912 },
   MSG_Q_PRICE: {
-    text: 'Claudio Quero revisará el precio y la disponibilidad y te responderá por correo el mismo día hábil. ¿Cuál es tu correo?',
-    source: 'dueño 11-11 tabla',
+    text: 'Claudio Quero revisará el precio y la disponibilidad y te responderá por correo a más tardar el día hábil siguiente. ¿Cuál es tu correo?',
+    source: PLAZO_0912,
   },
-  MSG_Q_TECH: { text: 'Claudio Quero revisará tu consulta y te responderá por correo el mismo día hábil. ¿Cuál es tu correo?', source: 'dueño 11-11 tabla' },
+  MSG_Q_TECH: { text: 'Claudio Quero revisará tu consulta y te responderá por correo a más tardar el día hábil siguiente. ¿Cuál es tu correo?', source: PLAZO_0912 },
   MSG_LOCATION: { text: 'Somos una tienda online con bodega en Quinta Normal y despachamos a todo Chile.', source: 'dueño 11-11 tabla' },
   MSG_Q_PRICE_HAS_EMAIL: {
-    text: 'Claudio Quero revisará el precio y la disponibilidad y te responderá por correo el mismo día hábil.',
-    source: 'dueño 11-11 tabla, sin la pregunta final (#176)',
+    text: 'Claudio Quero revisará el precio y la disponibilidad y te responderá por correo a más tardar el día hábil siguiente.',
+    source: PLAZO_0912,
   },
-  MSG_Q_TECH_HAS_EMAIL: { text: 'Claudio Quero revisará tu consulta y te responderá por correo el mismo día hábil.', source: 'dueño 11-11 tabla, sin la pregunta final (#176)' },
+  MSG_Q_TECH_HAS_EMAIL: { text: 'Claudio Quero revisará tu consulta y te responderá por correo a más tardar el día hábil siguiente.', source: PLAZO_0912 },
   MSG_ALREADY_WROTE: { text: 'Perfecto. Déjame tu correo y lo uno a tu solicitud para que no se pierda.', source: 'dueño 12-11 (#176)' },
   MSG_REGISTERED_SHORT: { text: 'Tu solicitud ya quedó registrada; te escribimos por correo.', source: PR_173 },
   MSG_DEAL_FAILED: {
