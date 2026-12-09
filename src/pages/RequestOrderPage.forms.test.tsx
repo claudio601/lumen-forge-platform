@@ -306,9 +306,9 @@ describe('/solicitar-pedido: plazo y confirmación (F-03)', () => {
   /** Nada de WhatsApp, llamadas ni teléfono: el equipo responde siempre por correo. */
   const NO_OTHER_CHANNEL = /whatsapp|wa\.me|llam(?:ar|amos|aremos|ada)|tel[eé]fono|\+56/i;
 
-  it('junto al botón: "Te respondemos por correo el mismo día hábil", el horario y sin cobro automático', async () => {
+  it('junto al botón: "Te respondemos por correo a más tardar el día hábil siguiente", el horario y sin cobro automático', async () => {
     await renderPage({ mixed: false });
-    const note = screen.getByText(/Te respondemos por correo el mismo día hábil/);
+    const note = screen.getByText(/Te respondemos por correo a más tardar el día hábil siguiente/);
     expect(note).toHaveTextContent(`${responseTimePromise} Sin cobro automático.`);
     expect(button().compareDocumentPosition(note) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     expect(note.nextElementSibling).toHaveTextContent(`Atendemos de ${businessHoursLong}`);
@@ -330,7 +330,7 @@ describe('/solicitar-pedido: plazo y confirmación (F-03)', () => {
     expect(page).toHaveAttribute('data-elights-form', 'solicitar-pedido');
     expect(page).toHaveAttribute('data-print-summary');
     const text = page.textContent!.replace(/\s+/g, ' ');
-    expect(text).toContain('Te respondemos por correo el mismo día hábil.');
+    expect(text).toContain('Te respondemos por correo a más tardar el día hábil siguiente.');
     expect(text).toContain(`Atendemos de ${businessHoursLong} Si tu solicitud llegó fuera de ese horario, te respondemos el día hábil siguiente.`);
     expect(screen.getByText(ref)).toBeInTheDocument();
 

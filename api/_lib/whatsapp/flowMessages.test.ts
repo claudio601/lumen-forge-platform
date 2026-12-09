@@ -45,7 +45,7 @@ describe('solo correo: ningún mensaje ofrece seguir por WhatsApp o por teléfon
   });
 
   it('cierre con la solicitud registrada (productos e instalación): el cierre aprobado (11-11-2026), por correo y sin visita', () => {
-    expect(flow.MSG4).toBe('Tu solicitud quedó registrada. Claudio Quero te responderá por correo el mismo día hábil.');
+    expect(flow.MSG4).toBe('Tu solicitud quedó registrada. Claudio Quero te responderá por correo a más tardar el día hábil siguiente.');
     expect(flow.MSG4).not.toMatch(/visita|terreno|llam|ejecutivo/i);
     expect(flow.installClosingMsg({ install_correo: 'a@example.com' })).toBe(flow.MSG4);
   });

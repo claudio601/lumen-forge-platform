@@ -232,7 +232,7 @@ describe('[SIN-VISITA] comprar productos no es pedir una instalación', () => {
     const texts = Object.entries(flow).filter(([k, v]) => /^MSG/.test(k) && typeof v === 'string').map(([, v]) => v as string);
     texts.push(flow.installClosingMsg({ install_correo: 'ana.prueba@example.com' }), flow.installClosingMsg({}));
     for (const text of texts) expect(text).not.toMatch(/visita|terreno|llam/i);
-    expect(flow.installClosingMsg({ install_correo: 'ana.prueba@example.com' })).toBe('Tu solicitud quedó registrada. Claudio Quero te responderá por correo el mismo día hábil.');
+    expect(flow.installClosingMsg({ install_correo: 'ana.prueba@example.com' })).toBe('Tu solicitud quedó registrada. Claudio Quero te responderá por correo a más tardar el día hábil siguiente.');
   });
 
   it('el cierre de instalación registrado y la pregunta por lo que sigue no prometen visita', () => {

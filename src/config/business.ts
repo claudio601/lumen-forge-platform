@@ -47,8 +47,25 @@ export const businessClosedDays = 'Sábados, domingos y festivos, cerrado.';
 // horario se responde el día hábil siguiente. Lo usan /cotizacion, /solicitar-pedido y
 // /cotizador (junto al botón y en la confirmación).
 
-/** El plazo que se promete. */
-export const responseTimePromise = 'Te respondemos por correo el mismo día hábil.';
+/**
+ * El plazo que se promete. Temporal (dueño, 09-12-2026, atención reducida del 9 al 11 de diciembre):
+ * «a más tardar el día hábil siguiente». El texto normal es «Te respondemos por correo el mismo día
+ * hábil.»: se devuelve el lunes 14-12-2026, con los mensajes del bot (api/_lib/whatsapp/flowEngine.ts)
+ * y sin el aviso de abajo (serviceNotice).
+ */
+export const responseTimePromise = 'Te respondemos por correo a más tardar el día hábil siguiente.';
+
+/**
+ * Aviso temporal en la barra violeta (TopInfoBar), en vez de su texto de siempre. null: sin aviso.
+ * `short` va bajo md (una línea de 28 px, se corta si no cabe); `long`, desde md. `until` es el fin
+ * del aviso, en hora de Chile: el HTML lo trae hasta el próximo build y el navegador vuelve a la
+ * barra de siempre después de hidratar (el primer render no depende de la fecha).
+ */
+export const serviceNotice: { short: string; long: string; until: string } | null = {
+  short: 'Hasta el viernes 11 atendemos con horario reducido',
+  long: 'Del 9 al 11 de diciembre atendemos con horario reducido. Respondemos todas las solicitudes, con un plazo algo mayor al habitual. Gracias por tu paciencia.',
+  until: '2026-12-12T00:00:00-03:00',
+};
 
 /** El horario, para ir junto al plazo (antes de enviar). */
 export const responseTimeHours = `Atendemos de ${businessHoursLong}`;

@@ -18,7 +18,7 @@ afterEach(() => flow.clearFlowState(PHONE));
 describe('textos aprobados por el dueño (2026-11-11)', () => {
   it('tal cual', () => {
     expect(flow.MSG_OWN_EMAIL).toBe('Ese correo es de eLIGHTS. Para registrar tu solicitud necesito tu propio correo, de tu empresa o personal. ¿Me lo escribes por aquí? Si prefieres, envía tu solicitud a ventas@elights.cl.');
-    expect(flow.MSG_WAIT).toBe('No tienes que hacer nada más. Te enviaremos la cotización por correo el mismo día hábil.');
+    expect(flow.MSG_WAIT).toBe('No tienes que hacer nada más. Te enviaremos la cotización por correo a más tardar el día hábil siguiente.');
     expect(flow.MSG_REGISTERED_SHORT).toMatch(/qued[oó] registrada/);
   });
 });

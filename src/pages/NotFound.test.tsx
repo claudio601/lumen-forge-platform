@@ -120,7 +120,7 @@ describe('404 útil (B-10)', () => {
     expect(subject()).toBe('Busco: foco solar');
     fireEvent.change(field(), { target: { value: '' } });
     expect(mail.getAttribute('href')).toBe('mailto:ventas@elights.cl');
-    expect(section).toHaveTextContent('Te respondemos por correo el mismo día hábil.');
+    expect(section).toHaveTextContent('Te respondemos por correo a más tardar el día hábil siguiente.');
     expect(container.innerHTML).not.toMatch(/wa\.me|whatsapp/i);
     expect(container.textContent).not.toMatch(/stock/i);
   });
