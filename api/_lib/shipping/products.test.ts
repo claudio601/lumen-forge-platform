@@ -143,8 +143,17 @@ describe('resolución del SKU', () => {
 
 // ── requested_items_json ────────────────────────────────────────────────────
 
-/** Nota como la escribe api/request-orders/create.ts y la devuelve Pipedrive (HTML). */
-function serverNote(items: unknown, { header = 'Solicitud de pedido RC-ab12cd', review = false, extra = [] as string[] } = {}) {
+/** Salto de línea tal como lo devuelve la API de Pipedrive (nota real del negocio 33346, 15-12-2026). */
+const PIPEDRIVE_BR = '<br />\n';
+
+/**
+ * Nota como la escribe api/request-orders/create.ts y la devuelve Pipedrive (HTML). `sep`: el
+ * salto entre líneas; por defecto el real de Pipedrive.
+ */
+function serverNote(
+  items: unknown,
+  { header = 'Solicitud de pedido RC-ab12cd', review = false, extra = [] as string[], sep = PIPEDRIVE_BR } = {},
+) {
   const json = JSON.stringify(items).replace(/</g, '\\u003c').replace(/>/g, '\\u003e').replace(/&/g, '\\u0026');
   const lines = [
     ...(review ? ['Para revisar:', '- Revisar cantidad: el comentario menciona 12; se eligió 10', ''] : []),
@@ -155,8 +164,8 @@ function serverNote(items: unknown, { header = 'Solicitud de pedido RC-ab12cd', 
     '--- Items solicitados (precios CON IVA desde Jumpseller) ---',
     `requested_items_json: ${json}`,
   ];
-  // Pipedrive: <br> entre líneas y entidades en el texto
-  return lines.map((l) => l.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;')).join('<br>');
+  // Pipedrive: un salto HTML entre líneas y entidades en el texto
+  return lines.map((l) => l.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;')).join(sep);
 }
 
 const ITEMS = [
@@ -176,6 +185,48 @@ describe('readRequestedItems', () => {
         { jumpsellerId: 1001, variantId: null, quantity: 10 },
       ],
     });
+  });
+
+  it('el mismo resultado con cualquier salto: «<br />» + «\\n» (Pipedrive), <br>, <br/> o solo «\\n»', () => {
+    const expected = readRequestedItems([{ content: serverNote(ITEMS) }]);
+    expect(expected.status).toBe('ok');
+    for (const sep of ['<br>', '<br/>', '<BR />', '<br />\r\n', '\n', '\r\n']) {
+      expect(readRequestedItems([{ content: serverNote(ITEMS, { sep }) }]), JSON.stringify(sep)).toEqual(expected);
+      expect(readRequestedItems([{ content: serverNote(ITEMS, { sep, review: true }) }]), JSON.stringify(sep)).toEqual(expected);
+    }
+  });
+
+  it('nota real del 15-12-2026: «Para revisar:» con «Posible duplicado» y saltos «<br />\\n»', () => {
+    // Forma exacta de la nota del negocio 33346 (datos del cliente reemplazados)
+    const content = [
+      'Para revisar:',
+      '- Posible duplicado: revisar el negocio #33342 (WhatsApp, 10-12-2026)',
+      '',
+      'Solicitud de pedido RC-1w6cqzq',
+      'Nombre: Ana Prueba',
+      'Correo: <a href="mailto:ana@example.com">ana@example.com</a>',
+      '--- Items solicitados (precios CON IVA desde Jumpseller) ---',
+      ' [PRY50C] PROYECTOR PRUEBA 50W — Cálida x2 @ 1 CLP = 2 CLP | Jumpseller 1002 variante 501',
+      '',
+      'TOTAL CON IVA: 2 CLP',
+      '',
+      `requested_items_json: ${JSON.stringify([{ jumpsellerId: 1002, variantId: 501, sku: 'PRY50C', quantity: 2 }]).replace(/"/g, '&quot;')}`,
+    ].join(PIPEDRIVE_BR);
+    expect(readRequestedItems([{ id: 7, content }], { reference: 'RC-1w6cqzq' })).toEqual({
+      status: 'ok',
+      reference: 'RC-1w6cqzq',
+      noteId: 7,
+      items: [{ jumpsellerId: 1002, variantId: 501, quantity: 2 }],
+    });
+  });
+
+  it('un «Para revisar:» de dos avisos sigue siendo un solo bloque con «<br />\\n»', () => {
+    const content = serverNote(ITEMS, { review: true }).replace(
+      `- Revisar cantidad: el comentario menciona 12; se eligió 10${PIPEDRIVE_BR}`,
+      `- Posible duplicado: revisar el negocio #1 (WhatsApp, 10-12-2026)${PIPEDRIVE_BR}- Revisar cantidad: el comentario menciona 12; se eligió 10${PIPEDRIVE_BR}`,
+    );
+    expect(content).toContain('Posible duplicado');
+    expect(readRequestedItems([{ content }]).status).toBe('ok');
   });
 
   it('con el bloque «Para revisar:» al comienzo, y en una nota de reenvío', () => {

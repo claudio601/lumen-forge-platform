@@ -120,9 +120,25 @@ export const PRICE_INDEX = {
   '1002': { name: 'PROYECTOR PRUEBA 50W', sku: '', price: 1, variants: { '501': { sku: 'PRY50C', price: 1 } } },
 };
 
-/** Nota del servidor de una solicitud RC- con requested_items_json (como request-orders/create.ts). */
-export function requestNote(reference = 'RC-ab12c', items: unknown = [{ jumpsellerId: 1002, variantId: 501, quantity: 3, name: 'IGNORADO', url: 'https://otro.example' }]): string {
-  return `Solicitud de pedido ${reference}<br>Cliente: ${NAME}<br>Correo: ${EMAIL}<br><br>requested_items_json: ${JSON.stringify(items).replace(/</g, '\\u003c')}`;
+/**
+ * Nota del servidor de una solicitud RC- con requested_items_json (como request-orders/create.ts).
+ * `review`: avisos del bloque «Para revisar:» al comienzo. `sep`: el salto entre líneas; la API de
+ * Pipedrive devuelve «<br />» + «\n» (negocio 33346, 15-12-2026).
+ */
+export function requestNote(
+  reference = 'RC-ab12c',
+  items: unknown = [{ jumpsellerId: 1002, variantId: 501, quantity: 3, name: 'IGNORADO', url: 'https://otro.example' }],
+  { review = [] as string[], sep = '<br>' } = {},
+): string {
+  const lines = [
+    ...(review.length ? ['Para revisar:', ...review.map((item) => `- ${item}`), ''] : []),
+    `Solicitud de pedido ${reference}`,
+    `Cliente: ${NAME}`,
+    `Correo: ${EMAIL}`,
+    '',
+    `requested_items_json: ${JSON.stringify(items).replace(/</g, '\\u003c')}`,
+  ];
+  return lines.join(sep);
 }
 
 export interface NoticeWorld {
