@@ -217,6 +217,19 @@ describe('vista previa', () => {
     expect(lastNote()).toContain('vale para «Enviar al cliente» durante 24 horas');
   });
 
+  it('la solicitud RC- con «Para revisar:» y los saltos reales de Pipedrive («<br />\\n») también da la lista', async () => {
+    // Negocio 33346, 15-12-2026: con «Posible duplicado» al comienzo, el aviso salía sin lista
+    w.deal()[K.products] = null;
+    const content = requestNote('RC-ab12c', undefined, {
+      review: ['Posible duplicado: revisar el negocio #33342 (WhatsApp, 10-12-2026)'],
+      sep: '<br />\n',
+    });
+    w.pd.notes.push({ id: 10, deal_id: DEAL_ID, content, add_time: pipedriveTime(new Date(NOW.getTime() - 86_400_000)) });
+    await choose('preview');
+    expect(previews()[0].text).toContain('Proyector prueba 50W – cálida 3000K');
+    expect(lastNote()).toContain('Productos: los de la solicitud RC-ab12c');
+  });
+
   it('el relay responde quota o rejected: nota, ATENCIÓN a ventas@ y el disparador vacío', async () => {
     w.relay.mode = 'quota';
     expect(await choose('preview')).toBe('vista_previa_rechazada');

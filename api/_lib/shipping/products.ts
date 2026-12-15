@@ -16,7 +16,7 @@
 // 2. requested_items_json: solo la ÚLTIMA línea de una nota del servidor que empieza con
 //    «Solicitud de pedido RC-…» o «Reenvío de la solicitud RC-…» (antes, si lo hay, el bloque
 //    «Para revisar:» que el servidor pone al comienzo desde el 13-11). Pipedrive guarda la nota como
-//    HTML: se parte en saltos de línea y <br> y se decodifican las entidades. Se resuelve por
+//    HTML: se parte en saltos de línea y <br> («<br />» + «\n» es un solo salto) y se decodifican las entidades. Se resuelve por
 //    jumpsellerId y variantId; nunca por `name` ni `url`, que manda el navegador.
 // Nombre visible y enlace: product-links.generated.ts (id vigente del sitio, nombre de la ficha y
 // etiqueta de la variante). Ninguna URL sale de aquí: la plantilla arma SITE_URL + /producto/<id>.
@@ -221,10 +221,18 @@ function decodeEntities(text: string): string {
   });
 }
 
-/** Nota de Pipedrive (HTML) → líneas de texto. */
+/**
+ * Nota de Pipedrive (HTML) → líneas de texto. Pipedrive devuelve cada salto de la nota como
+ * «<br />» seguido de «\n» (negocio 33346, 15-12-2026): los dos juntos son UN salto. Contados por
+ * separado, cada línea quedaba seguida de una vacía y el bloque «Para revisar:» se cortaba en su
+ * encabezado, así que la nota no se reconocía como del servidor y el aviso salía sin lista. Los
+ * espacios entre la etiqueta y el salto no cuentan (la línea se recorta igual).
+ * La nota se reconoce por su forma, no por su autor (no hay cómo saberlo): solo el servidor las
+ * escribe con ese encabezado, y la vista previa muestra la lista antes de enviar.
+ */
 function noteLines(content: string): string[] {
   return content
-    .split(/<br\s*\/?>|<\/p>|<\/div>|\r\n|\r|\n/i)
+    .split(/(?:<br\s*\/?>|<\/p>|<\/div>)[ \t]*(?:\r\n|\r|\n)?|\r\n|\r|\n/i)
     .map((line) => decodeEntities(line.replace(/<[^>]*>/g, '')).replace(/\u00a0/g, ' ').trim());
 }
 
