@@ -190,10 +190,31 @@ describe('readRequestedItems', () => {
   it('el mismo resultado con cualquier salto: «<br />» + «\\n» (Pipedrive), <br>, <br/> o solo «\\n»', () => {
     const expected = readRequestedItems([{ content: serverNote(ITEMS) }]);
     expect(expected.status).toBe('ok');
-    for (const sep of ['<br>', '<br/>', '<BR />', '<br />\r\n', '\n', '\r\n']) {
+    for (const sep of ['<br>', '<br/>', '<BR />', '<br />\r\n', '<br />\r', '<br /> \n', '<br />\t\r\n', '\n', '\r\n']) {
       expect(readRequestedItems([{ content: serverNote(ITEMS, { sep }) }]), JSON.stringify(sep)).toEqual(expected);
       expect(readRequestedItems([{ content: serverNote(ITEMS, { sep, review: true }) }]), JSON.stringify(sep)).toEqual(expected);
     }
+  });
+
+  it('líneas en <p> o <div>, con salto entre etiquetas o sin él, y un párrafo vacío con <br> adentro', () => {
+    const expected = readRequestedItems([{ content: serverNote(ITEMS) }]);
+    for (const tag of ['p', 'div']) {
+      for (const nl of ['', '\n', '\r\n']) {
+        const content = `<${tag}>${serverNote(ITEMS, { review: true, sep: `</${tag}>${nl}<${tag}>` })}</${tag}>`;
+        expect(readRequestedItems([{ content }]), `${tag} ${JSON.stringify(nl)}`).toEqual(expected);
+      }
+    }
+    // el vacío del bloque «Para revisar:» como <p><br></p>
+    const lines = serverNote(ITEMS, { review: true, sep: '\u0000' }).split('\u0000');
+    const content = lines.map((l) => `<p>${l || '<br>'}</p>`).join('\n');
+    expect(readRequestedItems([{ content }])).toEqual(expected);
+  });
+
+  it('límite: «Para revisar:» sin la línea en blanco que lo cierra no se reconoce (el servidor siempre la pone)', () => {
+    // Antes, «<br>\n» contaba como dos saltos y daba esa línea por casualidad (la causa del error
+    // del 15-12-2026): reviewSection (api/_lib/forms/review.ts) termina el bloque con '' a propósito.
+    const content = 'Para revisar:<br>- Aviso<br>\nSolicitud de pedido RC-ab12cd<br>requested_items_json: [{"jumpsellerId":1002,"quantity":2}]';
+    expect(readRequestedItems([{ content }])).toEqual({ status: 'none' });
   });
 
   it('nota real del 15-12-2026: «Para revisar:» con «Posible duplicado» y saltos «<br />\\n»', () => {

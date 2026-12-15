@@ -225,11 +225,14 @@ function decodeEntities(text: string): string {
  * Nota de Pipedrive (HTML) → líneas de texto. Pipedrive devuelve cada salto de la nota como
  * «<br />» seguido de «\n» (negocio 33346, 15-12-2026): los dos juntos son UN salto. Contados por
  * separado, cada línea quedaba seguida de una vacía y el bloque «Para revisar:» se cortaba en su
- * encabezado, así que la nota no se reconocía como del servidor y el aviso salía sin lista.
+ * encabezado, así que la nota no se reconocía como del servidor y el aviso salía sin lista. Los
+ * espacios entre la etiqueta y el salto no cuentan (la línea se recorta igual).
+ * La nota se reconoce por su forma, no por su autor (no hay cómo saberlo): solo el servidor las
+ * escribe con ese encabezado, y la vista previa muestra la lista antes de enviar.
  */
 function noteLines(content: string): string[] {
   return content
-    .split(/(?:<br\s*\/?>|<\/p>|<\/div>)(?:\r\n|\r|\n)?|\r\n|\r|\n/i)
+    .split(/(?:<br\s*\/?>|<\/p>|<\/div>)[ \t]*(?:\r\n|\r|\n)?|\r\n|\r|\n/i)
     .map((line) => decodeEntities(line.replace(/<[^>]*>/g, '')).replace(/\u00a0/g, ' ').trim());
 }
 
