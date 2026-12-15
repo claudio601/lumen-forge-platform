@@ -1,0 +1,86 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "vite-dev",
+      "runtimeExecutable": "bash",
+      "runtimeArgs": [
+        "-c",
+        "source \"$HOME/.nvm/nvm.sh\" && npm run dev -- --port 8080 --strictPort"
+      ],
+      "port": 8080
+    },
+    {
+      "name": "desc-split",
+      "runtimeExecutable": "bash",
+      "runtimeArgs": [
+        "-c",
+        "source \"$HOME/.nvm/nvm.sh\" && cd /home/claudio/proyectos/lumen-desc-split && npm run dev -- --port 8081 --strictPort"
+      ],
+      "port": 8081
+    },
+    {
+      "name": "prerender-static",
+      "runtimeExecutable": "bash",
+      "runtimeArgs": [
+        "-c",
+        "source \"$HOME/.nvm/nvm.sh\" && node /tmp/claude-1000/-home-claudio-proyectos-lumen-forge-platform/322702ba-dded-4392-b203-fbd8fb2bbcda/scratchpad/static-server.mjs /home/claudio/proyectos/lumen-desc-split/dist 8082"
+      ],
+      "port": 8082
+    },
+    {
+      "name": "guias-static",
+      "runtimeExecutable": "bash",
+      "runtimeArgs": [
+        "-c",
+        "source \"$HOME/.nvm/nvm.sh\" && node /tmp/claude-1000/-home-claudio-proyectos-lumen-forge-platform/322702ba-dded-4392-b203-fbd8fb2bbcda/scratchpad/static-server.mjs /home/claudio/proyectos/lumen-guias/dist 8083"
+      ],
+      "port": 8083
+    },
+    {
+      "name": "recordar-static",
+      "runtimeExecutable": "bash",
+      "runtimeArgs": [
+        "-c",
+        "source \"$HOME/.nvm/nvm.sh\" && node /tmp/claude-1000/-home-claudio-proyectos-lumen-forge-platform/322702ba-dded-4392-b203-fbd8fb2bbcda/scratchpad/static-server.mjs /home/claudio/proyectos/lumen-recordar/dist 8084"
+      ],
+      "port": 8084
+    },
+    {
+      "name": "autocompletar-static",
+      "runtimeExecutable": "bash",
+      "runtimeArgs": [
+        "-c",
+        "source \"$HOME/.nvm/nvm.sh\" && node /tmp/claude-1000/-home-claudio-proyectos-lumen-forge-platform/322702ba-dded-4392-b203-fbd8fb2bbcda/scratchpad/static-server.mjs /home/claudio/proyectos/lumen-autocompletar/dist 8085"
+      ],
+      "port": 8085
+    },
+    {
+      "name": "banners-dev",
+      "runtimeExecutable": "bash",
+      "runtimeArgs": [
+        "-c",
+        "source \"$HOME/.nvm/nvm.sh\" && cd /home/claudio/proyectos/lumen-banners && npm run dev -- --port 8086 --strictPort"
+      ],
+      "port": 8086
+    },
+    {
+      "name": "despacho-dev",
+      "runtimeExecutable": "bash",
+      "runtimeArgs": [
+        "-c",
+        "source \"$HOME/.nvm/nvm.sh\" && cd /home/claudio/proyectos/lumen-ux-despacho && npm run dev -- --port 8087 --strictPort"
+      ],
+      "port": 8087
+    },
+    {
+      "name": "aviso-static",
+      "runtimeExecutable": "bash",
+      "runtimeArgs": [
+        "-c",
+        "source \"$HOME/.nvm/nvm.sh\" && node /tmp/claude-1000/s/361502488779/scratchpad/static-server.mjs /home/claudio/proyectos/lumen-aviso-horario/dist 8089"
+      ],
+      "port": 8089
+    }
+  ]
+}
