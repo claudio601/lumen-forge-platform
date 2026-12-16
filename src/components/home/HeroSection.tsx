@@ -1,4 +1,4 @@
-import { useRef } from 'react';
+import { useRef, type CSSProperties } from 'react';
 import HomeBanners, { COVER_SIZES, NARROW_TABLET_MEDIA } from './HomeBanners';
 import { Link } from 'react-router-dom';
 import { ArrowRight, FileText, Zap, Shield, Info } from 'lucide-react';
@@ -12,9 +12,13 @@ import hero2000 from '@/assets/hero/hero-2000.webp';
 // Foto de fondo como <img> (auditoría UX SEO-08): el navegador la encuentra en el HTML y la pide
 // primero (fetchPriority), en WebP (antes, un JPEG de 141 KB como fondo CSS). Va por /assets,
 // con hash y caché de un año.
-// La foto se recorta para cubrir la sección (object-cover), así que se dibuja más ancha que la
-// pantalla: en el teléfono, unas 4 veces. Por eso el teléfono recibe el centro de la foto a su
-// resolución completa (520x936, 12 KB) y no una versión achicada, que se vería borrosa.
+// En el teléfono va como en las demás láminas (16-12-2026): la luminaria entera arriba y el texto abajo,
+// sobre el azul. hero-movil.webp (520x936) es la luminaria recortada de hero-2000 (x de 1150 a 2000),
+// fundida con el azul de la lámina (#0b0d20) hasta el 54 % de su alto, como las fotos móviles de las
+// láminas. Antes era un recorte del centro de la foto, con la luminaria fuera del cuadro.
+// Tramo horizontal de la luminaria en hero-2000 (fracción del ancho), como `product` en homeBanners.ts:
+// de 768 a 1365 px el encuadre deja su borde derecho cerca del borde de la lámina (HomeBanners.css).
+export const HERO_PRODUCT = { left: 0.6, right: 0.97 } as const;
 export const HERO_MOBILE_MEDIA = '(max-width: 767.98px)';
 export const HERO_SRCSET = `${hero1280} 1280w, ${hero2000} 2000w`;
 // Desde 768 px la foto cubre la lámina, del mismo alto que las demás (COVER_SIZES): con letra de 16 px se
@@ -43,6 +47,7 @@ const HeroSection = () => {
   return (
   <section className="relative overflow-hidden bg-slate-950">
     <HomeBanners heroImageRef={heroImageRef} heading={HERO_TITLE.join(' ')} firstSlide={<>
+      <div className="home-cover-image absolute inset-0" style={{ '--product-right': HERO_PRODUCT.right } as CSSProperties}>
       <picture>
         <source media={HERO_MOBILE_MEDIA} srcSet={heroMovil} width={520} height={936} />
         <img
@@ -58,8 +63,9 @@ const HeroSection = () => {
           className="absolute inset-0 h-full w-full object-cover object-center"
         />
       </picture>
-      {/* Dark overlay left-heavy so text is readable */}
-      <div className="absolute inset-0" style={{
+      </div>
+      {/* Velo oscuro a la izquierda, bajo el texto (desde tableta; en el teléfono el texto va bajo la foto). */}
+      <div className="home-cover-veil absolute inset-0" style={{
         background: 'linear-gradient(90deg, rgba(5,2,20,0.92) 0%, rgba(10,5,30,0.80) 40%, rgba(10,5,30,0.30) 70%, rgba(10,5,30,0.10) 100%)'
       }} />
       {/* Subtle primary tint overlay */}
