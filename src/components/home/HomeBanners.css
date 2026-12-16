@@ -57,6 +57,12 @@
 @media (max-width: 767.98px) {
   /* La foto conserva el alto de diseño aunque la lámina crezca, para que el texto no la pise. */
   .home-banner-slide > .home-banner-image { bottom: auto; height: 720px; }
+  /* La portada, como las demás láminas (16-12-2026): la luminaria arriba y el texto abajo, sobre el azul.
+     Antes la foto cubría la lámina detrás del texto y la luminaria quedaba fuera del cuadro. */
+  .home-cover-image { bottom: auto; height: 720px; }
+  .home-cover-image img { object-fit: contain; object-position: top center; }
+  .home-cover-veil { display: none; }
+  .home-banners .home-cover-content { align-items: flex-start; padding-top: min(87vw, 350px); padding-bottom: 32px; }
   /* El velo horizontal oscurecería la mitad izquierda de la foto, que en el teléfono va arriba. */
   .home-banner-veil { display: none; }
 }
@@ -130,6 +136,13 @@
     object-fit: cover;
     object-position: clamp(100%, calc(var(--product-right, 0.5) * 100% + (1 - var(--product-right, 0.5)) * 100vw - var(--edge)), 0%) top;
   }
+  /* La portada: el mismo encuadre a lo ancho (la luminaria entera a la derecha; centrada se cortaba su
+     cabeza), y centrada en alto como antes. Sin tope de alto: si el texto estira la lámina, la foto la
+     sigue cubriendo. */
+  .home-cover-image { --edge: max(1rem, 3vw); }
+  .home-cover-image img {
+    object-position: clamp(100%, calc(var(--product-right, 0.5) * 100% + (1 - var(--product-right, 0.5)) * 100vw - var(--edge)), 0%) center;
+  }
   /* La ilustración DIALux (fondo parejo) va entera y centrada en alto, con el borde de arriba y el de
      abajo difuminados para que no se note dónde termina. A este ancho se dibuja a 100vw × 46,8vw
      (proporción 2000×936). */
@@ -168,6 +181,8 @@
   .home-banner-slide > .home-banner-image img { max-height: none; }
   .home-banner-slide > .home-banner-image::after { content: none; }
   .home-banner-image img { object-fit: contain; object-position: center; }
+  /* La portada, como antes en el respaldo: cubierta y centrada. */
+  .home-cover-image img { object-position: center; }
 }
 /* En el respaldo, el título como en main: 3rem desde 1024 px (el lg: de Tailwind). Con 2,25rem la línea
    de la portada llegaba más a la derecha, sobre la luminaria. Con 16 px nunca se aplica. */
@@ -207,6 +222,8 @@
   .home-banner-slide > .home-banner-image img { max-height: none; }
   .home-banner-slide > .home-banner-image::after { content: none; }
   .home-banner-image img { object-fit: cover; object-position: center top; }
+  /* La portada vuelve a centrarse, como lo aprobado. */
+  .home-cover-image img { object-position: center; }
   /* La ilustración DIALux no tiene piso: anclada arriba, desde unos 2.400 px se cortaría el pie de
      la planta (y en 3.440 px, la última fila de luminarias). Centrada se recorta parejo. */
   .home-banner-image--ilustracion img { object-fit: cover; object-position: center; -webkit-mask-image: none; mask-image: none; }
