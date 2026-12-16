@@ -10,6 +10,9 @@ Modos de ejecucion:
   SCRAPER_MODE=all   -> Todos los competidores (ejecucion manual)
 
 PE_MAX_PRODUCTS=N limita las fichas de PowerEnergy que se leen (pruebas locales).
+
+Al terminar, compara los precios con el catalogo de eLIGHTS (scripts/comparar_precios.py):
+comparacion_precios.md y comparacion_precios.csv, junto al reporte.
 """
 from __future__ import annotations
 
@@ -515,6 +518,19 @@ def main() -> None:
     with MD_OUTPUT.open("w", encoding="utf-8") as f:
         f.write(report)
 
+    # La comparacion con eLIGHTS no debe impedir el reporte de precios: si falla, se
+    # informa y la ejecucion termina con error despues de escribir el reporte.
+    comparison_ok = True
+    try:
+        sys.path.insert(0, str(BASE_DIR))
+        import comparar_precios
+        comp = comparar_precios.run(payload, DATA_DIR)
+        logger.info("Comparacion con eLIGHTS: %s emparejados, %s sin equivalente, %s inconsistencias",
+                    len(comp.matches), len(comp.unmatched), len(comp.inconsistencies))
+    except Exception:
+        comparison_ok = False
+        logger.exception("No se pudo comparar con el catalogo de eLIGHTS")
+
     total = sum(len(v) for v in grouped.values())
     logger.info("Scraping finalizado. Total: %s productos (modo: %s)", total, SCRAPER_MODE)
     logger.info("JSON: %s", JSON_OUTPUT)
@@ -527,6 +543,8 @@ def main() -> None:
     if pe_total == 0 or not pe_ok:
         logger.error("PowerEnergy: %s productos, lectura %s. Revisar si cambio o bloquea su sitio.",
                      pe_total, "OK" if pe_ok else "con fallas")
+        sys.exit(1)
+    if not comparison_ok:
         sys.exit(1)
 
 

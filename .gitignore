@@ -41,6 +41,8 @@ axiom-test*
 # de GitHub Actions; no va al repo (publico).
 scripts/data/precios_competencia.json
 scripts/data/reporte_precios.md
+scripts/data/comparacion_precios.md
+scripts/data/comparacion_precios.csv
 
 # Fotometrias IES: nunca en el repo publico (se entregan solo con una cotizacion; 13-11-2026)
 *.IES
