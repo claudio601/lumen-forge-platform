@@ -1,4 +1,5 @@
 # Reporte quincenal de precios de la competencia (dia 1 y 15, 09:00 UTC).
+# Compara con el catalogo de eLIGHTS del repo (scripts/comparar_precios.py).
 # Envia el reporte por correo a ventas@ y lo deja como artefacto de la ejecucion
 # (Actions -> la ejecucion -> Artifacts) durante 90 dias. No guarda nada en el repo:
 # main solo acepta cambios por PR, y el repo es publico.
@@ -38,6 +39,8 @@ jobs:
           python-version: "3.11"
       - name: Instalar dependencias
         run: pip install requests beautifulsoup4 lxml
+      - name: Probar la comparacion con eLIGHTS
+        run: python -m unittest discover -s scripts -p "test_comparar_precios.py" -v
       - name: Crear directorio data
         run: mkdir -p scripts/data
       - name: Ejecutar scraper
@@ -47,6 +50,8 @@ jobs:
         with:
           name: reporte-precios-competencia
           path: |
+            scripts/data/comparacion_precios.md
+            scripts/data/comparacion_precios.csv
             scripts/data/reporte_precios.md
             scripts/data/precios_competencia.json
           retention-days: 90
@@ -65,7 +70,15 @@ jobs:
           body: |
             Hola,
 
-            Se adjunta el reporte actualizado de precios de competidores.
+            Se adjunta el reporte actualizado de precios de competidores y la
+            comparacion con el catalogo de eLIGHTS:
+            - comparacion_precios.md: donde eLIGHTS esta mas caro, donde podria
+              haber margen sin aprovechar, productos DS1, brechas del catalogo e
+              inconsistencias de precio en Jumpseller.
+            - comparacion_precios.csv: la tabla completa para Excel.
+            Se compara por potencia y formato, no por calidad: revisar antes de
+            cambiar un precio y confirmar con el costo.
+
             Modo de ejecucion: ${{ github.event.inputs.scraper_mode || 'auto' }}
 
             Nota: En modo "auto" solo se capturan datos de PowerEnergy.
@@ -75,5 +88,7 @@ jobs:
             Saludos,
             Bot de monitoreo de precios eLights
           attachments: |
+            scripts/data/comparacion_precios.md
+            scripts/data/comparacion_precios.csv
             scripts/data/reporte_precios.md
             scripts/data/precios_competencia.json
