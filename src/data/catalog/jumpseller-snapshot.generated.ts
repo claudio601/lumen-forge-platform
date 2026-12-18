@@ -4,7 +4,7 @@
 
 import type { SnapshotProduct } from './jumpseller.types';
 
-export const SNAPSHOT_HASH = '7c371148f7ed';
+export const SNAPSHOT_HASH = '374dca771407';
 
 export const jumpsellerSnapshot: SnapshotProduct[] = [
   {
@@ -11556,38 +11556,6 @@ export const jumpsellerSnapshot: SnapshotProduct[] = [
       }
     ],
     "variants": []
-  },
-  {
-    "jumpseller_id": 21391522,
-    "name": "FOCO DICROICO LED EMBUTIDO SMD 15W NIQUEL",
-    "permalink": "foco-dicroico-led-embutido-smd-15w-niquel",
-    "sku": "",
-    "price": 13590,
-    "brand": "JIE",
-    "featured": false,
-    "categories": [
-      "paneles-led"
-    ],
-    "images": [
-      {
-        "id": 39745782,
-        "url": "https://images.jumpseller.com/store/elights-cl/21391522/Dise_o_sin_t_tulo__46_.png?1694720948",
-        "position": 1
-      }
-    ],
-    "variants": [
-      {
-        "id": 123932789,
-        "sku": "",
-        "price": 13590,
-        "options": [
-          {
-            "name": "Color de Temperatura",
-            "value": "Luz Cálida - 3000K"
-          }
-        ]
-      }
-    ]
   },
   {
     "jumpseller_id": 21392612,
