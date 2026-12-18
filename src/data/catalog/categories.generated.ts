@@ -2,10 +2,10 @@
 // Cantidad de productos publicados por categoría del sitio.
 // Fuente: API de Jumpseller (productos disponibles). Regenerar: npm run sync:catalog -- --write
 
-export const SNAPSHOT_HASH = '7c371148f7ed';
+export const SNAPSHOT_HASH = '374dca771407';
 
 /** Productos publicados (un producto en 2 categorías cuenta una vez). */
-export const PUBLISHED_PRODUCT_COUNT = 322;
+export const PUBLISHED_PRODUCT_COUNT = 321;
 
 export const CATEGORY_PRODUCT_COUNTS: Readonly<Record<string, number>> = {
   "alumbrado-publico": 19,
@@ -18,7 +18,7 @@ export const CATEGORY_PRODUCT_COUNTS: Readonly<Record<string, number>> = {
   "iluminacion-antiexplosiva": 15,
   "iluminacion-exterior": 52,
   "lineales-led": 14,
-  "paneles-led": 74,
+  "paneles-led": 73,
   "poste": 4,
   "proyectores-led": 68,
   "sensores": 1,

@@ -2,7 +2,7 @@
 // Fichas técnicas en PDF de cada producto (adjuntos en el CDN de Jumpseller), revisadas en la sincronización.
 // Fuente: API de Jumpseller (productos disponibles). Regenerar: npm run sync:catalog -- --write
 
-export const SNAPSHOT_HASH = '7c371148f7ed';
+export const SNAPSHOT_HASH = '374dca771407';
 
 export const productDatasheets: Readonly<Record<number, readonly string[]>> = {
   "2251059": ["https://images.jumpseller.com/store/elights-cl/2251059/attachments/471c4dc8ed11656c142a459993ddd414/Ficha-Ampolleta-LED-Bola-9W-E27.pdf?1795201637"],
@@ -245,7 +245,6 @@ export const productDatasheets: Readonly<Record<number, readonly string[]>> = {
   "21244485": ["https://images.jumpseller.com/store/elights-cl/21244485/attachments/eab511103ba63dc785294e91219c707f/FT_POSTE_TUBULAR_GALVANIZADO_4MTS-eLIGHTS.cl.pdf?1693936236"],
   "21244500": ["https://images.jumpseller.com/store/elights-cl/21244500/attachments/e11594cf123b9882a2f5e8ee69987476/FT_POSTE_TUBULAR_GALVANIZADO_5MTS-eLIGHTS.cl.pdf?1693936667"],
   "21244533": ["https://images.jumpseller.com/store/elights-cl/21244533/attachments/a1fe6753a5455734c0ebf977f86c36e2/FT_POSTE_TUBULAR_GALVANIZADO_6MTS-eLIGHTS.cl.pdf?1693936909"],
-  "21391522": ["https://images.jumpseller.com/store/elights-cl/assets/FT_Linea_de_Focos_Dicroicos_LED_Embutido_SMD_eLIGHTS.cl_1.pdf?1694716614"],
   "21441880": ["https://images.jumpseller.com/store/elights-cl/assets/FT_Panel_LED_60X30_cm_36W_PARA_CIELO_AMERICANO_eLIGHTS.cl_1_1.pdf?1695305682"],
   "21743223": ["https://images.jumpseller.com/store/elights-cl/21743223/attachments/fed080b523b88c7a957f5d083aa83113/FT_KIT_DE_EMERGENCIA_LED_50W_UNIVERSAL-ELIGHTS.CL.pdf?1707749624"],
   "21809432": ["https://images.jumpseller.com/store/elights-cl/21809432/attachments/df8b38762bf6c26fe0ace4f840b7e262/FT_CINTA_LED_EXTERIOR_RGB-ELIGHTS.CL.pdf?1702386611"],

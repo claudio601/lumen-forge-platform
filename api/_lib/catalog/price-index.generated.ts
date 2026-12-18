@@ -9,7 +9,7 @@ export interface PriceIndexEntry {
   variants: Record<string, { sku: string; price: number }>;
 }
 
-export const SNAPSHOT_HASH = '7c371148f7ed';
+export const SNAPSHOT_HASH = '374dca771407';
 
 export const priceIndex: Readonly<Record<string, PriceIndexEntry>> = {
   "2251059": {
@@ -3199,17 +3199,6 @@ export const priceIndex: Readonly<Record<string, PriceIndexEntry>> = {
     "sku": "PTG6M",
     "price": 156190,
     "variants": {}
-  },
-  "21391522": {
-    "name": "FOCO DICROICO LED EMBUTIDO SMD 15W NIQUEL",
-    "sku": "",
-    "price": 13590,
-    "variants": {
-      "123932789": {
-        "sku": "",
-        "price": 13590
-      }
-    }
   },
   "21392612": {
     "name": "Foco Dicroico LED Embutido SMD 24W Niquel",

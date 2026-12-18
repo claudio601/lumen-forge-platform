@@ -13,7 +13,7 @@ export interface ProductLinkEntry {
   variants: Record<string, { sku: string; label: string }>;
 }
 
-export const SNAPSHOT_HASH = '7c371148f7ed';
+export const SNAPSHOT_HASH = '374dca771407';
 
 export const productLinks: Readonly<Record<string, ProductLinkEntry>> = {
   "2251059": {"id":"ampolleta-led-bola-9w-e27","name":"AMPOLLETA LED BOLA 9W E27","variants":{"123217978":{"sku":"ALE9C","label":"Cálida 3000K"},"123958652":{"sku":"ALE9F","label":"Fría 6500K"}}},
@@ -257,7 +257,6 @@ export const productLinks: Readonly<Record<string, ProductLinkEntry>> = {
   "21244485": {"id":"poste-tubular-galvanizado-4mts","name":"POSTE TUBULAR GALVANIZADO 4MTS","variants":{}},
   "21244500": {"id":"poste-tubular-galvanizado-5mts","name":"POSTE TUBULAR GALVANIZADO 5MTS","variants":{}},
   "21244533": {"id":"poste-tubular-galvanizado-6mts","name":"POSTE TUBULAR GALVANIZADO 6MTS","variants":{}},
-  "21391522": {"id":"foco-dicroico-led-embutido-smd-15w-niquel","name":"FOCO DICROICO LED EMBUTIDO SMD 15W NIQUEL","variants":{"123932789":{"sku":"","label":""}}},
   "21392612": {"id":"foco-dicroico-led-embutido-smd-24w-niquel","name":"Foco Dicroico LED Embutido SMD 24W Niquel","variants":{"95520929":{"sku":"","label":"Fría 6000K"},"123932794":{"sku":"","label":"Cálida 3000K"}}},
   "21392713": {"id":"foco-dicroico-led-embutido-smd-30w-niquel","name":"Foco Dicroico LED Embutido SMD 30W Niquel","variants":{"95521231":{"sku":"","label":"Fría 6000K"},"123932795":{"sku":"","label":"Cálida 3000K"}}},
   "21441880": {"id":"panel-led-backlight-60x30-cm-40w-para-cielo-americano","name":"PANEL LED BACKLIGHT 60X30 CM. 40W PARA CIELO AMERICANO","variants":{"95662543":{"sku":"PLB6040BN","label":"Neutra 4000K"},"123877453":{"sku":"PLB6040BF","label":"Fría 6500K"},"123879624":{"sku":"PLB6040BC","label":"Cálida 3000K"}}},

@@ -4,7 +4,7 @@
 
 import type { ProductImageFacts } from './jumpseller.types';
 
-export const SNAPSHOT_HASH = '7c371148f7ed';
+export const SNAPSHOT_HASH = '374dca771407';
 
 export const productImageFacts: Readonly<Record<number, ProductImageFacts>> = {
   "2251059": {"url":"https://images.jumpseller.com/store/elights-cl/2251059/amp-led-bola-7-70w-e27.jpg?1617628757","format":"jpeg","bytes":8174,"width":600,"height":600},
@@ -248,7 +248,6 @@ export const productImageFacts: Readonly<Record<number, ProductImageFacts>> = {
   "21244485": {"url":"https://images.jumpseller.com/store/elights-cl/21244485/POSTE_TUBULAR_GALVANIZADO.png?1693936236","format":"png","bytes":91970,"width":512,"height":1084},
   "21244500": {"url":"https://images.jumpseller.com/store/elights-cl/21244500/POSTE_TUBULAR_GALVANIZADO.png?1693936460","format":"png","bytes":91970,"width":512,"height":1084},
   "21244533": {"url":"https://images.jumpseller.com/store/elights-cl/21244533/POSTE_TUBULAR_GALVANIZADO.png?1693936772","format":"png","bytes":91970,"width":512,"height":1084},
-  "21391522": {"url":"https://images.jumpseller.com/store/elights-cl/21391522/Dise_o_sin_t_tulo__46_.png?1694720948","format":"png","bytes":1045637,"width":1080,"height":1080},
   "21392612": {"url":"https://images.jumpseller.com/store/elights-cl/21392612/Dise_o_sin_t_tulo__48_.png?1694722767","format":"png","bytes":1091756,"width":1080,"height":1080},
   "21392713": {"url":"https://images.jumpseller.com/store/elights-cl/21392713/Dise_o_sin_t_tulo__49_.png?1694723322","format":"png","bytes":1424742,"width":1080,"height":1080},
   "21441880": {"url":"https://images.jumpseller.com/store/elights-cl/21441880/01-backlight-600x300-mm.png?1695305682","format":"png","bytes":60294,"width":907,"height":907},

@@ -2570,7 +2570,7 @@
     },
     {
       "source": "/foco-dicroico-led-embutido-smd-12w-niquel-copiar{/}?",
-      "destination": "/producto/foco-dicroico-led-embutido-smd-15w-niquel",
+      "destination": "/catalogo/paneles-led",
       "statusCode": 301
     },
     {
@@ -2580,7 +2580,7 @@
     },
     {
       "source": "/foco-dicroico-led-embutido-smd-15w-niquel{/}?",
-      "destination": "/producto/foco-dicroico-led-embutido-smd-15w-niquel",
+      "destination": "/catalogo/paneles-led",
       "statusCode": 301
     },
     {
