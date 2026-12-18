@@ -662,7 +662,7 @@ describe('guías: la página', () => {
   });
 
   it('las guías sin indexar llevan noindex (sin canonical); el JSON-LD es Article (headline = H1) y BreadcrumbList, sin FAQPage', async () => {
-    expect(noindexGuideRoutes()).toContain('/guias/norma-luminica-ds-1-2022');
+    expect(noindexGuideRoutes()).toEqual(GUIDES.filter(g => !g.index).map(g => guidePath(g.slug)));
     for (const g of GUIDES) {
       const path = guidePath(g.slug);
       await preloadRoute(path);

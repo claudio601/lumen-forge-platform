@@ -49,8 +49,8 @@ export const GUIDES: readonly GuideMeta[] = [
     dateModified: '2026-10-23T00:00:00-03:00',
     publishedLabel: '23-10-2026',
     author: 'claudio-quero',
-    // Publicada sin indexar hasta el OK del dueño (plan §2.2, decisión 16)
-    index: false,
+    // Indexada con el OK del dueño del 18-12-2026 (plan §2.2, decisión 16)
+    index: true,
   },
   // G2 · Texto aprobado por el dueño el 03-12-2026.
   {
@@ -82,8 +82,8 @@ export const GUIDES: readonly GuideMeta[] = [
     dateModified: '2026-12-03T00:00:00-03:00',
     publishedLabel: '03-12-2026',
     author: 'claudio-quero',
-    // Publicada sin indexar hasta el OK del dueño (plan §2.2, decisión 16)
-    index: false,
+    // Indexada con el OK del dueño del 18-12-2026 (plan §2.2, decisión 16)
+    index: true,
   },
 ];
 

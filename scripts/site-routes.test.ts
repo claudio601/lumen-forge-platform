@@ -63,8 +63,8 @@ describe('rutas del sitio', () => {
     expect(prerenderedRoutes()).toEqual([...indexableRoutes(), ...unindexed]);
     const xml = buildSitemap(indexableRoutes());
     for (const path of unindexed) expect(xml, path).not.toContain(`<loc>${SITE_URL}${path}</loc>`);
-    // G1 sale «publicada sin indexar» hasta el OK del dueño (decisión 16 del plan)
-    expect(unindexed).toContain('/guias/norma-luminica-ds-1-2022');
+    // G1 y G4 salieron «publicadas sin indexar» hasta el OK del dueño (decisión 16 del plan), que llegó el 18-12-2026
+    expect(unindexed).toEqual([]);
     expect(STATIC_ROUTES).toContain('/guias');
   });
 
